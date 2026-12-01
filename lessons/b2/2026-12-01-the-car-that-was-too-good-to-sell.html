@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLA NEWS · B2 English — The Car That Was Too Good to Sell</title>
+<style>
+:root{
+  --accent:#1e3a5f;
+  --accent2:#b45309;
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --text:#1f2430;
+  --muted:#67707e;
+  --highlight:#f3e3cb;
+  --border:#e2e7ee;
+  --soft:#f2f5f9;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;}
+#progress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:1000;transition:width .15s ease;}
+header.topbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;gap:14px;}
+.brand{font-weight:800;font-size:20px;color:var(--accent);letter-spacing:.3px;}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px;}
+.level-badge{margin-left:auto;background:var(--accent);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;letter-spacing:1px;}
+.menu-btn{display:none;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:18px;cursor:pointer;}
+.wrap{display:flex;min-height:calc(100vh - 60px);}
+nav.sidebar{width:240px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;}
+nav.sidebar a{display:flex;align-items:center;gap:10px;padding:11px 14px;margin:4px 0;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:14.5px;transition:.2s;}
+nav.sidebar a .ic{font-size:18px;width:24px;text-align:center;}
+nav.sidebar a:hover{background:var(--soft);}
+nav.sidebar a.active{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(30,58,95,.3);}
+main{flex:1;padding:26px clamp(16px,4vw,48px);max-width:980px;margin:0 auto;}
+section{display:none;animation:fade .35s ease;}
+section.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+h1.title{font-size:30px;margin:0 0 4px;color:var(--accent);}
+.subtitle{color:var(--muted);margin-bottom:18px;font-size:15px;}
+h2.sec{font-size:24px;margin:0 0 16px;color:var(--text);border-left:5px solid var(--accent);padding-left:12px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px rgba(31,36,48,.05);}
+.seg{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--soft);margin-bottom:14px;border:1px solid var(--border);flex-wrap:wrap;}
+.seg .num{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;}
+.seg .body{flex:1;min-width:240px;}
+.seg .role{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.seg p{margin:0;}
+.play-btn{background:var(--accent);color:#fff;border:none;border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(30,58,95,.35);}
+.play-btn.playing{animation:pulse 1s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(30,58,95,.5);}70%{box-shadow:0 0 0 12px rgba(30,58,95,0);}100%{box-shadow:0 0 0 0 rgba(30,58,95,0);}}
+.kw{background:var(--highlight);padding:1px 5px;border-radius:6px;cursor:pointer;font-weight:600;border-bottom:2px solid var(--accent2);transition:.15s;}
+.kw:hover{background:#ebd2ac;}
+#tip{position:fixed;z-index:1200;background:#111827;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;line-height:1.5;}
+#tip b{color:#fbbf24;}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.vocab{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;position:relative;transition:.2s;}
+.vocab:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,36,48,.1);}
+.vocab .word{font-weight:800;font-size:18px;color:var(--accent);}
+.vocab .pos{font-size:12px;color:var(--muted);font-weight:700;margin-left:6px;}
+.vocab .zh{color:#374151;font-size:14px;margin:6px 0;}
+.vocab .ex{font-size:13.5px;color:#4b5563;font-style:italic;border-left:3px solid var(--accent2);padding-left:8px;}
+.speak-btn{position:absolute;top:14px;right:14px;background:var(--accent2);color:#fff;border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px;}
+.speak-btn.playing{animation:pulse 1s infinite;}
+.item{margin-bottom:16px;padding-bottom:16px;border-bottom:1px dashed var(--border);}
+.item:last-child{border-bottom:none;}
+.item h3{margin:0 0 6px;color:var(--accent);font-size:17px;}
+.item .zh{color:var(--muted);font-size:14px;margin-bottom:8px;}
+.item .eg{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px;}
+.practice{margin-top:8px;font-size:14px;color:#374151;}
+.practice input{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-top:5px;font-family:inherit;}
+.q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
+.q .qt{font-weight:700;margin-bottom:10px;}
+.q .opts{display:flex;flex-direction:column;gap:8px;}
+.q label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:.15s;font-size:14.5px;}
+.q label:hover{background:var(--soft);}
+.q label.correct{background:#dcfce7;border-color:#22c55e;color:#166534;font-weight:600;}
+.q label.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+.q .feedback{margin-top:10px;font-size:14px;font-weight:600;min-height:20px;}
+.q .check{margin-top:10px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:600;}
+.ext p{margin:10px 0;font-size:15px;}
+.ext h3{color:var(--accent);font-size:18px;margin-top:18px;}
+.ext ul{padding-left:22px;}
+.ext li{margin:6px 0;}
+.ext blockquote{margin:10px 0;padding:10px 14px;background:var(--soft);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-style:italic;color:#374151;}
+.ext blockquote em{font-style:normal;color:var(--muted);font-size:13.5px;display:block;margin-top:6px;}
+.ext .source{font-size:13px;color:var(--muted);}
+table.facts{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;}
+table.facts th,table.facts td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top;}
+table.facts th{background:var(--soft);color:var(--accent);font-weight:700;white-space:nowrap;}
+.goal{display:flex;gap:10px;align-items:flex-start;margin:8px 0;}
+.goal .ic{font-size:20px;}
+.print-btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(30,58,95,.3);}
+.print-btn:hover{filter:brightness(1.05);}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;}
+@media(max-width:780px){
+  .menu-btn{display:block;}
+  nav.sidebar{position:fixed;left:0;top:60px;height:calc(100vh - 60px);transform:translateX(-100%);transition:.25s;z-index:800;box-shadow:6px 0 24px rgba(0,0,0,.12);}
+  nav.sidebar.open{transform:none;}
+  .seg{flex-wrap:wrap;}
+}
+@media print{
+  header.topbar,.menu-btn,nav.sidebar,#progress,.play-btn,.speak-btn,.print-btn,.check{display:none!important;}
+  body{background:#fff;}
+  main{max-width:100%;padding:0;}
+  section{display:block!important;page-break-inside:avoid;}
+  .card,.vocab,.q{border:1px solid #ccc;box-shadow:none;}
+  .kw{background:#f3e3cb;color:#000;}
+  .level-badge{display:none!important;}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="menu">☰</button>
+  <div class="brand">POLA NEWS<small>B2 English Learning · Economics &amp; Business 经济商业</small></div>
+  <div class="level-badge">B2 · 中高级</div>
+</header>
+
+<div class="wrap">
+  <nav class="sidebar" id="sidebar">
+    <a href="#reading" class="active" data-sec="reading"><span class="ic">📖</span> 全文阅读</a>
+    <a href="#vocab" data-sec="vocab"><span class="ic">🔤</span> 词汇表</a>
+    <a href="#patterns" data-sec="patterns"><span class="ic">💡</span> 句型练习</a>
+    <a href="#grammar" data-sec="grammar"><span class="ic">📐</span> 语法点</a>
+    <a href="#quiz" data-sec="quiz"><span class="ic">✅</span> 练习测验</a>
+    <a href="#ext" data-sec="ext"><span class="ic">🌏</span> 中文知识扩展</a>
+    <a href="#about" data-sec="about"><span class="ic">⭐</span> 关于本课</a>
+  </nav>
+
+  <main>
+    <!-- 1. READING -->
+    <section id="reading" class="active">
+      <h1 class="title">The Car That Was Too Good to Sell</h1>
+      <p class="subtitle">新车开出展厅的九十秒就掉了五分之一的价格，车却一点没变。变的是买家能知道什么——当只有卖家了解质量，好东西反而先被挤出门｜点高亮词看释义，点 ▶ 听朗读</p>
+
+      <div class="card">
+        <div class="seg">
+          <div class="num">1</div>
+          <div class="body">
+            <div class="role">Paragraph 1 · Ninety Seconds 九十秒</div>
+            <p>Drive a new car off the showroom floor and, before you reach the end of the street, it has lost a fifth of its value. Nothing about the engine or the seats has changed in those ninety seconds. What has changed is what a stranger can know about it. The seller has driven the car, serviced it and watched how it behaves on a cold morning; the buyer sees only a clean shape and a price. In 1970 the economist George Akerlof asked what happens to a market in which information is so <span class="kw" data-def="asymmetric 不对称的（名词 asymmetry）。as-（不）+ symmetric（对称的）。asymmetric information 信息不对称：交易一方比另一方掌握更多或更准确的信息，是本课的核心概念">asymmetric</span> — where one side knows so much more than the other — and his answer became one of the most cited papers in economics. He called the bad cars <span class="kw" data-def="lemon 柠檬；次品。在美国俚语里，a lemon 指买回来才发现有毛病的车或东西；好的叫 peach（桃子）。这个词由 Akerlof 1970 年的论文固定下来">lemons</span>, after the American slang for a defective purchase, and the good ones peaches.</p>
+          </div>
+          <button class="play-btn" data-seg="0" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">2</div>
+          <div class="body">
+            <div class="role">Paragraph 2 · The Average Price 平均价</div>
+            <p>Akerlof's insight was that a buyer who cannot tell a peach from a lemon will not pay the price of a peach. He will offer the average of the two — a <span class="kw" data-def="rational 理性的；合理的（副词 rationally，反义词 irrational）。a rational guess 理性猜测：在信息有限时按已知概率做出的最优判断，不是愚蠢，也不是运气">rational</span> guess, given what he can see. But at that average price the owner of a peach is losing money, while the owner of a lemon is being overpaid. So the good cars disappear from the showroom, kept by owners who refuse to sell them so cheaply. The cars that remain are, on average, worse than before, and a buyer who notices this lowers his offer again. Then a second group of decent cars <span class="kw" data-def="withdraw 退出；撤回（过去式 withdrew，名词 withdrawal）。withdraw from the market 退出市场。这里指好车车主宁可自己留着，也不愿按被压低的价格卖">withdraws</span>. The process, which Akerlof called <span class="kw" data-def="adverse selection 逆向选择。adverse 不利的 + selection 选择。指信息不对称时较差的商品反而更容易成交，把好商品挤出市场；与 moral hazard（道德风险）并称信息不对称的两大后果">adverse selection</span>, feeds on itself: each round of cautious bidding drives out the very quality that the bidder was hoping to find.</p>
+          </div>
+          <button class="play-btn" data-seg="1" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">3</div>
+          <div class="body">
+            <div class="role">Paragraph 3 · Signals That Cost Money 要花钱的信号</div>
+            <p>The paper was rejected by several journals before the Quarterly Journal of Economics published it in 1970; one reviewer complained that if the argument were right, no trade could happen at all. Yet markets do not simply collapse. They grow institutions that make quality visible. A dealer offers a <span class="kw" data-def="warranty 保修单；质保。put one's own money behind sth 用自己的钱为某事担保。质保之所以能传递信号，是因为劣质品的卖家不敢给出同样承诺——维修成本会吃掉他的利润">warranty</span>, putting his own money behind the car. A seller invests in a <span class="kw" data-def="reputation 名声；信誉。rep-（回）+pute（思考）。in a reputation that would be destroyed by cheating 投资于一种会被欺骗毁掉的信誉。回头客和品牌溢价，都是信誉可变现的方式">reputation</span> that would be destroyed by cheating, which is why a branded chain can charge more than a stranger on a street corner. In the language of economics, these are <span class="kw" data-def="signal 信号（动词 signalling / signaling）。在信息经济学里，signal 指costly signal（有代价的信号）：只有高质量的一方才付得起的动作，因而能向对方证明自己的类型。由 Michael Spence 在 1970 年代提出">signals</span>: costly actions that only an honest seller has a reason to make. Akerlof shared the 2001 Nobel Prize in Economic Sciences with Michael Spence and Joseph Stiglitz, who studied how information gaps shape markets.</p>
+          </div>
+          <button class="play-btn" data-seg="2" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">4</div>
+          <div class="body">
+            <div class="role">Paragraph 4 · Information as Infrastructure 作为基础设施的信息</div>
+            <p>The same logic reaches far beyond cars. Insurance, second-hand books, online ratings and job applications all bring together people who know unequal amounts about what is being exchanged. Wherever quality is hard to <span class="kw" data-def="verify 核实；验证（名词 verification，形容词 verifiable）。ver-（真实）+ -ify（使）。verify 强调「拿证据确认」，比 check（查看）更正式，比 prove（证明）门槛更低">verify</span> before payment, the price tends to reflect the average rather than the individual, and the best goods have the most to lose from being grouped with the worst. Only when a stranger can separate a peach from a lemon does price begin to reward quality. The lesson is not that buyers are foolish or sellers are dishonest. It is that information itself is a kind of <span class="kw" data-def="infrastructure 基础设施（infra- 在下 + structure 结构）。原指道路、桥梁、电网等公共设施；这里引申为市场运行所依赖的底层条件，如信息、规则与信任机制">infrastructure</span>: a market without reliable signals cannot reward quality, however much its participants want it to. What saves such a market is not goodwill but a mechanism that makes honesty cheaper than <span class="kw" data-def="deception 欺骗；欺诈（动词 deceive，形容词 deceptive）。de-（离开）+ ceive（拿）。与 fraud（诈骗，法律用语）相比，deception 更宽泛，指一切使人相信错误之事的行为">deception</span>.</p>
+          </div>
+          <button class="play-btn" data-seg="3" aria-label="play">▶</button>
+        </div>
+      </div>
+    </section>
+    <!-- 2. VOCAB -->
+    <section id="vocab">
+      <h2 class="sec">🔤 词汇表 Core Vocabulary</h2>
+      <p class="subtitle">11 个 B2 核心词，全部出自正文｜点 🔊 听发音，例句均取自课文原句</p>
+      <div class="card vocab-grid">
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="asymmetric">🔊</button><div class="word">asymmetric<span class="pos">adj.</span></div><div class="zh">不对称的（名词 asymmetry）。as-（不）+ symmetric（对称的）。<b>asymmetric information</b> 信息不对称：交易一方比另一方掌握更多信息。形容词前可加 highly / deeply 修饰</div><div class="ex">"In 1970 the economist George Akerlof asked what happens to a market in which information is so asymmetric — where one side knows so much more than the other — and his answer became one of the most cited papers in economics."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="lemon">🔊</button><div class="word">lemon<span class="pos">n.</span></div><div class="zh">柠檬；次品。美国俚语里 a lemon 指买后才发现有问题的车或东西，好的叫 peach。<b>a lemon of a car</b> 一辆次品车。经济学首字母大写 The Market for Lemons 是 Akerlof 论文的标题</div><div class="ex">"He called the bad cars lemons, after the American slang for a defective purchase, and the good ones peaches."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="rational">🔊</button><div class="word">rational<span class="pos">adj.</span></div><div class="zh">理性的；合理的（副词 rationally，名词 rationality，反义 irrational）。<b>a rational guess</b> 理性猜测：在信息有限时按已知概率做出的最优判断。注意与 reasonable（合情理的）的差别：rational 强调推理链条，reasonable 强调不苛刻</div><div class="ex">"He will offer the average of the two — a rational guess, given what he can see."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="withdraw">🔊</button><div class="word">withdraw<span class="pos">v.</span></div><div class="zh">退出；撤回（过去式 withdrew，过去分词 withdrawn，名词 withdrawal）。<b>withdraw from the market</b> 退出市场。也可指取款（withdraw money）或退出某种场合</div><div class="ex">"Then a second group of decent cars withdraws."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="adverse selection">🔊</button><div class="word">adverse selection<span class="pos">n.</span></div><div class="zh">逆向选择。adverse 不利的 + selection 选择。信息不对称下，较差的商品反而更容易成交，把好商品挤出市场。<b>adverse</b> 常见搭配：adverse effects 不利影响；adverse conditions 不利条件。与 moral hazard（道德风险）并称两大后果</div><div class="ex">"The process, which Akerlof called adverse selection, feeds on itself: each round of cautious bidding drives out the very quality that the bidder was hoping to find."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="warranty">🔊</button><div class="word">warranty<span class="pos">n.</span></div><div class="zh">保修单；质保（复数 warranties）。<b>under warranty</b> 在保修期内。质保之所以能传递信号，是因为劣质品的卖家不敢给出同样承诺——维修成本会吃掉他的利润。注意与 guarantee 的区别：warranty 多为制造商书面承诺</div><div class="ex">"A dealer offers a warranty, putting his own money behind the car."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="reputation">🔊</button><div class="word">reputation<span class="pos">n.</span></div><div class="zh">名声；信誉。rep-（回）+ pute（思考）。<b>build / protect / ruin a reputation</b> 建立／保护／毁掉信誉。回头客和品牌溢价，都是信誉可变现的方式；负面义也可说 have a reputation for being late</div><div class="ex">"A seller invests in a reputation that would be destroyed by cheating, which is why a branded chain can charge more than a stranger on a street corner."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="signal">🔊</button><div class="word">signal<span class="pos">n./v.</span></div><div class="zh">信号；发信号（英式动词过去式 signalled）。在信息经济学里指 <b>costly signal</b>（有代价的信号）：只有高质量的一方才付得起的动作，因而能证明自己的类型。由 Michael Spence 在 1970 年代提出，theory of signalling 信号理论</div><div class="ex">"In the language of economics, these are signals: costly actions that only an honest seller has a reason to make."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="verify">🔊</button><div class="word">verify<span class="pos">v.</span></div><div class="zh">核实；验证（名词 verification，形容词 verifiable）。ver-（真实）+ -ify（使）。<b>verify 强调拿证据确认</b>，比 check（查看）更正式，比 prove（证明）门槛更低；派生词 verify a claim 核实一项说法</div><div class="ex">"Wherever quality is hard to verify before payment, the price tends to reflect the average rather than the individual, and the best goods have the most to lose from being grouped with the worst."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="infrastructure">🔊</button><div class="word">infrastructure<span class="pos">n.</span></div><div class="zh">基础设施（infra- 在下 + structure 结构）。原指道路、桥梁、电网等公共设施；这里引申为市场运行依赖的底层条件，如信息、规则与信任机制。<b>不可数名词</b>，不能说 an infrastructure 或 infrastructures</div><div class="ex">"It is that information itself is a kind of infrastructure: a market without reliable signals cannot reward quality, however much its participants want it to."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="deception">🔊</button><div class="word">deception<span class="pos">n.</span></div><div class="zh">欺骗；欺诈（动词 deceive，形容词 deceptive）。de-（离开）+ ceive（拿）。与 fraud（诈骗，法律用语）相比，deception 更宽泛，指一切使人相信错误之事的行为。<b>by deception</b> 通过欺骗手段</div><div class="ex">"What saves such a market is not goodwill but a mechanism that makes honesty cheaper than deception."</div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--accent);">词族速记 Word Webs</h3>
+        <p class="ext"><b>① 「信息问题」两兄弟：</b><b>adverse selection</b> 逆向选择（成交<b>之前</b>，卖家藏质量）↔ <b>moral hazard</b> 道德风险（成交<b>之后</b>，一方改变行为）。记法：一个在签约前，一个在签约后。<br>
+        <b>② 「信号」链：</b><b>signal</b>（动词／名词）发出信号 → <b>costly signal</b> 有代价的信号 → <b>credible</b> 可信的 → <b>verify</b> 核实 → <b>reputation</b> 信誉。只有代价让说谎变贵，信号才有人信。<br>
+        <b>③ 「退出」家族：</b><b>withdraw</b> 退出／取款 → <b>withdrawal</b> 名词 → <b>withdrawn</b> 形容词（也可指性格孤僻的）。同义替换：pull out / leave the market。<br>
+        <b>④ 「平均」的搭配：</b><b>the average of the two</b> 两者的平均 → <b>on average</b> 平均而言 → <b>below / above average</b> 低于／高于平均。注意 average 作动词：averaged 20% 平均为 20%。<br>
+        <b>⑤ 抽象名词不可数：</b><b>information / infrastructure / reputation / deception</b> 都是不可数名词，前面不加 a、后面不加 s。要数就借量词：<b>a piece of information</b>、<b>a kind of infrastructure</b>。<br>
+        <b>⑥ 「好坏车」的俚语：</b><b>peach</b> 桃子＝好东西（口语中 a peach 指令人愉快的人或事）↔ <b>lemon</b> 柠檬＝次品。两个水果词，把整篇经济学论文扛了起来。</p>
+      </div>
+    </section>
+    <!-- 3. SENTENCE PATTERNS -->
+    <section id="patterns">
+      <h2 class="sec">💡 句型练习 Key Sentence Patterns</h2>
+      <p class="subtitle">5 个高级句型，全部取自正文原句，语法板块逐一拆解</p>
+      <div class="card">
+        <div class="item">
+          <h3>1. What 主语从句 + what 表语从句 · What has changed is what a stranger can know about it.</h3>
+          <div class="zh">结构：<b>What + 从句 + is + what + 从句</b>。两个 what 从句分别充当主语和表语，what 在从句里都充当宾语（know <b>what</b>）。这句话的力度在于它把「变化」重新定义了：读者以为变的是车，句子却说变的是「陌生人能知道的东西」。<b>写作提示</b>：想纠正一个常见误解时，<b>What has changed is not X but Y</b> 是极好用的开头，先承认有变化，再把变化挪到正确的地方。</div>
+          <div class="eg">What has changed is what a stranger can know about it.</div>
+          <div class="practice">仿写：变的不是价格，而是买家能获得的信息。
+            <input type="text" placeholder="What has changed is not the price but ..." data-ans="What has changed is not the price but what a buyer can find out about it.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>2. 定语从句 + tell A from B · A buyer who cannot tell a peach from a lemon will not pay the price of a peach.</h3>
+          <div class="zh">结构：<b>名词 + who 定语从句 + 主句谓语</b>。who 从句限定「哪一种买家」，去掉后句子泛指所有人，力度就散了。<b>tell A from B</b> 是高频短语，意为「区分 A 和 B」，比 distinguish A from B 口语化，比 tell the difference between A and B 简洁。<b>注意</b>：tell 在这里不是「告诉」，而是「辨别」——tell right from wrong（分清是非）同此用法。</div>
+          <div class="eg">A buyer who cannot tell a peach from a lemon will not pay the price of a peach.</div>
+          <div class="practice">仿写：一个分不清真货和假货的顾客，只会按最便宜的那件出价。
+            <input type="text" placeholder="A customer who cannot tell ... will only ..." data-ans="A customer who cannot tell the real thing from the fake will only offer the lowest price.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>3. 虚拟语气 if + were + would · one reviewer complained that if the argument were right, no trade could happen at all</h3>
+          <div class="zh">结构：<b>that 宾语从句 + if 条件从句（were）+ 主句（would / could + 动词原形）</b>。这是对<b>与事实相反</b>的假设：审稿人并不真信这个论证成立，而是说「假如它成立，那交易就根本不可能发生」——用归谬法反对一篇论文。虚拟语气里 be 动词一律用 <b>were</b>（不分人称），情态动词用 would / could / might。<b>写作提示</b>：说「假如你说的都对，那……就塌了」，比直接说 You are wrong 更有说服力，因为它让对方自己的前提去撞墙。</div>
+          <div class="eg">The paper was rejected by several journals before the Quarterly Journal of Economics published it in 1970; one reviewer complained that if the argument were right, no trade could happen at all.</div>
+          <div class="practice">仿写：假如这套规则真的管用，市场上早就没有投诉了。
+            <input type="text" placeholder="If the rule were effective, ..." data-ans="If the rule were effective, there would be no complaints left in the market.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>4. Only + 状语置于句首的倒装 · Only when a stranger can separate a peach from a lemon does price begin to reward quality.</h3>
+          <div class="zh">结构：<b>Only when + 从句 + 助动词 + 主语 + 动词</b>。当 only 加状语（here / then / when 从句 / by doing）放在句首时，主句要<b>部分倒装</b>：把助动词 does 提到主语 price 前面，实义动词 reward 保持原形。正常语序是 Price begins to reward quality only when...。<b>注意</b>：only 修饰主语时不倒装（Only the seller knows the truth 不倒装）。这个句型把条件前置，让「只有……才……」的门槛感先落在读者心里。</div>
+          <div class="eg">Only when a stranger can separate a peach from a lemon does price begin to reward quality.</div>
+          <div class="practice">仿写：只有拿到第三方检测报告，买家才敢付全价。
+            <input type="text" placeholder="Only when the buyer gets the report does ..." data-ans="Only when the buyer gets the third-party report does he dare to pay the full price.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>5. What 从句 + not A but B + 定语从句 · What saves such a market is not goodwill but a mechanism that makes honesty cheaper than deception.</h3>
+          <div class="zh">结构：<b>What 主语从句 + is + not A but B + that 定语从句</b>。not...but... 把两个备选方案并置，然后明确否定前者、肯定后者；这种「先立后破」比单说 B is the answer 更有论辩感。句末的 <b>that makes honesty cheaper than deception</b> 又给 B 下了一个定义：能救市场的不是善意，而是让诚实比欺骗更划算的那套机制。<b>写作提示</b>： essays 里要提出核心主张时，把最动人的错误答案（goodwill）先摆出来再推翻，主张会显得更稳。</div>
+          <div class="eg">What saves such a market is not goodwill but a mechanism that makes honesty cheaper than deception.</div>
+          <div class="practice">仿写：真正提高质量的不是口号，而是让偷工减料变得昂贵的规则。
+            <input type="text" placeholder="What improves quality is not slogans but rules that ..." data-ans="What improves quality is not slogans but rules that make cutting corners expensive.">
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 4. GRAMMAR -->
+    <section id="grammar">
+      <h2 class="sec">📐 语法点 Grammar Focus</h2>
+      <p class="subtitle">5 个语法点，例句均取自正文</p>
+      <div class="card">
+        <div class="item">
+          <h3>① what 引导的名词性从句：既作主语，又作表语</h3>
+          <div class="zh">what 从句相当于 <b>the thing that / the things that</b>，本身内含一个关系词，所以前面不能再加名词。本课两处对照清楚：<b>What has changed</b>（作主语）＋ <b>is</b> ＋ <b>what a stranger can know</b>（作表语）；第 4 段 <b>What saves such a market</b> 又是主语从句。判别口诀：<b>从句里缺主语或宾语、前面又没有先行词，就用 what</b>；前面有名词（the car, the price）就用 that / which。注意 what 从句作主语时，谓语动词一般用单数：<b>What matters is</b> the signal, not the slogan.</div>
+          <div class="eg">What has changed is what a stranger can know about it.</div>
+          <div class="eg" style="margin-top:8px;">What saves such a market is not goodwill but a mechanism that makes honesty cheaper than deception.</div>
+        </div>
+
+        <div class="item">
+          <h3>② 定语从句：限定性与非限定性，一个逗号的差别</h3>
+          <div class="zh"><b>限定性</b>：a buyer <b>who cannot tell a peach from a lemon</b>——无逗号，从句是「哪种买家」的必需信息，去掉后句子泛指所有人；<b>非限定性</b>：The process, <b>which Akerlof called adverse selection</b>, feeds on itself——加逗号，从句只是补充命名，删掉后 The process feeds on itself 仍然完整。<b>两条硬规则</b>：非限定性从句<b>不能用 that</b>，只能用 which / who；which 可以指代整个前面的句子（本课第 3 段 which is why... 就是如此）。<b>判别口诀</b>：删掉从句，对象还指得清吗？指得清用逗号，指不清不用。</div>
+          <div class="eg">A buyer who cannot tell a peach from a lemon will not pay the price of a peach.</div>
+          <div class="eg" style="margin-top:8px;">The process, which Akerlof called adverse selection, feeds on itself: each round of cautious bidding drives out the very quality that the bidder was hoping to find.</div>
+        </div>
+
+        <div class="item">
+          <h3>③ 虚拟语气：与事实相反的假设</h3>
+          <div class="zh">if 从句表示「与现在事实相反」时，be 动词一律用 <b>were</b>（即使主语是 it / he），主句用 <b>would / could / might + 动词原形</b>：if the argument <b>were</b> right, no trade <b>could happen</b>。这里的语气是「我知道它不是真的，但让我们假设」。若与过去事实相反，则用 <b>had + 过去分词</b> 与 <b>would have + 过去分词</b>：If he <b>had offered</b> a warranty, the buyer <b>would have paid</b> more.<b>常见错误</b>：写 if it was right（口语可接受，正式写作应避免）；主句漏掉 would/could，直接写 no trade happens。</div>
+          <div class="eg">One reviewer complained that if the argument were right, no trade could happen at all.</div>
+        </div>
+
+        <div class="item">
+          <h3>④ 倒装：only + 状语放句首</h3>
+          <div class="zh">当 <b>only + 状语</b>（only when / only then / only by doing / only here）位于句首，主句要<b>部分倒装</b>：助动词提到主语前，主要动词留在原位。<b>Only when</b> a stranger can separate a peach from a lemon <b>does price begin</b> to reward quality = Price begins to reward quality only when...。同类词还有 seldom / never / rarely / hardly 放句首时也要倒装：Seldom <b>does a buyer</b> see the full history of a car。<b>关键例外</b>：only 修饰的是主语时不倒装——<b>Only the seller</b> knows the truth（不是 Only does the seller know）。</div>
+          <div class="eg">Only when a stranger can separate a peach from a lemon does price begin to reward quality.</div>
+        </div>
+
+        <div class="item">
+          <h3>⑤ 被动语态：让动作本身成为主角</h3>
+          <div class="zh">本课多处使用 be + 过去分词，目的都是<b>把注意力从事情是谁做的转移到事情本身</b>。<b>The paper was rejected by several journals</b>——重点在论文遭退稿这件事，审稿人是谁无关紧要；<b>what is being exchanged</b>（现在进行时的被动）——强调「正在被交换的东西」；<b>the best goods have the most to lose from being grouped with the worst</b>——介词 from 后接<b>being + 过去分词</b>，是动名词的被动式。<b>写作提醒</b>：学术写作里被动语态比例高，但别滥用——需要交代责任方时，主动语态更清楚（Akerlof called the process adverse selection）。</div>
+          <div class="eg">The paper was rejected by several journals before the Quarterly Journal of Economics published it in 1970.</div>
+          <div class="eg" style="margin-top:8px;">Insurance, second-hand books, online ratings and job applications all bring together people who know unequal amounts about what is being exchanged.</div>
+        </div>
+      </div>
+    </section>
+    <!-- 5. QUIZ -->
+    <section id="quiz">
+      <h2 class="sec">✅ 练习测验 Comprehension Quiz</h2>
+      <div id="quizBox"></div>
+    </section>
+    <!-- 6. EXTENSION -->
+    <section id="ext">
+      <h2 class="sec">🌏 中文知识扩展 Extension</h2>
+      <div class="card ext">
+
+        <h3>一、一篇被三家期刊退稿的论文</h3>
+        <p>1970 年，31 岁的乔治·阿克洛夫（George Akerlof）在《经济学季刊》（Quarterly Journal of Economics）发表了《柠檬市场：质量的不确定性与市场机制》（The Market for Lemons: Quality Uncertainty and the Market Mechanism）。这篇如今被引用最多的经济学论文之一，此前被多家权威期刊以「过于浅显」退回；还有一种转述说，某位审稿人认为「若此逻辑成立，任何东西都无法交易」，因而判定它错误。几经周折才得以发表，随后成为信息经济学的奠基之作。</p>
+        <p>阿克洛夫的才华在于用一个生活场景讲清了一个抽象结构。在美国俚语里，买回来才发现有毛病的车叫 <b>lemon</b>（柠檬），好的叫 <b>peach</b>（桃子）——柠檬外表鲜亮、咬下去却酸涩，正好对应「看着一样、内里不同」的二手车。2001 年，阿克洛夫与迈克尔·斯宾塞（Michael Spence）、约瑟夫·斯蒂格利茨（Joseph Stiglitz）因「对信息不对称市场的分析」共同获得诺贝尔经济学奖。三人研究的是同一件事的三个侧面：市场失灵（阿克洛夫）、如何传递信号（斯宾塞）、如何在信息不全时筛选与激励（斯蒂格利茨）。</p>
+
+        <h3>二、逆向选择是怎么一步步发生的</h3>
+        <p>课文第 2 段把这个过程压缩进了几句话。这里把它拆开，用最简化的数字走一遍（数字只为说明机制，不代表任何真实市场）：</p>
+        <table class="facts">
+          <tr><th>步骤</th><th>发生了什么</th><th>为什么</th></tr>
+          <tr><td><b>① 信息不对称</b></td><td>卖家知道自己的车是好是坏，买家不知道</td><td>车况是「经验品」，开过才知道</td></tr>
+          <tr><td><b>② 只愿出平均价</b></td><td>买家按好车、坏车的平均值出价</td><td>无法分辨，只能按概率下注</td></tr>
+          <tr><td><b>③ 好车先退出</b></td><td>好车车主觉得亏，把车留在手里</td><td>平均价低于好车的真实价值</td></tr>
+          <tr><td><b>④ 平均质量下降</b></td><td>市场上剩下的车整体变差</td><td>好车走了，坏车比例上升</td></tr>
+          <tr><td><b>⑤ 买家再压价</b></td><td>察觉质量下降，出价进一步降低</td><td>预期被上一轮结果修正</td></tr>
+          <tr><td><b>⑥ 循环加剧</b></td><td>又一批较好的车退出，市场可能萎缩甚至消失</td><td>自我实现的恶性循环</td></tr>
+        </table>
+        <p>关键在于第 ③ 与第 ⑤ 步的<b>相互强化</b>：不是买家贪婪，也不是卖家都坏，而是「无法验证质量」这一条，把诚实卖家和不诚实卖家绑在一起接受同一个价格。诚实的那一方最先受伤，也最先离开。阿克洛夫把这个过程称为 <b>unraveling</b>（解体）——市场像拆毛线一样，一层层散开。</p>
+        <blockquote>Each round of cautious bidding drives out the very quality that the bidder was hoping to find.
+          <em>每一轮谨慎的出价，赶走的恰恰是出价者原本希望买到的那种质量。——本课第 2 段</em>
+        </blockquote>
+
+        <h3>三、市场自己长出的解药：信号</h3>
+        <p>如果故事到此为止，人类就不该有二手车市场了。但现实是市场不但存在，还发展出一整套让质量「看得见」的制度。它们共同的逻辑是<b>让说谎变得昂贵</b>——这就是斯宾塞的<b>信号理论</b>（signalling theory）：一个信号要可信，必须是只有高质量的一方才付得起、而低质量的一方模仿不起的代价。</p>
+        <ul>
+          <li><b>质保（warranty）：</b>敢承诺免费维修的车，卖家得为可能的坏车掏钱。劣质品卖家模仿这个承诺的成本高到不划算，于是承诺本身就成了证明。</li>
+          <li><b>品牌与信誉（reputation）：</b>连锁车商靠回头客赚钱，一次欺骗会毁掉多年积累，这笔「未来损失」就是它不敢造次的抵押。</li>
+          <li><b>第三方检测与认证：</b>独立机构出具车况报告，把卖家私人的信息变成买家可核验的公共信息——本质是把「不对称」压平。</li>
+          <li><b>学历作为信号：</b>斯宾塞的经典例子。教育未必直接提高能力，但拿到学历对高能力者成本更低，因此 employers 可以用它来筛选——这是把同一套逻辑用在劳动力市场。</li>
+        </ul>
+        <p>请注意这些解药的共同点：它们都不是靠「请大家诚实」实现的，而是靠改变<b>成本结构</b>——让诚实比欺骗更划算。这正是课文最后一句的意思：救市场的不是 goodwill（善意），而是 a mechanism that makes honesty cheaper than deception（一套让诚实比欺骗便宜的机制）。</p>
+
+        <h3>四、这个模型能用在哪，不能用在哪</h3>
+        <p>柠檬市场模型解释力很强，但也有边界，用时要分寸：</p>
+        <ul>
+          <li><b>适用于：</b>质量难以在购买前验证、且卖家比买家更清楚的场合——二手车、保险、二手书、在线商家评分、招聘时的能力判断。</li>
+          <li><b>不完全适用于：</b>质量能当场检验、或卖家能可信承诺的商品；有强品牌约束、重复交易、或成熟监管的市场，信息不对称会被大幅削弱。</li>
+          <li><b>不要过度推论：</b>现实中价格下降并不就等于柠檬市场——技术折旧、供需变化、新车型上市都会有同样效果。课文开头「新车开出展厅就掉价」是引人入胜的<b>修辞钩子</b>，严格的解释里，单车贬值的主因是折旧与新车溢价消失，信息不对称只是其中一个角度。把它读成「所有掉价都是次品问题」就误读了。</li>
+          <li><b>经验品与信任品：</b>二手车是「经验品」（买后能验证）；医疗、教育等是「信任品」（买后也难验证），后者的问题更棘手，信号与信誉的作用也更有限。</li>
+        </ul>
+
+        <h3>五、中外对照：都是怎么让质量「看得见」的</h3>
+        <p>信息不对称是全人类共同的交易问题，不同市场都发展出了各自的「让质量可见」的办法。这里只对照<b>方法形态</b>，不作高低优劣的比较：</p>
+        <ul>
+          <li><b>信誉这条路是共通的。</b>老字号靠几代人的招牌吃饭，一次砸招牌的损失远超一次欺诈的所得——这与连锁车商「用未来损失做抵押」是同一个逻辑。牌子越老，抵押越重。</li>
+          <li><b>第三方核验这条也共通。</b>二手车检测报告、质检认证、平台评价体系，做的都是同一件事：把卖家私下知道的信息，转成买家能核对的公开记录。评价历史与信誉积分，本质都是把「过去的行为」变成「未来的证据」。</li>
+          <li><b>制度化的消费者保护。</b>各国都有针对缺陷商品召回、保修责任、虚假宣传的规则，只是具体形式与执行细节依本地法律环境而异。这些规则的功能，同样是提高欺骗的成本。</li>
+        </ul>
+        <p>读这组对照时要守住三点辨析：</p>
+        <ul>
+          <li><b>① 对照的是方法，不是优劣。</b>不论哪种市场环境，只要存在信息差，就需要信号、信誉与核验；差别在工具的具体形态，不在谁更聪明。</li>
+          <li><b>② 任何机制都不是万能的。</b>评价可以被刷、检测可以被串通、招牌也可能名不副实——信号本身也需要被验证。这恰恰印证了课文观点：信息是「基础设施」，需要持续维护。</li>
+          <li><b>③ 避免以偏概全。</b>不能用个别现象给某个市场整体贴标签，也不做跨国排名。本课所有例子都是说明机制用的，不指向对任何国家、地区或群体的评价。</li>
+        </ul>
+
+        <h3>六、把话说窄：本课不做的几件事</h3>
+        <ul>
+          <li><b>不把钩子当结论。</b>「新车开出展厅即贬值」是引入话题的修辞，不等于柠檬市场解释全部贬值；正文已经说明变的其实是「信息」。</li>
+          <li><b>数字只为说明机制。</b>第二节的推演用的是简化假设，不是任何真实市场的统计数据；不把它读成现实价格。</li>
+          <li><b>不说所有卖家都不可信。</b>模型描述的是「结构性激励」，不是对人品下判断；正文明确写 The lesson is not that buyers are foolish or sellers are dishonest。</li>
+          <li><b>不评价任何国家或地区的市场与制度，不做跨国排名。</b>第五节只对照「让质量可见的方法形态」，不比高下。</li>
+          <li><b>退稿细节按主流转述陈述。</b>「多家期刊以过于浅显退回」有多方记载；「某审稿人称若成立则无法交易」属流传较广的转述，细节版本不一，故正文用 one reviewer complained 的措辞，不作确证。</li>
+        </ul>
+
+        <h3>七、参考来源</h3>
+        <p class="source">George A. Akerlof, “The Market for 'Lemons': Quality Uncertainty and the Market Mechanism,” <i>The Quarterly Journal of Economics</i> 84(3) (1970), pp. 488–500 · A. Michael Spence, “Job Market Signaling,” <i>The Quarterly Journal of Economics</i> 87(3) (1973), pp. 355–374 · Joseph E. Stiglitz, “Information and the Change in the Paradigm in Economics,” Nobel Lecture, 2001 · The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2001（官方 Facts 页面，Prize motivation: for their analyses of markets with asymmetric information）。退稿经过依据经济学界广为流传的转述，正文措辞刻意留有余地。</p>
+
+      </div>
+    </section>
+    <!-- 7. ABOUT -->
+    <section id="about">
+      <h2 class="sec">⭐ 关于本课 About This Lesson</h2>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--accent);">本课内容</h3>
+        <p style="margin-top:0;"><b>类别：</b>💰 经济商业 Economics &amp; Business　|　<b>级别：</b>B2 中高级　|　<b>主题：</b>信息不对称与逆向选择——当只有卖家知道车的好坏，好车反而最先被挤出市场，价格不再奖励质量。</p>
+        <p>1970 年，阿克洛夫用「柠檬（次品）与桃子（好车）」讲清了一个此前被忽略的结构：买家无法分辨质量，只肯出平均价；平均价让好车车主吃亏退出，剩下的车更差，买家再压价——循环往复，市场可能解体。这篇被多家期刊退稿的论文后来成了信息经济学的奠基之作，并在 2001 年获诺贝尔经济学奖。市场并没有因此消失，而是长出了质保、品牌信誉、第三方检测这些「要花钱的信号」：它们共同的道理，是让诚实比欺骗更划算。</p>
+
+        <h3 style="color:var(--accent);">学习目标 Learning Goals</h3>
+        <div class="goal"><span class="ic">🎯</span><div><b>词汇：</b>掌握 11 个 B2 级经济与抽象词汇（asymmetric · lemon · rational · withdraw · adverse selection · warranty · reputation · signal · verify · infrastructure · deception），并分清 adverse selection 与 moral hazard、warranty 与 guarantee。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>阅读：</b>读懂约 530 词的经济学评论文，能追踪「钩子 → 机制 → 退稿史 → 信号解法 → 推广与限度」这条论证链，并区分修辞性开场与严格结论。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>语法：</b>掌握五种高级结构——what 名词性从句、限定与非限定定语从句、与事实相反的虚拟语气、only 置于句首的倒装、被动语态与 being done；并记住抽象名词不可数。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>思维：</b>练习一个可迁移的提问方式：<b>这个价格／评价，反映的是真实质量，还是信息差下的平均值？</b>用在购物、招聘、选课上，答案往往不同。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>对照：</b>通过「让质量可见」的各类方法对照，理解信息不对称是共性难题，差别只在工具形态；同时警惕信号本身也需要被验证。</div></div>
+
+        <h3 style="color:var(--accent);">核心句背下来 Core Sentences</h3>
+        <div class="item" style="border-bottom:none;">
+          <div class="eg">1. What has changed is what a stranger can know about it.</div>
+          <div class="eg" style="margin-top:8px;">2. A buyer who cannot tell a peach from a lemon will not pay the price of a peach.</div>
+          <div class="eg" style="margin-top:8px;">3. One reviewer complained that if the argument were right, no trade could happen at all.</div>
+          <div class="eg" style="margin-top:8px;">4. Only when a stranger can separate a peach from a lemon does price begin to reward quality.</div>
+          <div class="eg" style="margin-top:8px;">5. What saves such a market is not goodwill but a mechanism that makes honesty cheaper than deception.</div>
+        </div>
+
+        <button class="print-btn" onclick="window.print()">🖨️ 打印本页 Print</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>POLA NEWS · B2 English Learning · 2026-12-01 · 经济商业 Economics &amp; Business｜柠檬市场：好车为什么先被挤走</footer>
+
+<div id="tip"></div>
+<script>
+/* ---------- Sidebar ---------- */
+const sidebar=document.getElementById('sidebar');
+const menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.querySelectorAll('nav.sidebar a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const sec=a.dataset.sec;
+    document.querySelectorAll('nav.sidebar a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(sec).classList.add('active');
+    sidebar.classList.remove('open');
+    stopSpeech();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---------- Progress bar ---------- */
+const prog=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const sc=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  prog.style.width=(sc*100)+'%';
+});
+
+/* ---------- Tooltip ---------- */
+const tip=document.getElementById('tip');
+document.querySelectorAll('.kw').forEach(w=>{
+  w.addEventListener('click',e=>{
+    e.stopPropagation();
+    tip.innerHTML='<b>'+(w.textContent)+'</b><br>'+(w.dataset.def||'');
+    tip.style.display='block';
+    const r=w.getBoundingClientRect();
+    let top=r.bottom+8, left=r.left;
+    if(left+280>window.innerWidth)left=window.innerWidth-290;
+    tip.style.top=top+'px';tip.style.left=left+'px';
+  });
+});
+document.addEventListener('click',()=>{tip.style.display='none';});
+
+/* ---------- Pattern practice check ---------- */
+document.querySelectorAll('.practice input').forEach(inp=>{
+  inp.addEventListener('blur',()=>{
+    const v=(inp.value||'').trim();
+    const key=(inp.dataset.ans||'').trim();
+    if(!v){inp.style.borderColor='';return;}
+    const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+    inp.style.borderColor=(norm(v)===norm(key))?'#22c55e':'#ef4444';
+  });
+});
+
+/* ---------- Web Speech API ---------- */
+let voices=[];
+function loadVoices(){voices=window.speechSynthesis.getVoices()||[];}
+if('speechSynthesis' in window){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged=loadVoices;
+}
+function pickVoice(){
+  const en=(voices||[]).filter(v=>(v.lang||'').toLowerCase().startsWith('en'));
+  if(!en.length)return null;
+  const match=p=>en.find(p);
+  let v=match(v=>/enhanced/i.test(v.name)&&/(female|woman)/i.test(v.name)); if(v)return v;
+  v=match(v=>/samantha/i.test(v.name)); if(v)return v;
+  v=match(v=>/zira/i.test(v.name)); if(v)return v;
+  v=match(v=>/karen/i.test(v.name)); if(v)return v;
+  v=match(v=>/(female|woman)/i.test(v.name)); if(v)return v;
+  return en[0];
+}
+let activeBtn=null;
+function resetBtn(){
+  if(activeBtn){activeBtn.textContent=activeBtn.dataset.icon||'▶';activeBtn.classList.remove('playing');activeBtn=null;}
+}
+function stopSpeech(){
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  resetBtn();
+}
+function speak(text,btn){
+  if(!('speechSynthesis' in window)){alert('您的浏览器不支持语音朗读，请使用 Chrome / Edge / Safari。');return;}
+  window.speechSynthesis.cancel();
+  resetBtn();
+  const u=new SpeechSynthesisUtterance(text);
+  const v=pickVoice(); if(v)u.voice=v;
+  u.lang='en-US';
+  u.rate=0.92; u.pitch=1.0;
+  u.onend=resetBtn;
+  u.onerror=resetBtn;
+  if(btn){btn.textContent='⏸';btn.classList.add('playing');activeBtn=btn;}
+  window.speechSynthesis.speak(u);
+}
+const segmentTexts=["Drive a new car off the showroom floor and, before you reach the end of the street, it has lost a fifth of its value. Nothing about the engine or the seats has changed in those ninety seconds. What has changed is what a stranger can know about it. The seller has driven the car, serviced it and watched how it behaves on a cold morning; the buyer sees only a clean shape and a price. In 1970 the economist George Akerlof asked what happens to a market in which information is so asymmetric — where one side knows so much more than the other — and his answer became one of the most cited papers in economics. He called the bad cars lemons, after the American slang for a defective purchase, and the good ones peaches.", "Akerlof's insight was that a buyer who cannot tell a peach from a lemon will not pay the price of a peach. He will offer the average of the two — a rational guess, given what he can see. But at that average price the owner of a peach is losing money, while the owner of a lemon is being overpaid. So the good cars disappear from the showroom, kept by owners who refuse to sell them so cheaply. The cars that remain are, on average, worse than before, and a buyer who notices this lowers his offer again. Then a second group of decent cars withdraws. The process, which Akerlof called adverse selection, feeds on itself: each round of cautious bidding drives out the very quality that the bidder was hoping to find.", "The paper was rejected by several journals before the Quarterly Journal of Economics published it in 1970; one reviewer complained that if the argument were right, no trade could happen at all. Yet markets do not simply collapse. They grow institutions that make quality visible. A dealer offers a warranty, putting his own money behind the car. A seller invests in a reputation that would be destroyed by cheating, which is why a branded chain can charge more than a stranger on a street corner. In the language of economics, these are signals: costly actions that only an honest seller has a reason to make. Akerlof shared the 2001 Nobel Prize in Economic Sciences with Michael Spence and Joseph Stiglitz, who studied how information gaps shape markets.", "The same logic reaches far beyond cars. Insurance, second-hand books, online ratings and job applications all bring together people who know unequal amounts about what is being exchanged. Wherever quality is hard to verify before payment, the price tends to reflect the average rather than the individual, and the best goods have the most to lose from being grouped with the worst. Only when a stranger can separate a peach from a lemon does price begin to reward quality. The lesson is not that buyers are foolish or sellers are dishonest. It is that information itself is a kind of infrastructure: a market without reliable signals cannot reward quality, however much its participants want it to. What saves such a market is not goodwill but a mechanism that makes honesty cheaper than deception."];
+document.querySelectorAll('.play-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(segmentTexts[+b.dataset.seg],b);
+  });
+});
+document.querySelectorAll('.speak-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(b.dataset.word,b);
+  });
+});
+
+/* ---------- Quiz ---------- */
+const quizData=[
+  {q:"Why does a new car lose value within ninety seconds of leaving the showroom? 新车开出展厅九十秒就掉价，原因是什么？",
+   opts:["The engine and seats have already worn out 发动机和座椅已经磨损了（正文说车一点没变）","It has travelled too far to be sold again 行驶里程太长，不能再卖（才九十秒）","What a stranger can know about it has changed 陌生人能知道的信息变了","Buyers suddenly dislike the colour 买家突然不喜欢这个颜色（正文未提）"],
+   ans:2,
+   fb:"正确！第 1 段：Nothing about the engine or the seats has changed... <b>What has changed is what a stranger can know about it.</b> 变的不是车本身，而是信息。"},
+  {q:"In Akerlof's model, why will a buyer offer only the average price? 在阿克洛夫的模型里，买家为什么只肯出平均价？",
+   opts:["Because he cannot tell a peach from a lemon 因为他分不清好车和次品","Because he wants to cheat the seller 因为他想占卖家便宜（不是动机问题）","Because all the cars are actually lemons 因为所有车其实都是次品（不符合假设）","Because the dealer sets a fixed price 因为经销商定死了价格（正文未提）"],
+   ans:0,
+   fb:"正确！第 2 段：a buyer who cannot tell a peach from a lemon will not pay the price of a peach. He will offer the average of the two — <b>a rational guess</b>, given what he can see. 无法分辨时按概率下注，是理性而非愚蠢。"},
+  {q:"What does 'adverse selection' describe in paragraph 2? 第 2 段的「逆向选择」描述的是什么？",
+   opts:["Good drivers are chosen over bad ones 好司机胜过坏司机（与车无关）","Buyers become more cautious over time 买家越来越谨慎（这只是过程的一部分）","A process in which cautious bidding drives out the very quality the bidder wants 谨慎出价反而赶走出价者想要的质量","Sellers lie about their cars 卖家对车况撒谎（模型不假设人人撒谎）"],
+   ans:2,
+   fb:"正确！第 2 段：each round of cautious bidding <b>drives out the very quality that the bidder was hoping to find</b>。好车先退出，市场像拆毛线一样解体（unraveling）。"},
+  {q:"Why did one reviewer object that 'if the argument were right, no trade could happen at all'? 有审稿人反对说「若论证成立，交易根本不可能发生」，为什么？",
+   opts:["He thought the paper was too long 他嫌论文太长（正文未提）","He was using a reductio: the conclusion seemed absurd, so he rejected the premise 他用归谬法：结论太荒诞，故否定前提","He had already published a similar paper 他已发表过类似论文（正文未提）","He believed all trade is dishonest 他认为一切交易都不诚实（曲解原意）"],
+   ans:1,
+   fb:"正确！第 3 段：one reviewer complained that if the argument were right, no trade could happen at all。这是虚拟语气加归谬法——把对方前提推到底，用「显然荒谬」的结论反驳它。"},
+  {q:"According to paragraph 3, why can a warranty work as a signal? 根据第 3 段，质保为什么能充当信号？",
+   opts:["Because the law requires every dealer to offer one 因为法律要求每个经销商都提供（正文未提）","Because warranties make cars faster 因为质保让车跑得更快（无关）","Because buyers like the paperwork 因为买家喜欢那些文件（肤浅）","Because it costs the seller money if the car turns out bad, so a dishonest seller cannot afford to copy it 车出问题要卖家掏钱，不诚实的卖家模仿不起"],
+   ans:3,
+   fb:"正确！第 3 段：A dealer offers a warranty, <b>putting his own money behind the car</b>；these are signals: costly actions that only an honest seller has a reason to make。可信的信号必须有代价。"},
+  {q:"Which statement best captures the writer's final point? 哪一句最准确地概括了作者的结论？",
+   opts:["Buyers should simply trust sellers more 买家应当更信任卖家（正文反对空谈善意）","All markets will eventually collapse 所有市场终将崩溃（正文说市场会自己长出解药）","A market without reliable signals cannot reward quality, however much people want it to 没有可靠信号的市场无法奖励质量，无论人们多想要","Information asymmetry is a minor problem 信息不对称只是小问题（与全文主旨相反）"],
+   ans:2,
+   fb:"正确！第 4 段：a market without reliable signals cannot reward quality, however much its participants want it to；What saves such a market is not goodwill but <b>a mechanism that makes honesty cheaper than deception</b>。"}
+];
+const qb=document.getElementById('quizBox');
+quizData.forEach((item,i)=>{
+  const d=document.createElement('div');d.className='q';
+  let optsHtml=item.opts.map((o,j)=>`<label data-j="${j}"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('');
+  d.innerHTML=`<div class="qt">${i+1}. ${item.q}</div><div class="opts">${optsHtml}</div><div class="feedback"></div><button class="check">检查答案 Check</button>`;
+  qb.appendChild(d);
+  const fb=d.querySelector('.feedback');
+  const check=d.querySelector('.check');
+  check.addEventListener('click',()=>{
+    const sel=d.querySelector('input[name="q'+i+'"]:checked');
+    if(!sel){fb.textContent='请先选择一个答案。';fb.style.color='#b91c1c';return;}
+    const j=+sel.value;
+    d.querySelectorAll('label').forEach(l=>l.classList.remove('correct','wrong'));
+    if(j===item.ans){
+      d.querySelector('label[data-j="'+j+'"]').classList.add('correct');
+      fb.innerHTML='✅ '+item.fb;fb.style.color='#166534';
+    }else{
+      d.querySelector('label[data-j="'+j+'"]').classList.add('wrong');
+      d.querySelector('label[data-j="'+item.ans+'"]').classList.add('correct');
+      fb.innerHTML='❌ 正确答案已标绿。'+item.fb;fb.style.color='#991b1b';
+    }
+  });
+});
+</script>
+<!-- 预生成音频播放层 -->
+<script>
+(function(){
+  var origSpeak=null,origCancel=null;
+  try{origSpeak=window.speechSynthesis.speak.bind(window.speechSynthesis);origCancel=window.speechSynthesis.cancel.bind(window.speechSynthesis);}catch(e){}
+  var currentAudio=null;
+  function stopAll(){if(currentAudio){try{currentAudio.pause();}catch(e){}currentAudio=null;}}
+  function resetBtnSafe(){if(typeof resetBtn==='function'){try{resetBtn();}catch(e){}}}
+
+  /* 动态计算音频路径前缀 */
+  var pageName=(window.location.pathname.split('/').pop()||'').toLowerCase();
+  var audioPrefix='';
+  if(pageName && pageName!=='interactive_lesson.html' && pageName!=='index.html'){
+    audioPrefix=pageName.replace('.html','')+'/';
+  }
+
+  function findAudioFile(text){
+    if(typeof segmentTexts!=='undefined'&&segmentTexts){
+      for(var i=0;i<segmentTexts.length;i++){
+        if(segmentTexts[i]===text)return audioPrefix+'seg'+i+'.mp3';
+      }
+    }
+    var wordEls=document.querySelectorAll('[data-word]');
+    for(var j=0;j<wordEls.length;j++){
+      if(wordEls[j].getAttribute('data-word')===text){
+        var safe=text.replace(/[^a-zA-Z0-9]/g,'_');
+        return audioPrefix+'word_'+safe+'.mp3';
+      }
+    }
+    return null;
+  }
+
+  window.speechSynthesis.speak=function(utterance){
+    stopAll();
+    var text=utterance.text||'';
+    var file=findAudioFile(text);
+    if(file){
+      var audio=new Audio(file);
+      audio.onended=function(){
+        currentAudio=null;
+        if(typeof utterance.onend==='function')utterance.onend();
+        resetBtnSafe();
+      };
+      audio.onerror=function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      };
+      currentAudio=audio;
+      audio.play().then(function(){}).catch(function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      });
+    }else{
+      if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+    }
+  };
+  window.speechSynthesis.cancel=function(){
+    stopAll();
+    if(origCancel){origCancel();}
+    resetBtnSafe();
+  };
+})();
+</script>
+
+</body>
+</html>

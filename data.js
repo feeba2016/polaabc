@@ -8563,6 +8563,73 @@ const EPISODES = [
     ]
   },
   {
+    "level": "B2",
+    "date": "2026-12-01",
+    "title": "The Car That Was Too Good to Sell",
+    "category": "general",
+    "emoji": "🎓",
+    "desc": "B2 高中大学英语",
+    "slug": "2026-12-01-the-car-that-was-too-good-to-sell",
+    "url": "lessons/b2/2026-12-01-the-car-that-was-too-good-to-sell.html",
+    "vocab": [
+      {
+        "word": "asymmetric",
+        "zh": "不对称的（名词 asymmetry）。as-（不）+ symmetric（对称的）。<b>asymmetric information</b> 信息不对称：交易一方比另一方掌握更多信息。形容词前可加 highly / deeply 修饰",
+        "ex": "\"In 1970 the economist George Akerlof asked what happens to a market in which information is so asymmetric — where one side knows so much more than the other — and his answer became one of the most cited papers in economics.\""
+      },
+      {
+        "word": "lemon",
+        "zh": "柠檬；次品。美国俚语里 a lemon 指买后才发现有问题的车或东西，好的叫 peach。<b>a lemon of a car</b> 一辆次品车。经济学首字母大写 The Market for Lemons 是 Akerlof 论文的标题",
+        "ex": "\"He called the bad cars lemons, after the American slang for a defective purchase, and the good ones peaches.\""
+      },
+      {
+        "word": "rational",
+        "zh": "理性的；合理的（副词 rationally，名词 rationality，反义 irrational）。<b>a rational guess</b> 理性猜测：在信息有限时按已知概率做出的最优判断。注意与 reasonable（合情理的）的差别：rational 强调推理链条，reasonable 强调不苛刻",
+        "ex": "\"He will offer the average of the two — a rational guess, given what he can see.\""
+      },
+      {
+        "word": "withdraw",
+        "zh": "退出；撤回（过去式 withdrew，过去分词 withdrawn，名词 withdrawal）。<b>withdraw from the market</b> 退出市场。也可指取款（withdraw money）或退出某种场合",
+        "ex": "\"Then a second group of decent cars withdraws.\""
+      },
+      {
+        "word": "adverse selection",
+        "zh": "逆向选择。adverse 不利的 + selection 选择。信息不对称下，较差的商品反而更容易成交，把好商品挤出市场。<b>adverse</b> 常见搭配：adverse effects 不利影响；adverse conditions 不利条件。与 moral hazard（道德风险）并称两大后果",
+        "ex": "\"The process, which Akerlof called adverse selection, feeds on itself: each round of cautious bidding drives out the very quality that the bidder was hoping to find.\""
+      },
+      {
+        "word": "warranty",
+        "zh": "保修单；质保（复数 warranties）。<b>under warranty</b> 在保修期内。质保之所以能传递信号，是因为劣质品的卖家不敢给出同样承诺——维修成本会吃掉他的利润。注意与 guarantee 的区别：warranty 多为制造商书面承诺",
+        "ex": "\"A dealer offers a warranty, putting his own money behind the car.\""
+      },
+      {
+        "word": "reputation",
+        "zh": "名声；信誉。rep-（回）+ pute（思考）。<b>build / protect / ruin a reputation</b> 建立／保护／毁掉信誉。回头客和品牌溢价，都是信誉可变现的方式；负面义也可说 have a reputation for being late",
+        "ex": "\"A seller invests in a reputation that would be destroyed by cheating, which is why a branded chain can charge more than a stranger on a street corner.\""
+      },
+      {
+        "word": "signal",
+        "zh": "信号；发信号（英式动词过去式 signalled）。在信息经济学里指 <b>costly signal</b>（有代价的信号）：只有高质量的一方才付得起的动作，因而能证明自己的类型。由 Michael Spence 在 1970 年代提出，theory of signalling 信号理论",
+        "ex": "\"In the language of economics, these are signals: costly actions that only an honest seller has a reason to make.\""
+      },
+      {
+        "word": "verify",
+        "zh": "核实；验证（名词 verification，形容词 verifiable）。ver-（真实）+ -ify（使）。<b>verify 强调拿证据确认</b>，比 check（查看）更正式，比 prove（证明）门槛更低；派生词 verify a claim 核实一项说法",
+        "ex": "\"Wherever quality is hard to verify before payment, the price tends to reflect the average rather than the individual, and the best goods have the most to lose from being grouped with the worst.\""
+      },
+      {
+        "word": "infrastructure",
+        "zh": "基础设施（infra- 在下 + structure 结构）。原指道路、桥梁、电网等公共设施；这里引申为市场运行依赖的底层条件，如信息、规则与信任机制。<b>不可数名词</b>，不能说 an infrastructure 或 infrastructures",
+        "ex": "\"It is that information itself is a kind of infrastructure: a market without reliable signals cannot reward quality, however much its participants want it to.\""
+      },
+      {
+        "word": "deception",
+        "zh": "欺骗；欺诈（动词 deceive，形容词 deceptive）。de-（离开）+ ceive（拿）。与 fraud（诈骗，法律用语）相比，deception 更宽泛，指一切使人相信错误之事的行为。<b>by deception</b> 通过欺骗手段",
+        "ex": "\"What saves such a market is not goodwill but a mechanism that makes honesty cheaper than deception.\""
+      }
+    ]
+  },
+  {
     "level": "C1",
     "date": "2026-08-12",
     "title": "When Algorithms Author Life",
