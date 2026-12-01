@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLA NEWS · B2 English — The Line That Would Not Stay Still</title>
+<style>
+:root{
+  --accent:#14532d;
+  --accent2:#9a3412;
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --text:#1f2430;
+  --muted:#67707e;
+  --highlight:#e0ecdf;
+  --border:#e2e7ee;
+  --soft:#f2f5f9;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;}
+#progress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:1000;transition:width .15s ease;}
+header.topbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;gap:14px;}
+.brand{font-weight:800;font-size:20px;color:var(--accent);letter-spacing:.3px;}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px;}
+.level-badge{margin-left:auto;background:var(--accent);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;letter-spacing:1px;}
+.menu-btn{display:none;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:18px;cursor:pointer;}
+.wrap{display:flex;min-height:calc(100vh - 60px);}
+nav.sidebar{width:240px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;}
+nav.sidebar a{display:flex;align-items:center;gap:10px;padding:11px 14px;margin:4px 0;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:14.5px;transition:.2s;}
+nav.sidebar a .ic{font-size:18px;width:24px;text-align:center;}
+nav.sidebar a:hover{background:var(--soft);}
+nav.sidebar a.active{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(20,83,45,.3);}
+main{flex:1;padding:26px clamp(16px,4vw,48px);max-width:980px;margin:0 auto;}
+section{display:none;animation:fade .35s ease;}
+section.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+h1.title{font-size:30px;margin:0 0 4px;color:var(--accent);}
+.subtitle{color:var(--muted);margin-bottom:18px;font-size:15px;}
+h2.sec{font-size:24px;margin:0 0 16px;color:var(--text);border-left:5px solid var(--accent);padding-left:12px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px rgba(31,36,48,.05);}
+.seg{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--soft);margin-bottom:14px;border:1px solid var(--border);flex-wrap:wrap;}
+.seg .num{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;}
+.seg .body{flex:1;min-width:240px;}
+.seg .role{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.seg p{margin:0;}
+.play-btn{background:var(--accent);color:#fff;border:none;border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(20,83,45,.35);}
+.play-btn.playing{animation:pulse 1s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(20,83,45,.5);}70%{box-shadow:0 0 0 12px rgba(20,83,45,0);}100%{box-shadow:0 0 0 0 rgba(20,83,45,0);}}
+.kw{background:var(--highlight);padding:1px 5px;border-radius:6px;cursor:pointer;font-weight:600;border-bottom:2px solid var(--accent2);transition:.15s;}
+.kw:hover{background:#cfe0cf;}
+#tip{position:fixed;z-index:1200;background:#111827;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;line-height:1.5;}
+#tip b{color:#fbbf24;}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.vocab{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;position:relative;transition:.2s;}
+.vocab:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,36,48,.1);}
+.vocab .word{font-weight:800;font-size:18px;color:var(--accent);}
+.vocab .pos{font-size:12px;color:var(--muted);font-weight:700;margin-left:6px;}
+.vocab .zh{color:#374151;font-size:14px;margin:6px 0;}
+.vocab .ex{font-size:13.5px;color:#4b5563;font-style:italic;border-left:3px solid var(--accent2);padding-left:8px;}
+.speak-btn{position:absolute;top:14px;right:14px;background:var(--accent2);color:#fff;border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px;}
+.speak-btn.playing{animation:pulse 1s infinite;}
+.item{margin-bottom:16px;padding-bottom:16px;border-bottom:1px dashed var(--border);}
+.item:last-child{border-bottom:none;}
+.item h3{margin:0 0 6px;color:var(--accent);font-size:17px;}
+.item .zh{color:var(--muted);font-size:14px;margin-bottom:8px;}
+.item .eg{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px;}
+.practice{margin-top:8px;font-size:14px;color:#374151;}
+.practice input{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-top:5px;font-family:inherit;}
+.q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
+.q .qt{font-weight:700;margin-bottom:10px;}
+.q .opts{display:flex;flex-direction:column;gap:8px;}
+.q label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:.15s;font-size:14.5px;}
+.q label:hover{background:var(--soft);}
+.q label.correct{background:#dcfce7;border-color:#22c55e;color:#166534;font-weight:600;}
+.q label.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+.q .feedback{margin-top:10px;font-size:14px;font-weight:600;min-height:20px;}
+.q .check{margin-top:10px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:600;}
+.ext p{margin:10px 0;font-size:15px;}
+.ext h3{color:var(--accent);font-size:18px;margin-top:18px;}
+.ext ul{padding-left:22px;}
+.ext li{margin:6px 0;}
+.ext blockquote{margin:10px 0;padding:10px 14px;background:var(--soft);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-style:italic;color:#374151;}
+.ext blockquote em{font-style:normal;color:var(--muted);font-size:13.5px;display:block;margin-top:6px;}
+.ext .source{font-size:13px;color:var(--muted);}
+table.facts{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;}
+table.facts th,table.facts td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top;}
+table.facts th{background:var(--soft);color:var(--accent);font-weight:700;white-space:nowrap;}
+.goal{display:flex;gap:10px;align-items:flex-start;margin:8px 0;}
+.goal .ic{font-size:20px;}
+.print-btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(20,83,45,.3);}
+.print-btn:hover{filter:brightness(1.05);}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;}
+@media(max-width:780px){
+  .menu-btn{display:block;}
+  nav.sidebar{position:fixed;left:0;top:60px;height:calc(100vh - 60px);transform:translateX(-100%);transition:.25s;z-index:800;box-shadow:6px 0 24px rgba(0,0,0,.12);}
+  nav.sidebar.open{transform:none;}
+  .seg{flex-wrap:wrap;}
+}
+@media print{
+  header.topbar,.menu-btn,nav.sidebar,#progress,.play-btn,.speak-btn,.print-btn,.check{display:none!important;}
+  body{background:#fff;}
+  main{max-width:100%;padding:0;}
+  section{display:block!important;page-break-inside:avoid;}
+  .card,.vocab,.q{border:1px solid #ccc;box-shadow:none;}
+  .kw{background:#e0ecdf;color:#000;}
+  .level-badge{display:none!important;}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="menu">☰</button>
+  <div class="brand">POLA NEWS<small>B2 English Learning · Literature 文学选段</small></div>
+  <div class="level-badge">B2 · 中高级</div>
+</header>
+
+<div class="wrap">
+  <nav class="sidebar" id="sidebar">
+    <a href="#reading" class="active" data-sec="reading"><span class="ic">📖</span> 全文阅读</a>
+    <a href="#vocab" data-sec="vocab"><span class="ic">🔤</span> 词汇表</a>
+    <a href="#patterns" data-sec="patterns"><span class="ic">💡</span> 句型练习</a>
+    <a href="#grammar" data-sec="grammar"><span class="ic">📐</span> 语法点</a>
+    <a href="#quiz" data-sec="quiz"><span class="ic">✅</span> 练习测验</a>
+    <a href="#ext" data-sec="ext"><span class="ic">🌏</span> 中文知识扩展</a>
+    <a href="#about" data-sec="about"><span class="ic">⭐</span> 关于本课</a>
+  </nav>
+
+  <main>
+    <!-- 1. READING -->
+    <section id="reading" class="active">
+      <h1 class="title">The Line That Would Not Stay Still</h1>
+      <p class="subtitle">“生存还是毁灭”是英语文学中被引用最多的一行，可它在三个早期版本里并不一样。一句“不朽”的台词，其实是一道小小的编辑难题｜点高亮词看释义，点 ▶ 听朗读</p>
+
+      <div class="card">
+        <div class="seg">
+          <div class="num">1</div>
+          <div class="body">
+            <div class="role">Paragraph 1 · One Line, Several Wordings 一行字，几种写法</div>
+            <p>Nearly four hundred years after it was written, the most quoted line in English literature still sits uneasily on the page. Every schoolchild can recite it: To be, or not to be, that is the question. But the sentence exists in more than one wording, and the differences are not <span class="kw" data-def="cosmetic 表面的；装点门面的（名词 cosmetics 化妆品）。cosmetic changes 指只改外观、不动实质的变化。这里说差异 not cosmetic，即差异涉及意义，不只是拼写或标点不同">cosmetic</span>. The play that contains it, Hamlet, survives from the years around 1600 in three early versions, and each prints the speech differently. Open the versions side by side and the opening line itself divides: one reads 'that is the question', while another reads 'ay, there's the point'. A third, printed after the playwright's death, mostly follows the first. What looks like a single <span class="kw" data-def="immortal 不朽的；永存的（im- 不 + mortal 会死的）。与 mortal（凡人的／致命的）相对。immortal line 不朽的诗句，是文学评论里的常见说法，并非字面意义上的“不死”">immortal</span> line is, in fact, a small editorial problem.</p>
+          </div>
+          <button class="play-btn" data-seg="0" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">2</div>
+          <div class="body">
+            <div class="role">Paragraph 2 · Three Early Texts 三份早期文本</div>
+            <p>The earliest of the three is a 1603 <span class="kw" data-def="quarto 四开本（复数 quartos，缩写 Q）。指一张大纸折成四叶、八页的早期印刷书册，与对开本 folio 相对。Q1/Q2 是《哈姆雷特》1603 与 1604–05 年的两个四开本">quarto</span> known as Q1, discovered only in 1823. It is much shorter than the others, and its language often looks rough. Editors once called it the bad quarto, though some now read it as a touring script or a <span class="kw" data-def="reconstruction 重建本；复原稿（动词 reconstruct，形容词 reconstructed）。re-（重新）+ construct（构造）。memorial reconstruction 记忆复原说：认为 Q1 是演员凭记忆写下的脚本">reconstruction</span> from memory, and the question remains <span class="kw" data-def="unsettled 未解决的；不确定的（settle 解决 + un- 否定）。an unsettled question 悬而未决的问题。比 unsolved 更强调“还在争论、没有定论”">unsettled</span>. In Q1 the speech comes earlier in the play and opens 'To be, or not to be, ay, there's the point'. Q2, printed in 1604–05, is the earliest text scholars generally trust and gives us the familiar wording. The First Folio of 1623, the collected edition that preserved many of Shakespeare's plays, follows Q2 but not exactly: it prints 'enterprises of great pith and moment' where Q2 has 'pitch and moment'.</p>
+          </div>
+          <button class="play-btn" data-seg="1" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">3</div>
+          <div class="body">
+            <div class="role">Paragraph 3 · A Speech With Listeners 有听众的独白</div>
+            <p>The small differences change the shape of the thought. 'That is the question' announces a philosophical inquiry; 'ay, there's the point' sounds like a performer catching himself mid-sentence, reaching for the exact place where the difficulty lies. Even the word that follows has shifted: Q2 and the Folio warn of 'the dread of something after death', while Q1 speaks of 'the joyful hope of this'. One <span class="kw" data-def="variant 异文；变体（形容词 various，动词 vary）。文本校勘里 variant 指同一处在传抄或刊刻中出现的不同写法。variant reading 异文，是版本研究的基本单位">variant</span> makes fear the reason we endure life; the other makes expectation. Nor is the speech quite the private outburst it appears to be. In the received scene the king and his adviser have hidden to <span class="kw" data-def="overhear 偷听到；无意中听到（over- 越过 + hear）。overhear 强调“并非对着你说，你却听见了”，与 eavesdrop（刻意偷听）语气不同">overhear</span> it, so a <span class="kw" data-def="soliloquy 独白（复数 soliloquies）。sol-（单独）+ loqui（说话）。指角色独自一人向观众吐露心声的戏剧手法；与之相对的是 aside（旁白）与 dialogue（对白）">soliloquy</span> that seems to bare a man's soul is also a performance before an audience — including one that intends to use what it hears.</p>
+          </div>
+          <button class="play-btn" data-seg="2" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">4</div>
+          <div class="body">
+            <div class="role">Paragraph 4 · Which Reading Is the Play? 哪一个版本才是这部戏</div>
+            <p>For editors, these variants raise a question with no comfortable answer: which reading is the play? A <span class="kw" data-def="composite 拼合的；合成的（动词 compose，名词 composition）。composite text 指编者把多个版本的文字拼在一起形成的“理想文本”，它比任何现存版本都完整，却从未在任何舞台上真正存在过">composite</span> text assembled from more than one source can look more complete than any surviving copy, yet it never existed on any stage. Some modern editions print the versions side by side instead of choosing, letting the reader watch the line change shape. The habit is older than it sounds. Readers of any widely copied work — a poem passed down in <span class="kw" data-def="manuscript 手稿；抄本（形容词 manual 手工的）。manuscript 指印刷术之前或之外由人工抄写的文本；与 print（印本）、inscription（铭文）相对">manuscript</span>, a song learned by ear, a speech repeated from memory — know that repetition is never perfectly <span class="kw" data-def="faithful 忠实的；准确的（名词 faith，反义 unfaithful）。be faithful to the original 忠实于原作。在传抄语境里，faithful 指“不走样”，但完全不走样的复制其实不存在">faithful</span>. What survives is not a single original but a family of versions, each with its own claim to the text. The most quoted line in English is a reminder that even famous words have a history.</p>
+          </div>
+          <button class="play-btn" data-seg="3" aria-label="play">▶</button>
+        </div>
+      </div>
+    </section>
+    <!-- 2. VOCAB -->
+    <section id="vocab">
+      <h2 class="sec">🔤 词汇表 Core Vocabulary</h2>
+      <p class="subtitle">11 个 B2 核心词，全部出自正文｜点 🔊 听发音，例句均取自课文原句</p>
+      <div class="card vocab-grid">
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="cosmetic">🔊</button><div class="word">cosmetic<span class="pos">adj.</span></div><div class="zh">表面的；装点门面的（名词 cosmetics 化妆品）。<b>cosmetic changes</b> 只改外观、不动实质的变化。这里说差异 not cosmetic，即差异涉及意义，不只是拼写或标点不同</div><div class="ex">"But the sentence exists in more than one wording, and the differences are not cosmetic."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="immortal">🔊</button><div class="word">immortal<span class="pos">adj.</span></div><div class="zh">不朽的；永存的（im- 不 + mortal 会死的）。与 mortal（凡人的／致命的）相对。<b>immortal line</b> 不朽的诗句，是文学评论里的常见说法，并非字面意义的“不死”</div><div class="ex">"What looks like a single immortal line is, in fact, a small editorial problem."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="quarto">🔊</button><div class="word">quarto<span class="pos">n.</span></div><div class="zh">四开本（复数 quartos，缩写 Q）。一张大纸折成四叶、八页的早期印刷书册，与对开本 folio 相对。<b>Q1 / Q2</b> 是《哈姆雷特》1603 与 1604–05 年的两个四开本</div><div class="ex">"The earliest of the three is a 1603 quarto known as Q1, discovered only in 1823."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="reconstruction">🔊</button><div class="word">reconstruction<span class="pos">n.</span></div><div class="zh">重建本；复原稿（动词 reconstruct）。re-（重新）+ construct（构造）。<b>memorial reconstruction</b> 记忆复原说：认为 Q1 是演员凭记忆写下的脚本。注意 reconstruction 也可指实物重建</div><div class="ex">"Editors once called it the bad quarto, though some now read it as a touring script or a reconstruction from memory, and the question remains unsettled."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="unsettled">🔊</button><div class="word">unsettled<span class="pos">adj.</span></div><div class="zh">未解决的；不确定的（settle 解决 + un- 否定）。<b>an unsettled question</b> 悬而未决的问题。比 unsolved 更强调“还在争论、没有定论”；也可形容人心神不宁</div><div class="ex">"Editors once called it the bad quarto, though some now read it as a touring script or a reconstruction from memory, and the question remains unsettled."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="variant">🔊</button><div class="word">variant<span class="pos">n./adj.</span></div><div class="zh">异文；变体（形容词 various，动词 vary）。文本校勘里 variant 指同一处在传抄或刊刻中出现的不同写法。<b>variant reading</b> 异文，是版本研究的基本单位</div><div class="ex">"One variant makes fear the reason we endure life; the other makes expectation."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="overhear">🔊</button><div class="word">overhear<span class="pos">v.</span></div><div class="zh">偷听到；无意中听到（over- 越过 + hear）。<b>overhear 强调“并非对着你说，你却听见了”</b>，与 eavesdrop（刻意偷听）语气不同。过去式 / 过去分词 overheard</div><div class="ex">"In the received scene the king and his adviser have hidden to overhear it, so a soliloquy that seems to bare a man's soul is also a performance before an audience — including one that intends to use what it hears."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="soliloquy">🔊</button><div class="word">soliloquy<span class="pos">n.</span></div><div class="zh">独白（复数 soliloquies）。sol-（单独）+ loqui（说话）。指角色独自一人向观众吐露心声的戏剧手法；与之相对的是 <b>aside</b>（旁白）与 <b>dialogue</b>（对白）</div><div class="ex">"In the received scene the king and his adviser have hidden to overhear it, so a soliloquy that seems to bare a man's soul is also a performance before an audience — including one that intends to use what it hears."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="composite">🔊</button><div class="word">composite<span class="pos">adj./n.</span></div><div class="zh">拼合的；合成的（动词 compose，名词 composition）。<b>composite text</b> 指编者把多个版本的文字拼在一起形成的“理想文本”，它比任何现存版本都完整，却从未在任何舞台上真正存在过</div><div class="ex">"A composite text assembled from more than one source can look more complete than any surviving copy, yet it never existed on any stage."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="manuscript">🔊</button><div class="word">manuscript<span class="pos">n.</span></div><div class="zh">手稿；抄本（形容词 manual 手工的）。manuscript 指印刷术之前或之外由人工抄写的文本；与 <b>print</b>（印本）、<b>inscription</b>（铭文）相对</div><div class="ex">"Readers of any widely copied work — a poem passed down in manuscript, a song learned by ear, a speech repeated from memory — know that repetition is never perfectly faithful."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="faithful">🔊</button><div class="word">faithful<span class="pos">adj.</span></div><div class="zh">忠实的；准确的（名词 faith，反义 unfaithful）。<b>be faithful to the original</b> 忠实于原作。在传抄语境里指“不走样”，但完全不走样的复制其实不存在</div><div class="ex">"Readers of any widely copied work — a poem passed down in manuscript, a song learned by ear, a speech repeated from memory — know that repetition is never perfectly faithful."</div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--accent);">词族速记 Word Webs</h3>
+        <p class="ext"><b>① 「版本」三件套：</b><b>quarto</b> 四开本 · <b>folio</b> 对开本 · <b>manuscript</b> 手稿。加上形容词 <b>variant</b>（异文的）与 <b>composite</b>（拼合的），就读得懂一页校勘记。<br>
+        <b>② 「听」的远近：</b><b>hear</b> 听见 → <b>overhear</b> 无意中听到 → <b>eavesdrop</b> 刻意偷听 → <b>listen in</b> 旁听。语气一个比一个有意图。<br>
+        <b>③ 「复制」链：</b><b>copy</b> 抄写 → <b>reproduce</b> 复制 → <b>reconstruction</b> 复原 → <b>faithful</b> 忠实的。传抄的定律：每一次复制都会偏离一点点。<br>
+        <b>④ 否定前缀两兄弟：</b><b>im-</b>mortal（不朽）· <b>un-</b>settled（未定）· <b>in-</b>exact（不精确）。注意 im- 只出现在 b/m/p 前：immortal、impossible、imbalance。<br>
+        <b>⑤ 「表面」的搭配：</b><b>cosmetic changes</b> 表面改动 → <b>superficial</b> 肤浅的 → <b>on the surface</b> 表面上。反义：<b>fundamental</b> 根本的、<b>substantive</b> 实质性的。<br>
+        <b>⑥ 戏剧术语：</b><b>soliloquy</b> 独白 · <b>aside</b> 旁白 · <b>dialogue</b> 对白 · <b>monologue</b> 独角戏／长篇独讲。别把 soliloquy 与 monologue 混用：前者是戏剧手法，后者更宽泛。</p>
+      </div>
+    </section>
+
+    <!-- 3. SENTENCE PATTERNS -->
+    <section id="patterns">
+      <h2 class="sec">💡 句型练习 Key Sentence Patterns</h2>
+      <p class="subtitle">5 个高级句型，全部取自正文原句，语法板块逐一拆解</p>
+      <div class="card">
+        <div class="item">
+          <h3>1. What 主语从句 + in fact 插入语 · What looks like a single immortal line is, in fact, a small editorial problem.</h3>
+          <div class="zh">结构：<b>What + 从句</b> 作主语（相当于 the thing that looks like...），<b>is</b> 为系动词，<b>in fact</b> 是插入语，两边逗号隔开，表语是 a small editorial problem。<b>写作提示</b>：想推翻一个表面印象，用 <b>What looks like X is, in fact, Y</b>——先承认它“看起来像 X”，再把真实判断放在 Y 上，比直接说 You are wrong 更有力。</div>
+          <div class="eg">What looks like a single immortal line is, in fact, a small editorial problem.</div>
+          <div class="practice">仿写：看起来像一个小错误的东西，其实是一道版本难题。
+            <input type="text" placeholder="What looks like a small error is, in fact, ..." data-ans="What looks like a small error is, in fact, a textual problem.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>2. where 引导的对比状语从句 · it prints 'enterprises of great pith and moment' where Q2 has 'pitch and moment'</h3>
+          <div class="zh">结构：<b>主句 + where + 从句</b>，这里的 <b>where 不是“在哪里”，而是“ whereas（而）”</b>，引出两版本的对照：folio 印 pith，Q2 作 pitch。<b>判别</b>：where 从句里若没有地点含义、而是在对比两件事，就译作“ whereas / 而”。<b>写作提示</b>：写文本对照、数据对照时，<b>A says X where B says Y</b> 比 while / whereas 更简洁，还能省掉一个连词。</div>
+          <div class="eg">The First Folio of 1623, the collected edition that preserved many of Shakespeare's plays, follows Q2 but not exactly: it prints 'enterprises of great pith and moment' where Q2 has 'pitch and moment'.</div>
+          <div class="practice">仿写：通行本作“穿空”，另一个本子作“崩云”。
+            <input type="text" placeholder="The common edition reads ... where another version has ..." data-ans="The common edition reads chuan kong where another version has beng yun.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>3. Nor + be + 主语 的倒装 · Nor is the speech quite the private outburst it appears to be.</h3>
+          <div class="zh">结构：<b>Nor + is + 主语 + 表语</b>。当 nor / neither 置于句首表示“也不”，主句要<b>部分倒装</b>：把 be 动词 is 提到主语 the speech 前面。<b>难点</b>：句末 <b>it appears to be</b> 是省略了关系代词 that 的定语从句，修饰 the private outburst（= that it appears to be）。<b>写作提示</b>：想说“这也不是它看上去那样”，<b>Nor is it quite what it appears to be</b> 是很有文学感的写法。</div>
+          <div class="eg">Nor is the speech quite the private outburst it appears to be.</div>
+          <div class="practice">仿写：这也不是它看上去那么简单的一句台词。
+            <input type="text" placeholder="Nor is the line quite ..." data-ans="Nor is the line quite the simple sentence it appears to be.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>4. 过去分词作后置定语 + yet 转折 · A composite text assembled from more than one source can look more complete than any surviving copy, yet it never existed on any stage.</h3>
+          <div class="zh">结构：主语 A composite text 后接过去分词短语 <b>assembled from more than one source</b> 作后置定语（= which is assembled from...）；谓语 can look 后接<b>比较级 more complete than any surviving copy</b>；<b>yet</b> 引出转折，说明这个“理想文本”从未真实存在。<b>要点</b>：过去分词作定语表被动、完成；单个分词可前置（a printed text），短语一律后置。</div>
+          <div class="eg">A composite text assembled from more than one source can look more complete than any surviving copy, yet it never existed on any stage.</div>
+          <div class="practice">仿写：一本由多个抄本拼成的书，可能比任何现存抄本都完整，却从未真正被人读过。
+            <input type="text" placeholder="A book pieced together from several copies can look ..." data-ans="A book pieced together from several copies can look more complete than any surviving copy, yet no one ever read it.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>5. What 主语从句 + not A but B + 独立主格 · What survives is not a single original but a family of versions, each with its own claim to the text.</h3>
+          <div class="zh">结构：<b>What survives</b> 作主语 + is + <b>not A but B</b>（不是单一原本，而是一组版本）；句末 <b>each with its own claim to the text</b> 是<b>独立主格结构</b>：each 是逻辑主语，with 短语作补足语，用逗号与主句隔开，相当于 and each has its own claim。<b>写作提示</b>：想给结论加一个“各自如何”的补充，用独立主格比再写一个 and 句子更紧凑、更有节奏。</div>
+          <div class="eg">What survives is not a single original but a family of versions, each with its own claim to the text.</div>
+          <div class="practice">仿写：传下来的是一组异文，每一处都有它自己的理由。
+            <input type="text" placeholder="What survives is not ... but ..., each with ..." data-ans="What survives is not one reading but a set of variants, each with its own reason.">
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 4. GRAMMAR -->
+    <section id="grammar">
+      <h2 class="sec">📐 语法点 Grammar Focus</h2>
+      <p class="subtitle">5 个语法点，例句均取自正文</p>
+      <div class="card">
+        <div class="item">
+          <h3>① what 引导的主语从句：一个词顶一个名词加关系词</h3>
+          <div class="zh"><b>What looks like a single immortal line</b> 与 <b>What survives</b> 都是 what 引导的主语从句。what 相当于 <b>the thing that / the things that</b>，本身内含关系词，前面不能再加名词。<b>判别口诀</b>：从句里缺主语或宾语、前面又没有先行词 → 用 what；前面有名词（the line, the text）→ 用 that / which。注意 what 从句作主语时谓语一般用单数：<b>What survives is</b> a family of versions.</div>
+          <div class="eg">What looks like a single immortal line is, in fact, a small editorial problem.</div>
+          <div class="eg" style="margin-top:8px;">What survives is not a single original but a family of versions, each with its own claim to the text.</div>
+        </div>
+
+        <div class="item">
+          <h3>② where 的第二种用法：引出对照，而非地点</h3>
+          <div class="zh">我们最熟的 where 是地点副词，但在校勘和评论里，<b>where 常相当于 whereas</b>，用来把两个版本并排：<b>it prints pith and moment where Q2 has pitch and moment</b>。这里没有“在哪里”的意思，而是“而 Q2 作……”。<b>同类连词</b>：while（而）、whereas（然而）、by contrast（相比之下）。<b>写作提醒</b>：where 引出的对照从句要紧贴被对照的那一句，否则读者会误读成地点。</div>
+          <div class="eg">The First Folio of 1623, the collected edition that preserved many of Shakespeare's plays, follows Q2 but not exactly: it prints 'enterprises of great pith and moment' where Q2 has 'pitch and moment'.</div>
+        </div>
+
+        <div class="item">
+          <h3>③ Nor 置于句首的倒装 + 定语从句省略关系代词</h3>
+          <div class="zh"><b>Nor / Neither + be / 助动词 + 主语</b> 表示“也不……”，必须部分倒装：<b>Nor is the speech</b> quite the private outburst...，正常语序是 The speech is not quite...。<b>关键例外</b>：若 nor 连接的是两个并列主语而不是句子，就不倒装。<b>句末还有一处省略</b>：the private outburst <b>(that) it appears to be</b>——关系代词在从句里作表语时可以省略。这个句型把“否定 + 纠正期待”合并成一句，很适合学术写作。</div>
+          <div class="eg">Nor is the speech quite the private outburst it appears to be.</div>
+        </div>
+
+        <div class="item">
+          <h3>④ 分词作后置定语：现在分词 vs 过去分词</h3>
+          <div class="zh"><b>现在分词</b>表主动、进行：<b>the most quoted line</b>（被引得最多的）其实也是过去分词；<b>a speech repeated from memory</b>（凭记忆复述的演讲）是过去分词，表被动。<b>过去分词短语</b> <b>assembled from more than one source</b> 修饰 a composite text，= which is assembled from...。<b>判别</b>：名词与分词是主动关系用 -ing（a line changing shape），被动关系用 -ed（a text assembled from copies）。<b>规则</b>：单个分词多前置，分词短语一律后置。</div>
+          <div class="eg">A composite text assembled from more than one source can look more complete than any surviving copy, yet it never existed on any stage.</div>
+          <div class="eg" style="margin-top:8px;">Readers of any widely copied work — a poem passed down in manuscript, a song learned by ear, a speech repeated from memory — know that repetition is never perfectly faithful.</div>
+        </div>
+
+        <div class="item">
+          <h3>⑤ 独立主格结构：each with its own claim</h3>
+          <div class="zh"><b>独立主格</b>= 逻辑主语 + 分词／介词短语／形容词，用逗号与主句隔开，本身不是完整句子。<b>each with its own claim to the text</b> 里，each 是逻辑主语，with 短语是补足语，= and each has its own claim to the text。<b>常见形式</b>：weather permitting（天气允许的话）、the meeting over（会议结束后）、books in hand（手里拿着书）。<b>写作提醒</b>：独立主格的逻辑主语不能和主句主语相同，否则就成了悬垂结构。它常跟在 not A but B 后，给结论补一个漂亮的收尾。</div>
+          <div class="eg">What survives is not a single original but a family of versions, each with its own claim to the text.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. QUIZ -->
+    <section id="quiz">
+      <h2 class="sec">✅ 练习测验 Comprehension Quiz</h2>
+      <div id="quizBox"></div>
+    </section>
+    <!-- 6. EXTENSION -->
+    <section id="ext">
+      <h2 class="sec">🌏 中文知识扩展 Extension</h2>
+      <div class="card ext">
+
+        <h3>一、三份早期文本：Q1、Q2 与 First Folio</h3>
+        <p>《哈姆雷特》没有“作者亲笔定稿”传世。今天读者手里的文字，来自十七世纪初的几份早期印本，它们彼此并不一致：</p>
+        <table class="facts">
+          <tr><th>版本</th><th>年份</th><th>基本情况</th></tr>
+          <tr><td><b>Q1</b> 第一四开本</td><td>1603</td><td>最早印本，篇幅明显短，语言常显粗糙，旧称 bad quarto（坏四开本）；1823 年才被重新发现。含一些 Q2／F1 没有的舞台指示</td></tr>
+          <tr><td><b>Q2</b> 第二四开本</td><td>1604–05</td><td>被公认为早期最可信的文本，篇幅最长，学者一般以此为底本</td></tr>
+          <tr><td><b>F1</b> 第一对开本</td><td>1623</td><td>莎士比亚去世后由同人编纂的合集，收了许多剧作；与 Q2 大体相同但有出入</td></tr>
+        </table>
+        <p>关于 Q1 的性质，学界至今没有定论：传统看法认为它是演员凭记忆复原的“坏四开本”；也有学者认为它是为巡回演出准备的<b>缩减本</b>，或保留了更早的演出形态。本课正文用 <b>the question remains unsettled</b> 一句带过，不作裁决——因为现有证据不足以支持任何一个单一结论。</p>
+
+        <h3>二、同一句台词，两种开头</h3>
+        <p>把三个版本的开篇并排看，差别一眼可见：</p>
+        <table class="facts">
+          <tr><th></th><th>开头两行</th><th>读起来像什么</th></tr>
+          <tr><td><b>通行本</b>（据 F1 校 Q2）</td><td>To be, or not to be, that is the question:<br>Whether 'tis nobler in the mind to suffer...</td><td>一个哲学命题的宣告：下面要比较两种处境</td></tr>
+          <tr><td><b>Q1</b> 1603</td><td>To be, or not to be, ay, there's the point,<br>To die, to sleep, is that all? Aye all:</td><td>像演员说到一半忽然停住，去找那个“难点到底在哪”</td></tr>
+        </table>
+        <p>差异不只在措辞，更在<b>思想的形状</b>。that is the question 先把问题摆成一个可供分析的题目；ay, there's the point 则把注意力引向“关键处”——一个正在思考的人，而不是一份写好的论文。正文里那句 <b>sounds like a performer catching himself mid-sentence</b> 就是在描述这种语感差别。</p>
+        <p>紧跟着的一处差别更耐人寻味：通行本说 <b>the dread of something after death</b>（对死后之事的畏惧），Q1 却说 <b>the joyful hope of this</b>（对此的欣喜希望）。一个把忍耐人生归于恐惧，一个归于期待——几乎同一段话，动机被翻了个面。</p>
+
+        <h3>三、这段“独白”其实有人偷听</h3>
+        <p>按通行文本的舞台调度，哈姆雷特上场前，国王克劳狄斯与御前大臣波洛涅斯已经安排奥菲莉亚与他相遇，自己<b>躲起来偷听</b>。所以这段看似袒露灵魂的 soliloquy，其实是对着一群听众說的——其中一位还打算把听到的内容拿去用。</p>
+        <p>这一点改变了独白的性质：它不是“独自一人时说出的话”，而是<b>一场被观看的沉思</b>。演员可以把它演成泄露心事，也可以演成说给暗处听的话；两种处理都有文本依据。课文用 <b>a performance before an audience — including one that intends to use what it hears</b> 把这层张力写出来，但不替读者选定一种演法。</p>
+
+        <h3>四、编者难题：合成一个“理想文本”吗</h3>
+        <p>早期编辑（如十八世纪的 Theobald）惯用的办法，是把 Q2 与 F1 各有长处的地方合并，做成一份“全文”。这种做法产出过长期通行的标准本，但代价是：读者手里那份文字，<b>在任何历史上都不存在过</b>。另一派学者则认为“独一无二的原本”本就是个不现实的想法——戏剧有文本，但未必有单一真本。</p>
+        <p>今天不少现代版本改变策略：<b>并列呈现</b>几个版本，让读者亲眼看着一行字改了模样。本课采用的正是这种态度——不宣布哪个“正确”，而是把差异本身当成内容。正文末句 <b>even famous words have a history</b>，意思就在这里：越是熟到能背的话，越容易忘了它经历过传抄、刊刻与编辑。</p>
+
+        <h3>五、中外对照：苏轼《念奴娇》的异文</h3>
+        <p>同一首名作有多个版本，并不是西方独有。南宋洪迈《容斋续笔》卷八记载了一条很早就有的异文记录：有人说元不伐家里藏有黄庭坚手书的东坡《念奴娇》，与当时传唱的本子有好几处不同——</p>
+        <table class="facts">
+          <tr><th>位置</th><th>通行本</th><th>洪迈所记手书本</th></tr>
+          <tr><td>起句</td><td>浪淘尽</td><td>浪声沈</td></tr>
+          <tr><td>赤壁</td><td>三国周郎赤壁</td><td>三国孙吴赤壁</td></tr>
+          <tr><td>写景</td><td>乱石穿空，惊涛拍岸</td><td>乱石崩云，惊涛掠岸</td></tr>
+          <tr><td>结句</td><td>人生如梦</td><td>人生如寄（另本作“人间如梦”）</td></tr>
+        </table>
+        <p>洪迈同时说明：他并未见过那幅字，只是转述友人所言。这条材料的价值与限度都在这句话里——它说明<b>早在南宋，这篇词就已经不止一种写法</b>；但它本身也是二手转述，不能当成苏轼亲定的定本。</p>
+        <p>读这组对照时要守住三点辨析：</p>
+        <ul>
+          <li><b>① 都说明“名作不等于只有一个定本”。</b>《哈姆雷特》与《念奴娇》都是最广为人知的句子，也都留下了多种写法。把“流传最广”当成“唯一正确”，是两种传统里都会犯的错。</li>
+          <li><b>② 证据形态不同。</b>莎剧的差异来自早期<b>印刷本</b>（Q1／Q2／F1），可逐字对勘；东坡词的这条差异出自<b>宋人笔记里对手书作品的转述</b>，连记录者本人都说未见原迹。两者的可靠程度不同，不能等量齐观。</li>
+          <li><b>③ 异文不是“纠错”。</b>“崩云／掠岸”与“穿空／拍岸”各有自身的语感与气势，通行本流传千年自有其理由；校勘的工作是标明底本与异文，不是宣布某一处“本来就该这样写”。</li>
+        </ul>
+        <p>安全声明照旧：这一节只对照<b>文本传递的方式</b>，不比文学高下，不评价任何时期、地区或机构的整理工作。</p>
+
+        <h3>六、把话说窄：本课不做的几件事</h3>
+        <ul>
+          <li><b>不裁决 Q1 的性质。</b>记忆复原说、巡回缩减本说等并存，正文只写 unsettled，不宣布定论。</li>
+          <li><b>不把“偷听的独白”当唯一演法。</b>只陈述舞台调度这一事实，不替演员和读者选定解释。</li>
+          <li><b>不宣布哪个版本“正确”。</b>并列呈现差异，是当代编辑的一种方法，不是新的定本。</li>
+          <li><b>不把洪迈的转述当亲见。</b>他明言未见黄庭坚手书原迹，扩展已如实写明，不将其升格为权威定本。</li>
+          <li><b>不做优劣比较。</b>第五节只比证据形态与传递方式，不涉及文学价值排名，也不评价任何现实制度或群体。</li>
+        </ul>
+
+        <h3>七、参考来源</h3>
+        <p class="source">William Shakespeare, <i>Hamlet</i>: First Quarto (1603), Second Quarto (1604–05), First Folio (1623)；通行文本据 First Folio 参照 Q2 校订 · University of Toronto Representative Poetry Online, <i>Hamlet (excerpts): To be or not to be</i>（F1, sig. oo5r，附异文注）· 洪迈《容斋续笔》卷八（记黄庭坚手书本东坡《念奴娇》异文）· 《御定词谱》卷二十八、《词综》卷六所收《念奴娇》文本。Q1 性质诸说与“合成文本”之争均按学界通行综述陈述，不作定论。</p>
+
+      </div>
+    </section>
+    <!-- 7. ABOUT -->
+    <section id="about">
+      <h2 class="sec">⭐ 关于本课 About This Lesson</h2>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--accent);">本课内容</h3>
+        <p style="margin-top:0;"><b>类别：</b>📚 文学选段 Literature　|　<b>级别：</b>B2 中高级　|　<b>主题：</b>《哈姆雷特》“生存还是毁灭”在 Q1、Q2 与 First Folio 三个早期版本中的异文，以及这些差异如何改变句子的思想形状。</p>
+        <p>那句人人能背的台词，在 1603 年的 Q1 里开头是 ay, there's the point，而且位置更靠前；1604–05 年的 Q2 与 1623 年的对开本才给出我们熟悉的 that is the question。连“对死后之事的畏惧”在 Q1 里都变成了“欣喜的希望”。更妙的是，这段独白在舞台上有人偷听。本课不裁决哪个版本正确，而是把异文当成内容：传下来的不是单一原本，而是一组各有理由的版本。</p>
+
+        <h3 style="color:var(--accent);">学习目标 Learning Goals</h3>
+        <div class="goal"><span class="ic">🎯</span><div><b>词汇：</b>掌握 11 个 B2 级文学与版本学词汇（cosmetic · immortal · quarto · reconstruction · unsettled · variant · overhear · soliloquy · composite · manuscript · faithful），并分清 quarto / folio、soliloquy / aside 的差异。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>阅读：</b>读懂约 500 词的文学评论文，能追踪“名句的裂缝 → 三个早期文本 → 措辞改变思想 → 偷听的独白 → 编辑方法 → 落点”这条论证链。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>语法：</b>掌握五种高级结构——what 主语从句、where 引出对照、Nor 置于句首的倒装、过去分词后置定语、独立主格结构。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>思维：</b>练习一个可迁移的提问方式：<b>这句人人都会说的话，它的“版本”是什么？</b>用在引语、名言和流传的数字上，答案往往不同。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>对照：</b>通过东坡《念奴娇》的异文，理解“流传最广”不等于“唯一正确”；同时注意两者证据形态不同，只比传递方式，不比高下。</div></div>
+
+        <h3 style="color:var(--accent);">核心句背下来 Core Sentences</h3>
+        <div class="item" style="border-bottom:none;">
+          <div class="eg">1. What looks like a single immortal line is, in fact, a small editorial problem.</div>
+          <div class="eg" style="margin-top:8px;">2. The First Folio of 1623, the collected edition that preserved many of Shakespeare's plays, follows Q2 but not exactly: it prints 'enterprises of great pith and moment' where Q2 has 'pitch and moment'.</div>
+          <div class="eg" style="margin-top:8px;">3. Nor is the speech quite the private outburst it appears to be.</div>
+          <div class="eg" style="margin-top:8px;">4. A composite text assembled from more than one source can look more complete than any surviving copy, yet it never existed on any stage.</div>
+          <div class="eg" style="margin-top:8px;">5. What survives is not a single original but a family of versions, each with its own claim to the text.</div>
+        </div>
+
+        <button class="print-btn" onclick="window.print()">🖨️ 打印本页 Print</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>POLA NEWS · B2 English Learning · 2026-11-30 · 文学选段 Literature｜《哈姆雷特》名句：一行字，几种写法</footer>
+
+
+<div id="tip"></div>
+<script>
+/* ---------- Sidebar ---------- */
+const sidebar=document.getElementById('sidebar');
+const menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.querySelectorAll('nav.sidebar a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const sec=a.dataset.sec;
+    document.querySelectorAll('nav.sidebar a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(sec).classList.add('active');
+    sidebar.classList.remove('open');
+    stopSpeech();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---------- Progress bar ---------- */
+const prog=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const sc=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  prog.style.width=(sc*100)+'%';
+});
+
+/* ---------- Tooltip ---------- */
+const tip=document.getElementById('tip');
+document.querySelectorAll('.kw').forEach(w=>{
+  w.addEventListener('click',e=>{
+    e.stopPropagation();
+    tip.innerHTML='<b>'+(w.textContent)+'</b><br>'+(w.dataset.def||'');
+    tip.style.display='block';
+    const r=w.getBoundingClientRect();
+    let top=r.bottom+8, left=r.left;
+    if(left+280>window.innerWidth)left=window.innerWidth-290;
+    tip.style.top=top+'px';tip.style.left=left+'px';
+  });
+});
+document.addEventListener('click',()=>{tip.style.display='none';});
+
+/* ---------- Pattern practice check ---------- */
+document.querySelectorAll('.practice input').forEach(inp=>{
+  inp.addEventListener('blur',()=>{
+    const v=(inp.value||'').trim();
+    const key=(inp.dataset.ans||'').trim();
+    if(!v){inp.style.borderColor='';return;}
+    const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+    inp.style.borderColor=(norm(v)===norm(key))?'#22c55e':'#ef4444';
+  });
+});
+
+/* ---------- Web Speech API ---------- */
+let voices=[];
+function loadVoices(){voices=window.speechSynthesis.getVoices()||[];}
+if('speechSynthesis' in window){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged=loadVoices;
+}
+function pickVoice(){
+  const en=(voices||[]).filter(v=>(v.lang||'').toLowerCase().startsWith('en'));
+  if(!en.length)return null;
+  const match=p=>en.find(p);
+  let v=match(v=>/enhanced/i.test(v.name)&&/(female|woman)/i.test(v.name)); if(v)return v;
+  v=match(v=>/samantha/i.test(v.name)); if(v)return v;
+  v=match(v=>/zira/i.test(v.name)); if(v)return v;
+  v=match(v=>/karen/i.test(v.name)); if(v)return v;
+  v=match(v=>/(female|woman)/i.test(v.name)); if(v)return v;
+  return en[0];
+}
+let activeBtn=null;
+function resetBtn(){
+  if(activeBtn){activeBtn.textContent=activeBtn.dataset.icon||'▶';activeBtn.classList.remove('playing');activeBtn=null;}
+}
+function stopSpeech(){
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  resetBtn();
+}
+function speak(text,btn){
+  if(!('speechSynthesis' in window)){alert('您的浏览器不支持语音朗读，请使用 Chrome / Edge / Safari。');return;}
+  window.speechSynthesis.cancel();
+  resetBtn();
+  const u=new SpeechSynthesisUtterance(text);
+  const v=pickVoice(); if(v)u.voice=v;
+  u.lang='en-US';
+  u.rate=0.92; u.pitch=1.0;
+  u.onend=resetBtn;
+  u.onerror=resetBtn;
+  if(btn){btn.textContent='⏸';btn.classList.add('playing');activeBtn=btn;}
+  window.speechSynthesis.speak(u);
+}
+const segmentTexts=["Nearly four hundred years after it was written, the most quoted line in English literature still sits uneasily on the page. Every schoolchild can recite it: To be, or not to be, that is the question. But the sentence exists in more than one wording, and the differences are not cosmetic. The play that contains it, Hamlet, survives from the years around 1600 in three early versions, and each prints the speech differently. Open the versions side by side and the opening line itself divides: one reads 'that is the question', while another reads 'ay, there's the point'. A third, printed after the playwright's death, mostly follows the first. What looks like a single immortal line is, in fact, a small editorial problem.", "The earliest of the three is a 1603 quarto known as Q1, discovered only in 1823. It is much shorter than the others, and its language often looks rough. Editors once called it the bad quarto, though some now read it as a touring script or a reconstruction from memory, and the question remains unsettled. In Q1 the speech comes earlier in the play and opens 'To be, or not to be, ay, there's the point'. Q2, printed in 1604–05, is the earliest text scholars generally trust and gives us the familiar wording. The First Folio of 1623, the collected edition that preserved many of Shakespeare's plays, follows Q2 but not exactly: it prints 'enterprises of great pith and moment' where Q2 has 'pitch and moment'.", "The small differences change the shape of the thought. 'That is the question' announces a philosophical inquiry; 'ay, there's the point' sounds like a performer catching himself mid-sentence, reaching for the exact place where the difficulty lies. Even the word that follows has shifted: Q2 and the Folio warn of 'the dread of something after death', while Q1 speaks of 'the joyful hope of this'. One variant makes fear the reason we endure life; the other makes expectation. Nor is the speech quite the private outburst it appears to be. In the received scene the king and his adviser have hidden to overhear it, so a soliloquy that seems to bare a man's soul is also a performance before an audience — including one that intends to use what it hears.", "For editors, these variants raise a question with no comfortable answer: which reading is the play? A composite text assembled from more than one source can look more complete than any surviving copy, yet it never existed on any stage. Some modern editions print the versions side by side instead of choosing, letting the reader watch the line change shape. The habit is older than it sounds. Readers of any widely copied work — a poem passed down in manuscript, a song learned by ear, a speech repeated from memory — know that repetition is never perfectly faithful. What survives is not a single original but a family of versions, each with its own claim to the text. The most quoted line in English is a reminder that even famous words have a history."];
+document.querySelectorAll('.play-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(segmentTexts[+b.dataset.seg],b);
+  });
+});
+document.querySelectorAll('.speak-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(b.dataset.word,b);
+  });
+});
+
+/* ---------- Quiz ---------- */
+const quizData=[
+  {q:"Why does the writer say the differences between the versions are not cosmetic? 作者为什么说各版本之间的差异不是“表面的”？",
+   opts:["Because the spelling is different in each version 因为各版本拼写不同","Because they change the shape of the thought 因为它们改变了思想的形状","Because one version is longer than the others 因为某个版本更长","Because the paper used for printing was different 因为印刷用纸不同"],
+   ans:1,
+   fb:"正确！第 1、3 段：the differences are not cosmetic；The small differences change the shape of the thought。差异涉及意义，不只是字面。"},
+  {q:"What do we know about Q1? 关于 Q1 我们知道什么？",
+   opts:["It is the version scholars generally trust most 它是学者最信任的版本","It was printed in 1623 after Shakespeare's death 它于 1623 年印行","It is identical to the First Folio 它与第一对开本完全相同","It is a 1603 quarto discovered only in 1823 and much shorter 它是 1603 年的四开本，1823 年才被发现，篇幅短得多"],
+   ans:3,
+   fb:"正确！第 2 段：a 1603 quarto known as Q1 and discovered only in 1823, is much shorter。旧称 bad quarto，但性质至今 unsettled。"},
+  {q:"How does 'ay, there's the point' differ in tone from 'that is the question'? “ay, there's the point”与“that is the question”在语气上有何不同？",
+   opts:["It sounds like a performer catching himself and reaching for the exact difficulty 像演员说到一半停住，去找真正的难点","It sounds like a formal legal judgment 像正式的法律判决","It sounds like a question asked by the audience 像观众提出的问题","It sounds more confident and polished 听起来更自信、更工整"],
+   ans:0,
+   fb:"正确！第 3 段：'that is the question' announces a philosophical inquiry; 'ay, there's the point' sounds like a performer catching himself mid-sentence。"},
+  {q:"How does Q1 differ on the reason we endure life? Q1 在“人为何忍受人生”的原因上有什么不同？",
+   opts:["It says we endure life because of duty 说因为责任","It says we endure life because of habit 说因为习惯","It speaks of the joyful hope of this instead of the dread of something after death 说的是“欣喜的希望”，而非“对死后之事的畏惧”","It removes the reference to death entirely 完全删去了对死亡的表述"],
+   ans:2,
+   fb:"正确！第 3 段：Q2 and the Folio warn of 'the dread of something after death', while Q1 speaks of 'the joyful hope of this'。几乎同一段话，动机被翻了个面。"},
+  {q:"Why is the speech not quite a private outburst? 为什么说这段独白并不完全是私下的情感流露？",
+   opts:["Because the prince wrote it down first 因为王子先写了下来","Because the king and his adviser have hidden to overhear it 因为国王和大臣躲起来偷听","Because it was printed in three versions 因为它被印成三个版本","Because actors must project their voices 因为演员必须放大声音"],
+   ans:1,
+   fb:"正确！第 3 段：the king and his adviser have hidden to overhear it, so a soliloquy that seems to bare a man's soul is also a performance before an audience。"},
+  {q:"Which statement best captures the writer's final point? 哪一句最准确地概括了作者的结论？",
+   opts:["Editors should choose the oldest version as the true text 编者应选最古老的版本为真本","The First Folio is the only version worth reading 只有第一对开本值得一读","A composite text is always more faithful than any single copy 拼合文本总比任何单一本子忠实","What survives is not a single original but a family of versions 传下来的不是单一原本，而是一组版本"],
+   ans:3,
+   fb:"正确！第 4 段：What survives is not a single original but a family of versions, each with its own claim to the text. The most quoted line in English is a reminder that even famous words have a history."}
+];
+const qb=document.getElementById('quizBox');
+quizData.forEach((item,i)=>{
+  const d=document.createElement('div');d.className='q';
+  let optsHtml=item.opts.map((o,j)=>`<label data-j="${j}"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('');
+  d.innerHTML=`<div class="qt">${i+1}. ${item.q}</div><div class="opts">${optsHtml}</div><div class="feedback"></div><button class="check">检查答案 Check</button>`;
+  qb.appendChild(d);
+  const fb=d.querySelector('.feedback');
+  const check=d.querySelector('.check');
+  check.addEventListener('click',()=>{
+    const sel=d.querySelector('input[name="q'+i+'"]:checked');
+    if(!sel){fb.textContent='请先选择一个答案。';fb.style.color='#b91c1c';return;}
+    const j=+sel.value;
+    d.querySelectorAll('label').forEach(l=>l.classList.remove('correct','wrong'));
+    if(j===item.ans){
+      d.querySelector('label[data-j="'+j+'"]').classList.add('correct');
+      fb.innerHTML='✅ '+item.fb;fb.style.color='#166534';
+    }else{
+      d.querySelector('label[data-j="'+j+'"]').classList.add('wrong');
+      d.querySelector('label[data-j="'+item.ans+'"]').classList.add('correct');
+      fb.innerHTML='❌ 正确答案已标绿。'+item.fb;fb.style.color='#991b1b';
+    }
+  });
+});
+</script>
+<!-- 预生成音频播放层 -->
+<script>
+(function(){
+  var origSpeak=null,origCancel=null;
+  try{origSpeak=window.speechSynthesis.speak.bind(window.speechSynthesis);origCancel=window.speechSynthesis.cancel.bind(window.speechSynthesis);}catch(e){}
+  var currentAudio=null;
+  function stopAll(){if(currentAudio){try{currentAudio.pause();}catch(e){}currentAudio=null;}}
+  function resetBtnSafe(){if(typeof resetBtn==='function'){try{resetBtn();}catch(e){}}}
+
+  /* 动态计算音频路径前缀 */
+  var pageName=(window.location.pathname.split('/').pop()||'').toLowerCase();
+  var audioPrefix='';
+  if(pageName && pageName!=='interactive_lesson.html' && pageName!=='index.html'){
+    audioPrefix=pageName.replace('.html','')+'/';
+  }
+
+  function findAudioFile(text){
+    if(typeof segmentTexts!=='undefined'&&segmentTexts){
+      for(var i=0;i<segmentTexts.length;i++){
+        if(segmentTexts[i]===text)return audioPrefix+'seg'+i+'.mp3';
+      }
+    }
+    var wordEls=document.querySelectorAll('[data-word]');
+    for(var j=0;j<wordEls.length;j++){
+      if(wordEls[j].getAttribute('data-word')===text){
+        var safe=text.replace(/[^a-zA-Z0-9]/g,'_');
+        return audioPrefix+'word_'+safe+'.mp3';
+      }
+    }
+    return null;
+  }
+
+  window.speechSynthesis.speak=function(utterance){
+    stopAll();
+    var text=utterance.text||'';
+    var file=findAudioFile(text);
+    if(file){
+      var audio=new Audio(file);
+      audio.onended=function(){
+        currentAudio=null;
+        if(typeof utterance.onend==='function')utterance.onend();
+        resetBtnSafe();
+      };
+      audio.onerror=function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      };
+      currentAudio=audio;
+      audio.play().then(function(){}).catch(function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      });
+    }else{
+      if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+    }
+  };
+  window.speechSynthesis.cancel=function(){
+    stopAll();
+    if(origCancel){origCancel();}
+    resetBtnSafe();
+  };
+})();
+</script>
+
+</body>
+</html>

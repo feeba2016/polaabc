@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLA NEWS · B2 English — The Word That Slips In Unnoticed</title>
+<style>
+:root{
+  --accent:#581c87;
+  --accent2:#c2410c;
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --text:#1f2430;
+  --muted:#67707e;
+  --highlight:#f0e0f5;
+  --border:#e2e7ee;
+  --soft:#f2f5f9;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;}
+#progress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:1000;transition:width .15s ease;}
+header.topbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;gap:14px;}
+.brand{font-weight:800;font-size:20px;color:var(--accent);letter-spacing:.3px;}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px;}
+.level-badge{margin-left:auto;background:var(--accent);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;letter-spacing:1px;}
+.menu-btn{display:none;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:18px;cursor:pointer;}
+.wrap{display:flex;min-height:calc(100vh - 60px);}
+nav.sidebar{width:240px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;}
+nav.sidebar a{display:flex;align-items:center;gap:10px;padding:11px 14px;margin:4px 0;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:14.5px;transition:.2s;}
+nav.sidebar a .ic{font-size:18px;width:24px;text-align:center;}
+nav.sidebar a:hover{background:var(--soft);}
+nav.sidebar a.active{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(88,28,135,.3);}
+main{flex:1;padding:26px clamp(16px,4vw,48px);max-width:980px;margin:0 auto;}
+section{display:none;animation:fade .35s ease;}
+section.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+h1.title{font-size:30px;margin:0 0 4px;color:var(--accent);}
+.subtitle{color:var(--muted);margin-bottom:18px;font-size:15px;}
+h2.sec{font-size:24px;margin:0 0 16px;color:var(--text);border-left:5px solid var(--accent);padding-left:12px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px rgba(31,36,48,.05);}
+.seg{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--soft);margin-bottom:14px;border:1px solid var(--border);flex-wrap:wrap;}
+.seg .num{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;}
+.seg .body{flex:1;min-width:240px;}
+.seg .role{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.seg p{margin:0;}
+.play-btn{background:var(--accent);color:#fff;border:none;border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(88,28,135,.35);}
+.play-btn.playing{animation:pulse 1s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(88,28,135,.5);}70%{box-shadow:0 0 0 12px rgba(88,28,135,0);}100%{box-shadow:0 0 0 0 rgba(88,28,135,0);}}
+.kw{background:var(--highlight);padding:1px 5px;border-radius:6px;cursor:pointer;font-weight:600;border-bottom:2px solid var(--accent2);transition:.15s;}
+.kw:hover{background:#e2c2ed;}
+#tip{position:fixed;z-index:1200;background:#111827;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;line-height:1.5;}
+#tip b{color:#fbbf24;}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.vocab{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;position:relative;transition:.2s;}
+.vocab:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,36,48,.1);}
+.vocab .word{font-weight:800;font-size:18px;color:var(--accent);}
+.vocab .pos{font-size:12px;color:var(--muted);font-weight:700;margin-left:6px;}
+.vocab .zh{color:#374151;font-size:14px;margin:6px 0;}
+.vocab .ex{font-size:13.5px;color:#4b5563;font-style:italic;border-left:3px solid var(--accent2);padding-left:8px;}
+.speak-btn{position:absolute;top:14px;right:14px;background:var(--accent2);color:#fff;border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px;}
+.speak-btn.playing{animation:pulse 1s infinite;}
+.item{margin-bottom:16px;padding-bottom:16px;border-bottom:1px dashed var(--border);}
+.item:last-child{border-bottom:none;}
+.item h3{margin:0 0 6px;color:var(--accent);font-size:17px;}
+.item .zh{color:var(--muted);font-size:14px;margin-bottom:8px;}
+.item .eg{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px;}
+.practice{margin-top:8px;font-size:14px;color:#374151;}
+.practice input{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-top:5px;font-family:inherit;}
+.q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
+.q .qt{font-weight:700;margin-bottom:10px;}
+.q .opts{display:flex;flex-direction:column;gap:8px;}
+.q label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:.15s;font-size:14.5px;}
+.q label:hover{background:var(--soft);}
+.q label.correct{background:#dcfce7;border-color:#22c55e;color:#166534;font-weight:600;}
+.q label.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+.q .feedback{margin-top:10px;font-size:14px;font-weight:600;min-height:20px;}
+.q .check{margin-top:10px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:600;}
+.ext p{margin:10px 0;font-size:15px;}
+.ext h3{color:var(--accent);font-size:18px;margin-top:18px;}
+.ext ul{padding-left:22px;}
+.ext li{margin:6px 0;}
+.ext blockquote{margin:10px 0;padding:10px 14px;background:var(--soft);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-style:italic;color:#374151;}
+.ext blockquote em{font-style:normal;color:var(--muted);font-size:13.5px;display:block;margin-top:6px;}
+.ext .source{font-size:13px;color:var(--muted);}
+table.facts{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;}
+table.facts th,table.facts td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top;}
+table.facts th{background:var(--soft);color:var(--accent);font-weight:700;white-space:nowrap;}
+.goal{display:flex;gap:10px;align-items:flex-start;margin:8px 0;}
+.goal .ic{font-size:20px;}
+.print-btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(88,28,135,.3);}
+.print-btn:hover{filter:brightness(1.05);}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;}
+@media(max-width:780px){
+  .menu-btn{display:block;}
+  nav.sidebar{position:fixed;left:0;top:60px;height:calc(100vh - 60px);transform:translateX(-100%);transition:.25s;z-index:800;box-shadow:6px 0 24px rgba(0,0,0,.12);}
+  nav.sidebar.open{transform:none;}
+  .seg{flex-wrap:wrap;}
+}
+@media print{
+  header.topbar,.menu-btn,nav.sidebar,#progress,.play-btn,.speak-btn,.print-btn,.check{display:none!important;}
+  body{background:#fff;}
+  main{max-width:100%;padding:0;}
+  section{display:block!important;page-break-inside:avoid;}
+  .card,.vocab,.q{border:1px solid #ccc;box-shadow:none;}
+  .kw{background:#f0e0f5;color:#000;}
+  .level-badge{display:none!important;}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="menu">☰</button>
+  <div class="brand">POLA NEWS<small>B2 English Learning · Philosophy 哲学思考</small></div>
+  <div class="level-badge">B2 · 中高级</div>
+</header>
+
+<div class="wrap">
+  <nav class="sidebar" id="sidebar">
+    <a href="#reading" class="active" data-sec="reading"><span class="ic">📖</span> 全文阅读</a>
+    <a href="#vocab" data-sec="vocab"><span class="ic">🔤</span> 词汇表</a>
+    <a href="#patterns" data-sec="patterns"><span class="ic">💡</span> 句型练习</a>
+    <a href="#grammar" data-sec="grammar"><span class="ic">📐</span> 语法点</a>
+    <a href="#quiz" data-sec="quiz"><span class="ic">✅</span> 练习测验</a>
+    <a href="#ext" data-sec="ext"><span class="ic">🌏</span> 中文知识扩展</a>
+    <a href="#about" data-sec="about"><span class="ic">⭐</span> 关于本课</a>
+  </nav>
+
+  <main>
+    <!-- 1. READING -->
+    <section id="reading" class="active">
+      <h1 class="title">The Word That Slips In Unnoticed</h1>
+      <p class="subtitle">一场道德论证里，is 和 is not 不知何时变成了 ought 和 ought not。休谟说这个变化“不易察觉，却关系重大”——我们真的能从“是什么”推出“应当是什么”吗？｜点高亮词看释义，点 ▶ 听朗读</p>
+
+      <div class="card">
+        <div class="seg">
+          <div class="num">1</div>
+          <div class="body">
+            <div class="role">Paragraph 1 · The Quiet Shift 悄悄的替换</div>
+            <p>Read almost any moral argument and you will witness a small trick of language. For a while the writer describes the world: what people do, what they suffer, what they promise. The sentences are built on the quiet copulas is and is not. Then, somewhere in the middle, the wording shifts. Without announcement, is becomes ought, and a description has turned into a command. David Hume, reading the moral philosophers of his day, found this shift so quiet that he called it <span class="kw" data-def="imperceptible 察觉不到的；难以察觉的（副词 imperceptibly）。im-（不）+ perceptible（可感知的），与 perceptive（有洞察力的）同源。这里指那种细微到读者几乎注意不到的语言转变">imperceptible</span>, yet so important that he said it was of the last <span class="kw" data-def="consequence 重要性；重大意义（adj. consequential）。of the last consequence 是十八世纪的说法，意为“极其重要”。注意它不只是“后果”，在这里指分量、要紧程度">consequence</span>. In 1739, in the Treatise of Human Nature, he asked how a conclusion about what ought to happen could possibly be <span class="kw" data-def="deduce 推断；演绎（名词 deduction，形容词 deductive）。de-（向下）+ duce（引导）。deduce sth from sth 从……推出……。比 infer 更强调逻辑必然性">deduced</span> from premises that only state what happens. He did not answer with a proof. He asked for one.</p>
+          </div>
+          <button class="play-btn" data-seg="0" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">2</div>
+          <div class="body">
+            <div class="role">Paragraph 2 · No Duty Hiding in the Facts 事实里藏着义务吗</div>
+            <p>The question is easy to state and hard to escape. A <span class="kw" data-def="premise 前提（复数 premises）。逻辑论证中用来推出结论的陈述。注意与 premise 的另一个常见义“营业场所”（通常复数）区分；学术写作里基本只作“前提”讲">premise</span> tells you that a person lied, that a knife was found, that a policy raised prices. None of these statements contains the word should. Examine them as closely as you like: you will find facts about actions and their results, but no <span class="kw" data-def="obligation 义务；责任（动词 oblige，形容词 obligatory）。ob-（朝向）+ lig（绑）。be under an obligation to do sth 有义务做某事。比 duty 更偏“被约束的状态”">obligation</span> hiding inside the facts. To arrive at an ought, the argument must smuggle in something extra — a value, a <span class="kw" data-def="sentiment 情感；情操（形容词 sentimental）。拉丁语 sensus（感觉）而来。在休谟那里，sentiment 指人面对行为时产生的赞许或不赞许的必然感受，不是一时心情">sentiment</span>, a rule about what counts as good. Hume's point was not that moral judgments are meaningless. It was that reason alone, working on descriptions, cannot manufacture a duty. A reason for action has to borrow its force from something the premises already care about.</p>
+          </div>
+          <button class="play-btn" data-seg="1" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">3</div>
+          <div class="body">
+            <div class="role">Paragraph 3 · Reason as a Servant 理性只是仆人</div>
+            <p>Here is the irony. Hume was no enemy of morality. His own account grounded moral approval in <span class="kw" data-def="sentiment 情感；情操。ground A in B 把 A 建立在 B 之上。休谟认为道德赞许植根于情感而非理性：我们称一个行为为善，是因为公正地看待它时，会感到一种特殊的愉悦">sentiment</span>: we call an action virtuous because, viewing it impartially, we feel a distinctive pleasure in it. Reason, in his famous phrase, is and ought only to be the slave of the <span class="kw" data-def="passion 激情；强烈情感（复数 passions，形容词 passionate）。休谟名句：reason is, and ought only to be, the slave of the passions——理性只能服务于情感，本身不产生行动的动机">passions</span>. The ought, in other words, is not a discovery about the world but a report on how we are constituted. Later readers tightened a cautious observation into a rule. They called it Hume's law, or Hume's <span class="kw" data-def="guillotine 断头台。Hume's guillotine 休谟断头台：后人对“不能从 is 推出 ought”这一主张的形象称呼，Cut off the ought 把 ought 砍掉。休谟本人并未用过这个词">guillotine</span>: no ought from is. G. E. Moore, in 1903, attacked a different target — defining good in terms of some natural property — and his naturalistic <span class="kw" data-def="fallacy 谬误。naturalistic fallacy 自然主义谬误：摩尔在《伦理学原理》中批评“用某种自然属性定义善”。它常被误当成休谟问题，两者其实一个是词义问题，一个是推理问题">fallacy</span> is routinely confused with Hume's point. The confusion matters: one is about what a word means, the other about what a conclusion can contain.</p>
+          </div>
+          <button class="play-btn" data-seg="2" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">4</div>
+          <div class="body">
+            <div class="role">Paragraph 4 · Where Did the Value Enter? 价值从哪儿进来的</div>
+            <p>The rule has never been uncontested. John Searle argued in 1964 that a promise gives a clean <span class="kw" data-def="counterexample 反例（counter- 反 + example）。用来推翻一个全称命题的单个例子。注意与 counterargument（反驳论点）区分：反例是例子，反驳是论证">counterexample</span>: Jones promises to pay Smith five pounds, and from that single descriptive sentence, step by careful step, a genuine obligation follows. Critics reply that the premise already contains an institution — promising — and that the institution is itself a normative practice, so the ought was present all along. The dispute has outgrown philosophy. Whenever a report about what is happening is used to settle what should be done — in medicine, in policy, in a courtroom — someone must say where the value entered. Hume's legacy is not a ban on argument. It is a demand that we label the moment a description quietly becomes a <span class="kw" data-def="verdict 裁决；判断（动词 verdict 较少用，多为名词）。原指陪审团的裁决，引申为最终判断。label the moment... 给那个时刻贴上标签，即明确指认它">verdict</span>.</p>
+          </div>
+          <button class="play-btn" data-seg="3" aria-label="play">▶</button>
+        </div>
+      </div>
+    </section>
+    <!-- 2. VOCAB -->
+    <section id="vocab">
+      <h2 class="sec">🔤 词汇表 Core Vocabulary</h2>
+      <p class="subtitle">11 个 B2 核心词，全部出自正文｜点 🔊 听发音，例句均取自课文原句</p>
+      <div class="card vocab-grid">
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="imperceptible">🔊</button><div class="word">imperceptible<span class="pos">adj.</span></div><div class="zh">察觉不到的（副词 imperceptibly）。<b>im-</b>（不）+ perceptible（可感知的），与 perceptive（有洞察力的）同源。注意区分：imperceptible 是“难以被察觉”，imperceptive 才是“缺乏感知力的”</div><div class="ex">"David Hume, reading the moral philosophers of his day, found this shift so quiet that he called it imperceptible, yet so important that he said it was of the last consequence."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="consequence">🔊</button><div class="word">consequence<span class="pos">n.</span></div><div class="zh">后果；重要性（形容词 consequential）。<b>of the last consequence</b> 是十八世纪的说法，意为“极其重要”。常见搭配：as a consequence 因此；take the consequences 承担后果</div><div class="ex">"David Hume, reading the moral philosophers of his day, found this shift so quiet that he called it imperceptible, yet so important that he said it was of the last consequence."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="deduce">🔊</button><div class="word">deduce<span class="pos">v.</span></div><div class="zh">推断；演绎（名词 deduction，形容词 deductive）。de-（向下）+ duce（引导）。<b>deduce sth from sth</b> 从……推出……。比 infer 更强调逻辑上的必然性：deduction 演绎 vs induction 归纳</div><div class="ex">"In 1739, in the Treatise of Human Nature, he asked how a conclusion about what ought to happen could possibly be deduced from premises that only state what happens."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="premise">🔊</button><div class="word">premise<span class="pos">n.</span></div><div class="zh">前提（复数 premises）。逻辑论证中用来推出结论的陈述。另有“营业场所”义且通常用复数（the premises 场内），学术写作里基本只作“前提”讲。<b>major / minor premise</b> 大前提／小前提</div><div class="ex">"A premise tells you that a person lied, that a knife was found, that a policy raised prices."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="obligation">🔊</button><div class="word">obligation<span class="pos">n.</span></div><div class="zh">义务；责任（动词 oblige，形容词 obligatory）。ob-（朝向）+ lig（绑）。<b>be under an obligation to do sth</b> 有义务做某事。比 duty 更偏“被某种约束绑住的状态”，duty 更偏“应尽之本分”</div><div class="ex">"Examine them as closely as you like: you will find facts about actions and their results, but no obligation hiding inside the facts."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="sentiment">🔊</button><div class="word">sentiment<span class="pos">n.</span></div><div class="zh">情感；情操（形容词 sentimental）。源自拉丁语 sensus（感觉）。<b>ground A in B</b> 把 A 建立在 B 之上。在休谟那里，sentiment 是人面对行为时产生的赞许或不赞许的必然感受，不是一时心情</div><div class="ex">"To arrive at an ought, the argument must smuggle in something extra — a value, a sentiment, a rule about what counts as good."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="passion">🔊</button><div class="word">passion<span class="pos">n.</span></div><div class="zh">激情；强烈情感（复数 passions，形容词 passionate）。休谟名句：<b>reason is, and ought only to be, the slave of the passions</b>——理性只能服务于情感，本身并不产生行动的动机。日常义“热爱”：a passion for music</div><div class="ex">"Reason, in his famous phrase, is and ought only to be the slave of the passions."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="guillotine">🔊</button><div class="word">guillotine<span class="pos">n.</span></div><div class="zh">断头台。<b>Hume's guillotine</b> 休谟断头台：后人对“不能从 is 推出 ought”这一主张的形象说法，像是把 ought 一刀砍掉。休谟本人从未用过这个词，属于后人的修辞</div><div class="ex">"They called it Hume's law, or Hume's guillotine: no ought from is."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="fallacy">🔊</button><div class="word">fallacy<span class="pos">n.</span></div><div class="zh">谬误（形容词 fallacious）。<b>naturalistic fallacy</b> 自然主义谬误：摩尔在《伦理学原理》中批评“用某种自然属性定义善”。它常被误当成休谟问题，其实一个是词义问题，一个是推理问题</div><div class="ex">"G. E. Moore, in 1903, attacked a different target — defining good in terms of some natural property — and his naturalistic fallacy is routinely confused with Hume's point."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="counterexample">🔊</button><div class="word">counterexample<span class="pos">n.</span></div><div class="zh">反例（counter- 反 + example）。用来推翻一个全称命题的单个例子。注意与 <b>counterargument</b>（反驳论点）区分：反例是例子，反驳是论证。a clean counter-example 一个干净利落的反例</div><div class="ex">"John Searle argued in 1964 that a promise gives a clean counterexample: Jones promises to pay Smith five pounds, and from that single descriptive sentence, step by careful step, a genuine obligation follows."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="verdict">🔊</button><div class="word">verdict<span class="pos">n.</span></div><div class="zh">裁决；判断。原指陪审团的裁决，引申为最终判断。<b>label the moment</b> 给那个时刻贴上标签，即明确指认它。常见搭配：reach a verdict 作出裁决；a guilty verdict 有罪裁决</div><div class="ex">"It is a demand that we label the moment a description quietly becomes a verdict."</div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--accent);">词族速记 Word Webs</h3>
+        <p class="ext"><b>① 「推」家族：</b><b>deduce</b> 演绎推出 → <b>deduction</b> 演绎（vs <b>induction</b> 归纳）→ <b>derive</b> 得出／源于 → <b>deduct</b> 扣除。同路词：infer 推断、conclude 得出结论。<br>
+        <b>② 「前提—结论」链：</b><b>premise</b>（前提）→ <b>conclusion</b>（结论）→ <b>valid</b>（有效的）→ <b>sound</b>（可靠的）。注意 valid 只管形式，sound 还要求前提为真。<br>
+        <b>③ 「义务」三兄弟：</b><b>obligation</b>（被约束的义务）· <b>duty</b>（本分）· <b>ought</b>（应当，既可作情态动词也可作名词 an ought）。本课把 ought 当名词用，是理解全文的关键。<br>
+        <b>④ 「情感」词群：</b><b>sentiment</b> 情操 → <b>passion</b> 激情 → <b>emotion</b> 情绪 → <b>feeling</b> 感受。休谟把道德根源放在 sentiment 与 passion，而不是 reason。<br>
+        <b>⑤ 反义前缀：</b><b>im-</b>perceptible（不）· <b>un-</b>contested（无争议的）· <b>counter-</b>example（反例）· <b>de-</b>duce（向下）。看到前缀先猜方向，再查具体词。<br>
+        <b>⑥ 「关系重大」的几种说法：</b><b>of the last consequence</b>（旧式）· <b>of great importance</b> · <b>crucial</b> · <b>far-reaching</b>。写作时别把 consequence 只当“坏后果”，它也能指“分量”。</p>
+      </div>
+    </section>
+
+    <!-- 3. SENTENCE PATTERNS -->
+    <section id="patterns">
+      <h2 class="sec">💡 句型练习 Key Sentence Patterns</h2>
+      <p class="subtitle">5 个高级句型，全部取自正文原句，语法板块逐一拆解</p>
+      <div class="card">
+        <div class="item">
+          <h3>1. how 宾语从句 + what 从句 + 被动 + that 定语从句 · he asked how a conclusion about what ought to happen could possibly be deduced from premises that only state what happens</h3>
+          <div class="zh">结构：<b>asked + how 从句</b>，从句里又嵌 <b>what ought to happen</b>（作介词 about 的宾语），主谓用<b>被动 could be deduced</b>，句尾再挂 <b>that only state what happens</b> 修饰 premises。一句话三层嵌套，却只问了一件事：这个 ought 从哪儿来？<b>写作提示</b>：提出一个好问题时，把关键术语（what ought to happen / premises）放进从句里，让问题本身带上定义。</div>
+          <div class="eg">In 1739, in the Treatise of Human Nature, he asked how a conclusion about what ought to happen could possibly be deduced from premises that only state what happens.</div>
+          <div class="practice">仿写：她问，一项只描述事实的政策怎么可能变成道德义务。
+            <input type="text" placeholder="She asked how a policy that only describes facts could ..." data-ans="She asked how a policy that only describes facts could possibly become a moral obligation.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>2. as + adj. + as you like 让步 + 现在分词后置定语 · you will find facts about actions and their results, but no obligation hiding inside the facts</h3>
+          <div class="zh">结构：<b>Examine them as closely as you like</b>——as + 副词原级 + as you like 表示“你爱多仔细就多仔细”，是让步式的祈使句；冒号后给出结果。<b>no obligation hiding inside the facts</b> 里，hiding 是现在分词作<b>后置定语</b>，相当于 that hides inside the facts。<b>要点</b>：分词后置比定语从句更紧凑，学术写作偏爱它；但只有一个分词时才能这样用，短语过长就回到定语从句。</div>
+          <div class="eg">Examine them as closely as you like: you will find facts about actions and their results, but no obligation hiding inside the facts.</div>
+          <div class="practice">仿写：你尽管找，这些数字里藏不住价值判断。
+            <input type="text" placeholder="Search as carefully as you like: you will find ..." data-ans="Search as carefully as you like: you will find figures, but no value judgment hiding inside the figures.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>3. not that ... It was that ... 表语从句 + 分词插入语 · Hume's point was not that moral judgments are meaningless. It was that reason alone, working on descriptions, cannot manufacture a duty.</h3>
+          <div class="zh">结构：两句都是 <b>was + that 表语从句</b>，先用 <b>not that</b> 排开一个常见误解，再用 <b>It was that</b> 给出真正主张。中间 <b>working on descriptions</b> 是现在分词作插入语，修饰 reason alone，相当于 which works on descriptions。<b>写作提示</b>：想纠正别人对你的误解，先说“我的意思不是说……”，再说“我的意思是说……”，比直接反驳更稳，也把读者的预期先清了场。</div>
+          <div class="eg">Hume's point was not that moral judgments are meaningless. It was that reason alone, working on descriptions, cannot manufacture a duty.</div>
+          <div class="practice">仿写：他的意思不是说科学无用，而是说科学不回答意义问题。
+            <input type="text" placeholder="His point was not that ... It was that ..." data-ans="His point was not that science is useless. It was that science, working on facts, cannot answer questions of meaning.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>4. not A but B + how 从句 · The ought, in other words, is not a discovery about the world but a report on how we are constituted.</h3>
+          <div class="zh">结构：<b>is + not A + but B</b>，A 是 a discovery about the world，B 是 a report on how we are constituted；<b>how 从句</b>作介词 on 的宾语。<b>in other words</b> 是插入语，告诉读者下面是对上一句的改述。这个句型的力度在于<b>重新归类</b>：ought 不是“发现”（像发现一块石头那样在世界里找到），而是“报告”（关于我们自己的构造）。<b>写作提示</b>：遇到一个被当成事实的词，试试改用 not A but B 把它归到另一类。</div>
+          <div class="eg">The ought, in other words, is not a discovery about the world but a report on how we are constituted.</div>
+          <div class="practice">仿写：换句话说，价值不是物体的属性，而是我们如何回应的记录。
+            <input type="text" placeholder="Value is not ... but a report on ..." data-ans="Value is not a property of objects but a report on how we respond to them.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>5. Whenever + what 从句 + 被动 + where 从句 · Whenever a report about what is happening is used to settle what should be done — in medicine, in policy, in a courtroom — someone must say where the value entered.</h3>
+          <div class="zh">结构：<b>Whenever 引导时间让步状语从句</b>，从句主语 a report 后接 <b>what is happening</b>（介词 about 的宾语）与被动 <b>is used to settle</b>，settle 后又跟 <b>what should be done</b>；主句用 <b>where the value entered</b> 作 say 的宾语从句。<b>要点</b>：一句话把“事实报告 → 用来定夺 → 价值介入”三个环节串起来，正是全文的落点。<b>仿写口诀</b>：Whenever A is used to do B, someone must say where C entered.</div>
+          <div class="eg">Whenever a report about what is happening is used to settle what should be done — in medicine, in policy, in a courtroom — someone must say where the value entered.</div>
+          <div class="practice">仿写：每当一份数据被用来决定该做什么，总得有人说清判断标准从哪来。
+            <input type="text" placeholder="Whenever data is used to decide what should be done, someone must say where ..." data-ans="Whenever data is used to decide what should be done, someone must say where the standard came from.">
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 4. GRAMMAR -->
+    <section id="grammar">
+      <h2 class="sec">📐 语法点 Grammar Focus</h2>
+      <p class="subtitle">5 个语法点，例句均取自正文</p>
+      <div class="card">
+        <div class="item">
+          <h3>① 名词性从句三兄弟：what / how / where</h3>
+          <div class="zh">三个词都能引导主语、宾语、表语从句，但分工不同。<b>what</b> 相当于 the thing that，内含关系词，前面不能再有先行词：<b>what ought to happen</b>（该发生的事）、<b>what should be done</b>（该做的事）。<b>how</b> 问方式或程度：<b>how a conclusion ... could be deduced</b>。<b>where</b> 在这里不是地点，而是“哪一点／哪个环节”：<b>where the value entered</b>。<b>判别口诀</b>：从句缺“东西”用 what，缺“怎么”用 how，追“在哪一步”用 where。</div>
+          <div class="eg">In 1739, in the Treatise of Human Nature, he asked how a conclusion about what ought to happen could possibly be deduced from premises that only state what happens.</div>
+          <div class="eg" style="margin-top:8px;">Whenever a report about what is happening is used to settle what should be done — in medicine, in policy, in a courtroom — someone must say where the value entered.</div>
+        </div>
+
+        <div class="item">
+          <h3>② 被动语态：情态动词 + be + 过去分词</h3>
+          <div class="zh">本课两处被动都很典型：<b>could possibly be deduced from premises</b>（情态动词 could + be + 过去分词），把“结论”放在主语位置，强调它是被推出来的，而不是自己出现的；<b>a report ... is used to settle what should be done</b>（一般现在时被动），隐去了是谁在用这份报告。<b>写作提醒</b>：学术写作里被动语态比例高，因为重点在论证链而非行为者；但需要交代责任时（someone must say）要切回主动，否则读者不知道该谁负责。</div>
+          <div class="eg">In 1739, in the Treatise of Human Nature, he asked how a conclusion about what ought to happen could possibly be deduced from premises that only state what happens.</div>
+          <div class="eg" style="margin-top:8px;">Whenever a report about what is happening is used to settle what should be done — in medicine, in policy, in a courtroom — someone must say where the value entered.</div>
+        </div>
+
+        <div class="item">
+          <h3>③ 现在分词作后置定语与插入语</h3>
+          <div class="zh"><b>后置定语：</b>no obligation <b>hiding inside the facts</b> = no obligation that hides inside the facts，分词短语紧跟名词，比定语从句短。<b>插入语：</b>reason alone, <b>working on descriptions</b>, cannot manufacture a duty，两边逗号隔开，相当于 which works on descriptions，但读起来更像顺带一提。<b>关键区别</b>：现在分词表示主动、进行；过去分词表示被动、完成（a duty <b>manufactured</b> by reason）。分词作定语时，单个词常前置（a shifting meaning），短语一律后置。</div>
+          <div class="eg">Examine them as closely as you like: you will find facts about actions and their results, but no obligation hiding inside the facts.</div>
+          <div class="eg" style="margin-top:8px;">Hume's point was not that moral judgments are meaningless. It was that reason alone, working on descriptions, cannot manufacture a duty.</div>
+        </div>
+
+        <div class="item">
+          <h3>④ not A but B：把词重新归类</h3>
+          <div class="zh"><b>not A but B</b> 并置两个备选，否定前者、肯定后者，比单说 B 更有论辩感。本课两句用法不同：<b>is not a discovery ... but a report ...</b> 是给 ought 换类别；<b>was not that ... It was that ...</b> 是给自己的观点换说法，两句分开写，节奏更像先澄清再立论。<b>注意</b>：A 与 B 在语法上要<b>平行</b>——都是名词短语，或都是 that 从句；不平行是 B2 写作最常见的扣分点。</div>
+          <div class="eg">The ought, in other words, is not a discovery about the world but a report on how we are constituted.</div>
+          <div class="eg" style="margin-top:8px;">Hume's point was not that moral judgments are meaningless. It was that reason alone, working on descriptions, cannot manufacture a duty.</div>
+        </div>
+
+        <div class="item">
+          <h3>⑤ 同位语从句 vs 定语从句：都跟 that，含义完全不同</h3>
+          <div class="zh"><b>同位语从句：</b>a demand <b>that we label the moment</b>——that 从句说明 demand 的<b>具体内容</b>，that 在从句里不作成分，不能省略。<b>定语从句：</b>premises <b>that only state what happens</b>——that 在从句里<b>作主语</b>，指代 premises，可换成 which。<b>判别口诀</b>：that 后面缺主语或宾语 → 定语从句；that 后面句子完整 → 同位语从句。<b>常见名词</b>：demand, claim, belief, evidence, question 后常接同位语从句。</div>
+          <div class="eg">It is a demand that we label the moment a description quietly becomes a verdict.</div>
+          <div class="eg" style="margin-top:8px;">In 1739, in the Treatise of Human Nature, he asked how a conclusion about what ought to happen could possibly be deduced from premises that only state what happens.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. QUIZ -->
+    <section id="quiz">
+      <h2 class="sec">✅ 练习测验 Comprehension Quiz</h2>
+      <div id="quizBox"></div>
+    </section>
+    <!-- 6. EXTENSION -->
+    <section id="ext">
+      <h2 class="sec">🌏 中文知识扩展 Extension</h2>
+      <div class="card ext">
+
+        <h3>一、休谟在《人性论》里究竟写了什么</h3>
+        <p>1739—1740 年，二十八岁的苏格兰哲学家大卫·休谟（David Hume）出版了三卷本《人性论》（A Treatise of Human Nature）。第三卷第一章讨论“道德的区别并非来自理性”，其中有一段后来被引用了近三百年的话。他写道：在我遇到的每一个道德体系中，作者起初都照常推理，确立上帝的存在或对人事发表议论；可是突然之间，我大吃一惊地发现，命题里惯常的“是”与“不是”不见了，取而代之的全是“应当”与“不应当”。这个变化虽不易察觉，却关系极其重大。</p>
+        <p>休谟的原话里有两个关键词：他称这个转变 <b>imperceptible</b>（不易察觉），又说它 <b>of the last consequence</b>（关系至为重大）。他并没有直接宣布“从是推不出应当”——他做的是<b>要求解释</b>：这个新的关系是从哪里来的？凭什么从那些完全不同的关系中推出来？后人把这一步收紧成一条戒律（<b>Hume's law</b> / <b>Hume's guillotine</b>），但严格说，那是休谟问题的最强版本，而不是休谟本人写下的句子。本书写作文体刻意留了余地，正是为了区分这两层。</p>
+        <blockquote>This change is imperceptible; but is, however, of the last consequence.
+          <em>这个变化虽不易察觉，却关系极其重大。——《人性论》第三卷第一章，本课第 1 段化用</em>
+        </blockquote>
+
+        <h3>二、为什么“应当”不能藏在事实里</h3>
+        <p>把休谟的问题拆开，其实是一道很朴素的检验题：把前提一个字一个字看完，你有没有在其中找到“应该”？</p>
+        <table class="facts">
+          <tr><th>前提（is）</th><th>结论（ought）</th><th>中间缺了什么</th></tr>
+          <tr><td>张三说了谎</td><td>张三不应该说谎</td><td>一条“说谎是错的”的规范</td></tr>
+          <tr><td>这项政策使物价上涨 8%</td><td>这项政策应当被取消</td><td>一个“物价上涨多少算不可接受”的标准</td></tr>
+          <tr><td>某药在试验中有效率为 60%</td><td>应当批准该药上市</td><td>一组关于风险、收益与公平的规则</td></tr>
+        </table>
+        <p>三行里，“应当”都不是从描述中<b>长出来</b>的，而是被<b>带进来</b>的。逻辑学把这叫推理的<b>保守性</b>：有效的演绎，结论不能超出前提已经包含的内容。这就是休谟问题最难绕开的地方——不是人们不够聪明，而是描述句里本来就没有规范。</p>
+        <p>注意，休谟并不因此说道德判断“没有意义”。他的结论恰恰相反：道德判断有意义，只是它的根据不在事实里，而在<b>情感</b>（sentiment）里。</p>
+
+        <h3>三、休谟自己的答案：理性是情感的仆人</h3>
+        <p>这是本课最容易被误读的一层。休谟不是道德虚无主义者，他给出了一个完整的正面主张：当我们<b>公正地</b>（impartially）看待一个行为时，会感到一种赞许或不赞许的必然情感，我们称之为善或恶。道德的区别来自这种感受，而非理性的发现。</p>
+        <p>他有一句被引用得比上面那段还多的话：<b>Reason is, and ought only to be, the slave of the passions.</b>（理性是且只应是激情的奴隶。）意思是：理性会算手段、算后果、算真假，但它自己不提供“为什么要做”的动力；动力来自我们已有的欲求与情感。放到本课的逻辑里，就是一个 <b>ought</b> 要成立，前提里必须已经有某种<b>被珍视的东西</b>——价值、情感或制度——否则纯描述推不出任何命令。</p>
+        <p>顺带说一句术语陷阱：<b>ought</b> 在英文里既是情态动词（you ought to go），也可像本课那样被当成名词（an ought，一个“应当”）。名词化之后，它才能被当作“结论”来讨论，这是读懂全文的钥匙。</p>
+
+        <h3>四、两个常被搅在一起的问题</h3>
+        <p>哲学史上有两个主张几乎总被混为一谈，但它们问的不是一回事：</p>
+        <table class="facts">
+          <tr><th></th><th>休谟问题</th><th>摩尔的自然主义谬误</th></tr>
+          <tr><td><b>出处</b></td><td>《人性论》1739—1740</td><td>摩尔《伦理学原理》1903</td></tr>
+          <tr><td><b>问题</b></td><td>从“是”能不能推出“应当”？</td><td>能不能用自然属性给“善”下定义？</td></tr>
+          <tr><td><b>针对</b></td><td>推理：结论能包含什么</td><td>词义：“善”是什么意思</td></tr>
+          <tr><td><b>方法</b></td><td>要求说明新关系的来源</td><td>开放问题论证：问“X 是善的，这仍是个开放问题吗？”</td></tr>
+        </table>
+        <p>摩尔的论证大意是：若“善”等于“快乐”，那么“快乐是善的吗”就该是个空洞的问题；可它显然仍是个值得追问的开放问题，所以“善”不能被这样定义。这与休谟问的“能不能推出”不是同一层面。把两者合称“事实与价值二分”，在哲学史上是方便的简写，但在细读原文时会丢掉差别——本课正文那句 <b>The confusion matters</b> 就是在提醒这一点。</p>
+
+        <h3>五、塞尔的反例：一个承诺就够了？</h3>
+        <p>1964 年，约翰·塞尔（John Searle）发表《如何从“是”推出“应当”》，给出了哲学史上最著名的反例。把它压缩成五步：</p>
+        <ul>
+          <li>① 琼斯说：“史密斯，我答应给你五英镑。”</li>
+          <li>② 琼斯答应了给史密斯五英镑。</li>
+          <li>③ 琼斯让自己负上了付五英镑的义务。</li>
+          <li>④ 琼斯有付五英镑的义务。</li>
+          <li>⑤ 因此，琼斯应该付给史密斯五英镑。</li>
+        </ul>
+        <p>第 ① 步是纯粹的描述，第 ⑤ 步已是地道的应当，中间每一步看着都像自动滑过去的。塞尔由此说：至少在<b>承诺</b>这种制度性事实里，is 可以通向 ought。</p>
+        <p>反驳也很有力：第 ② 步里的“答应”已经不是物理动作，而是一个<b>制度</b>——承诺这种实践本身就带着“许诺者应履行”的规则。换句话说，ought 不是在第 ⑤ 步才出现的，它在第 ② 步就被偷偷装进了前提。这正是本课第 4 段写的：<b>the institution is itself a normative practice, so the ought was present all along</b>。争论至今没有定论，但两边都同意一件事：<b>得说清楚价值是在哪一步进来的</b>。</p>
+
+        <h3>六、中外对照：孟子会从“恻隐之心”推出“仁”吗</h3>
+        <p>用纯伦理文本做一点对照。《孟子·公孙丑上》里有一段著名的话：人突然看见一个小孩将要掉进井里，都会产生惊恐同情的心理；这种“恻隐之心”不是因为厌恶孩子的哭声，也不是因为讨厌父母，而是因为它<b>天然就在人心里</b>。孟子接着说：<b>恻隐之心，仁之端也</b>——同情心是仁的开端。</p>
+        <p>表面上，这很像从“事实上人人都有恻隐之心”推出“人应当有仁”。但细看会发现三点必须辨明，不能把它简单当成“中国哲学早就把 is 推出 ought 了”：</p>
+        <ul>
+          <li><b>① 起点不是中性事实。</b>孟子说的“恻隐之心”已经不是纯粹描述：他称之为“仁之<b>端</b>”，即道德的开端和苗头，价值色彩已经写进了描述本身。休谟要求检查的是“前提里有没有规范”，而这里的前提<b>从一开始就不是无规范的事实</b>。</li>
+          <li><b>② 推理方式不同。</b>孟子的“孺子入井”是一段引导读者<b>自己去体会</b>的说理，更接近唤起情感，而非从描述做演绎。休谟追问的是论证里的逻辑缺口；孟子做的是让人承认自己本有的情感。两者处理的是不同层面的问题。</li>
+          <li><b>③ 不能据此分高下。</b>这组对照只为说明：不同传统都在追问“道德根据在哪里”，有人把它放在理性的推演里，有人把它放在可被唤起的心性里。这是<b>问题路径的差异</b>，不是谁解决了谁没解决，更不涉及任何制度或现实评价。</li>
+        </ul>
+        <p>把这条对照和塞尔的案例并排看，会得到一个很清楚的共同点：无论东西方，<b>ought 从来不是凭空出现的</b>——它要么来自已被承认的制度（承诺），要么来自已被承认的情感（恻隐）。休谟的贡献不是禁止推理，而是逼我们把那个“已被承认的东西”摆到台面上。</p>
+
+        <h3>七、把话说窄：本课不做的几件事</h3>
+        <ul>
+          <li><b>不说休谟下令“永远不能推”。</b>他原文是“要求给出说明”；“从是推不出应当”是后人强化的版本，正文与扩展都作了区分。</li>
+          <li><b>不把塞尔的反例当成定论。</b>支持与反驳两说并存，正文只写争议本身，不宣布谁赢。</li>
+          <li><b>不混同两个问题。</b>休谟问推理，摩尔问词义；中文里合称“事实与价值二分”是简写，细读时必须拆开。</li>
+          <li><b>不做精神诊断、不评价现实制度。</b>孟子的例子只作纯伦理文本对照，辨析已写明；不涉及任何国家、群体或制度的优劣，也不做跨文明排名。</li>
+          <li><b>正文英文引文按通行译法转述。</b>休谟原文有 older spelling（如 surpriz'd），正文用现代英语转述，扩展里给出关键原句，逐字引文以原著为准。</li>
+        </ul>
+
+        <h3>八、参考来源</h3>
+        <p class="source">David Hume, <i>A Treatise of Human Nature</i> (1739–40), Book III, Part I, Section I: “Of the origin of the natural virtues and vices”; Book II, Part III, Section III: “Of the influence of the will on the understanding” · G. E. Moore, <i>Principia Ethica</i> (1903), §§6–18（开放问题论证）· John R. Searle, “How to Derive ‘Ought’ from ‘Is’,” <i>Philosophical Review</i> 73(1) (1964), pp. 43–58 · 《孟子·公孙丑上》· 中国社会科学院哲学研究所相关研究综述（关于“休谟问题”原始含义与现代解读的辨析）。塞尔反例的反对意见与摩尔／休谟的区分均按学界通行综述陈述。</p>
+
+      </div>
+    </section>
+    <!-- 7. ABOUT -->
+    <section id="about">
+      <h2 class="sec">⭐ 关于本课 About This Lesson</h2>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--accent);">本课内容</h3>
+        <p style="margin-top:0;"><b>类别：</b>🤔 哲学思考 Philosophy　|　<b>级别：</b>B2 中高级　|　<b>主题：</b>休谟的“是—应当”问题——一场道德论证里 is 悄悄变成 ought，这个变化为什么关系重大，以及我们能不能、又该怎样把它推回去。</p>
+        <p>1740 年前后，休谟在《人性论》里指出：道德作者常从描述突然跳到规范，却从不说明这个新关系从何而来。后人把它收紧成“从是推不出应当”的休谟法则。可休谟自己的答案不是否定道德，而是把道德的根据放在情感里——理性只是激情的仆人。摩尔的自然主义谬误常被与它混淆，塞尔则用“承诺”给出了一个著名反例。本课最后用《孟子》的恻隐之心做纯伦理对照，指出无论东西方，ought 都不是凭空出现的。</p>
+
+        <h3 style="color:var(--accent);">学习目标 Learning Goals</h3>
+        <div class="goal"><span class="ic">🎯</span><div><b>词汇：</b>掌握 11 个 B2 级哲学与抽象词汇（imperceptible · consequence · deduce · premise · obligation · sentiment · passion · guillotine · fallacy · counterexample · verdict），并分清 deduce / infer 与 fallacy / guillotine 的不同用法。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>阅读：</b>读懂约 500 词的哲学评论文，能追踪“察觉换词 → 逻辑缺口 → 休谟的正面答案 → 后人的强化与混同 → 反例与争论 → 落点”这条论证链。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>语法：</b>掌握五种高级结构——what / how / where 名词性从句、情态动词被动、现在分词作后置定语与插入语、not A but B 的平行结构、同位语从句与定语从句的判别。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>思维：</b>练习一个可迁移的提问方式：<b>这个“应当”，是在哪一步被放进来的？</b>用在新闻、政策辩论和广告里，答案往往不同。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>对照：</b>通过承诺与恻隐之心的并排对照，理解 ought 总是依附于某种被承认的制度或情感；同时做到不比高下、不评价现实制度。</div></div>
+
+        <h3 style="color:var(--accent);">核心句背下来 Core Sentences</h3>
+        <div class="item" style="border-bottom:none;">
+          <div class="eg">1. In 1739, in the Treatise of Human Nature, he asked how a conclusion about what ought to happen could possibly be deduced from premises that only state what happens.</div>
+          <div class="eg" style="margin-top:8px;">2. Examine them as closely as you like: you will find facts about actions and their results, but no obligation hiding inside the facts.</div>
+          <div class="eg" style="margin-top:8px;">3. Hume's point was not that moral judgments are meaningless. It was that reason alone, working on descriptions, cannot manufacture a duty.</div>
+          <div class="eg" style="margin-top:8px;">4. The ought, in other words, is not a discovery about the world but a report on how we are constituted.</div>
+          <div class="eg" style="margin-top:8px;">5. Whenever a report about what is happening is used to settle what should be done — in medicine, in policy, in a courtroom — someone must say where the value entered.</div>
+        </div>
+
+        <button class="print-btn" onclick="window.print()">🖨️ 打印本页 Print</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>POLA NEWS · B2 English Learning · 2026-11-29 · 哲学思考 Philosophy｜休谟问题：那个悄悄溜进来的“应当”</footer>
+
+
+<div id="tip"></div>
+<script>
+/* ---------- Sidebar ---------- */
+const sidebar=document.getElementById('sidebar');
+const menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.querySelectorAll('nav.sidebar a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const sec=a.dataset.sec;
+    document.querySelectorAll('nav.sidebar a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(sec).classList.add('active');
+    sidebar.classList.remove('open');
+    stopSpeech();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---------- Progress bar ---------- */
+const prog=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const sc=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  prog.style.width=(sc*100)+'%';
+});
+
+/* ---------- Tooltip ---------- */
+const tip=document.getElementById('tip');
+document.querySelectorAll('.kw').forEach(w=>{
+  w.addEventListener('click',e=>{
+    e.stopPropagation();
+    tip.innerHTML='<b>'+(w.textContent)+'</b><br>'+(w.dataset.def||'');
+    tip.style.display='block';
+    const r=w.getBoundingClientRect();
+    let top=r.bottom+8, left=r.left;
+    if(left+280>window.innerWidth)left=window.innerWidth-290;
+    tip.style.top=top+'px';tip.style.left=left+'px';
+  });
+});
+document.addEventListener('click',()=>{tip.style.display='none';});
+
+/* ---------- Pattern practice check ---------- */
+document.querySelectorAll('.practice input').forEach(inp=>{
+  inp.addEventListener('blur',()=>{
+    const v=(inp.value||'').trim();
+    const key=(inp.dataset.ans||'').trim();
+    if(!v){inp.style.borderColor='';return;}
+    const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+    inp.style.borderColor=(norm(v)===norm(key))?'#22c55e':'#ef4444';
+  });
+});
+
+/* ---------- Web Speech API ---------- */
+let voices=[];
+function loadVoices(){voices=window.speechSynthesis.getVoices()||[];}
+if('speechSynthesis' in window){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged=loadVoices;
+}
+function pickVoice(){
+  const en=(voices||[]).filter(v=>(v.lang||'').toLowerCase().startsWith('en'));
+  if(!en.length)return null;
+  const match=p=>en.find(p);
+  let v=match(v=>/enhanced/i.test(v.name)&&/(female|woman)/i.test(v.name)); if(v)return v;
+  v=match(v=>/samantha/i.test(v.name)); if(v)return v;
+  v=match(v=>/zira/i.test(v.name)); if(v)return v;
+  v=match(v=>/karen/i.test(v.name)); if(v)return v;
+  v=match(v=>/(female|woman)/i.test(v.name)); if(v)return v;
+  return en[0];
+}
+let activeBtn=null;
+function resetBtn(){
+  if(activeBtn){activeBtn.textContent=activeBtn.dataset.icon||'▶';activeBtn.classList.remove('playing');activeBtn=null;}
+}
+function stopSpeech(){
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  resetBtn();
+}
+function speak(text,btn){
+  if(!('speechSynthesis' in window)){alert('您的浏览器不支持语音朗读，请使用 Chrome / Edge / Safari。');return;}
+  window.speechSynthesis.cancel();
+  resetBtn();
+  const u=new SpeechSynthesisUtterance(text);
+  const v=pickVoice(); if(v)u.voice=v;
+  u.lang='en-US';
+  u.rate=0.92; u.pitch=1.0;
+  u.onend=resetBtn;
+  u.onerror=resetBtn;
+  if(btn){btn.textContent='⏸';btn.classList.add('playing');activeBtn=btn;}
+  window.speechSynthesis.speak(u);
+}
+const segmentTexts=["Read almost any moral argument and you will witness a small trick of language. For a while the writer describes the world: what people do, what they suffer, what they promise. The sentences are built on the quiet copulas is and is not. Then, somewhere in the middle, the wording shifts. Without announcement, is becomes ought, and a description has turned into a command. David Hume, reading the moral philosophers of his day, found this shift so quiet that he called it imperceptible, yet so important that he said it was of the last consequence. In 1739, in the Treatise of Human Nature, he asked how a conclusion about what ought to happen could possibly be deduced from premises that only state what happens. He did not answer with a proof. He asked for one.", "The question is easy to state and hard to escape. A premise tells you that a person lied, that a knife was found, that a policy raised prices. None of these statements contains the word should. Examine them as closely as you like: you will find facts about actions and their results, but no obligation hiding inside the facts. To arrive at an ought, the argument must smuggle in something extra — a value, a sentiment, a rule about what counts as good. Hume's point was not that moral judgments are meaningless. It was that reason alone, working on descriptions, cannot manufacture a duty. A reason for action has to borrow its force from something the premises already care about.", "Here is the irony. Hume was no enemy of morality. His own account grounded moral approval in sentiment: we call an action virtuous because, viewing it impartially, we feel a distinctive pleasure in it. Reason, in his famous phrase, is and ought only to be the slave of the passions. The ought, in other words, is not a discovery about the world but a report on how we are constituted. Later readers tightened a cautious observation into a rule. They called it Hume's law, or Hume's guillotine: no ought from is. G. E. Moore, in 1903, attacked a different target — defining good in terms of some natural property — and his naturalistic fallacy is routinely confused with Hume's point. The confusion matters: one is about what a word means, the other about what a conclusion can contain.", "The rule has never been uncontested. John Searle argued in 1964 that a promise gives a clean counterexample: Jones promises to pay Smith five pounds, and from that single descriptive sentence, step by careful step, a genuine obligation follows. Critics reply that the premise already contains an institution — promising — and that the institution is itself a normative practice, so the ought was present all along. The dispute has outgrown philosophy. Whenever a report about what is happening is used to settle what should be done — in medicine, in policy, in a courtroom — someone must say where the value entered. Hume's legacy is not a ban on argument. It is a demand that we label the moment a description quietly becomes a verdict."];
+document.querySelectorAll('.play-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(segmentTexts[+b.dataset.seg],b);
+  });
+});
+document.querySelectorAll('.speak-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(b.dataset.word,b);
+  });
+});
+
+/* ---------- Quiz ---------- */
+const quizData=[
+  {q:"What change does Hume notice in moral arguments? 休谟在道德论证中注意到了什么变化？",
+   opts:["The writer suddenly starts discussing God 作者突然开始讨论上帝","The conclusion becomes longer than the premises 结论比前提长了很多","The copulas is and is not give way to ought and ought not 系词“是／不是”换成了“应当／不应当”","The writer stops using any evidence 作者干脆不用证据了"],
+   ans:2,
+   fb:"正确！第 1 段：without announcement, is becomes ought, and a description has turned into a command。休谟称这一变化 imperceptible 却 of the last consequence。"},
+  {q:"Why can a duty not be deduced from descriptions alone? 为什么单凭描述推不出义务？",
+   opts:["Because the premises contain no obligation or value 因为前提里本就没有义务或价值","Because moral judgments are meaningless 因为道德判断没有意义（休谟并不这么认为）","Because reason is too weak a tool 因为理性太弱（问题不在工具强弱）","Because people never agree on morals 因为人们道德观不一致（无关）"],
+   ans:0,
+   fb:"正确！第 2 段：you will find facts about actions and their results, but <b>no obligation hiding inside the facts</b>。有效的演绎结论不能超出前提已包含的内容。"},
+  {q:"How did Hume himself account for moral approval? 休谟本人如何解释道德赞许？",
+   opts:["As a deduction from self-evident principles 从自明原则演绎而来","As a command issued by reason 理性发出的命令","As a social convention agreed by contract 社会契约约定的习俗","As a sentiment we feel when viewing an action impartially 公正看待行为时产生的一种情感"],
+   ans:3,
+   fb:"正确！第 3 段：His own account grounded moral approval in sentiment: we call an action virtuous because, viewing it impartially, we feel a distinctive pleasure in it."},
+  {q:"What is the difference between Hume's point and Moore's naturalistic fallacy? 休谟问题与摩尔的自然主义谬误有何不同？",
+   opts:["They are exactly the same claim stated twice 完全是同一个主张的两种说法","Hume asks what a conclusion can contain; Moore asks what a word means 休谟问结论能包含什么，摩尔问词义","Moore came up with the problem first 摩尔先提出问题（实际是休谟在前）","Hume rejects morality while Moore defends it 休谟否定道德而摩尔捍卫道德（都不准确）"],
+   ans:1,
+   fb:"正确！第 3 段：one is about what a word means, the other about what a conclusion can contain。中文常合称“事实与价值二分”，细读时必须拆开。"},
+  {q:"Why do critics say Searle's promise example smuggles in the ought? 批评者为何说塞尔的承诺例子偷运了“应当”？",
+   opts:["Because the example is too short 因为例子太短","Because Jones never actually signed anything 因为琼斯没签字（无关）","Because promising is a physical action 因为承诺是物理动作（恰恰相反）","Because the institution of promising already carries a rule to keep promises 因为承诺这种制度本身就带着“要守约”的规则"],
+   ans:3,
+   fb:"正确！第 4 段：the premise already contains an institution — promising — and that the institution is itself a normative practice, so the ought was present all along."},
+  {q:"Which sentence best captures the writer's final point? 哪一句最准确地概括了作者的结论？",
+   opts:["Philosophers should stop arguing about ought 哲学家应停止争论应当","Any description is already a verdict 任何描述其实都已经是一个裁决","Hume's legacy is a demand that we label when a description quietly becomes a verdict 休谟的遗产是要求我们指认描述何时悄悄变成了裁决","Only courts are allowed to use the word ought 只有法庭才能用“应当”一词"],
+   ans:2,
+   fb:"正确！第 4 段：Hume's legacy is not a ban on argument. It is a demand that we label the moment a description quietly becomes a verdict."}
+];
+const qb=document.getElementById('quizBox');
+quizData.forEach((item,i)=>{
+  const d=document.createElement('div');d.className='q';
+  let optsHtml=item.opts.map((o,j)=>`<label data-j="${j}"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('');
+  d.innerHTML=`<div class="qt">${i+1}. ${item.q}</div><div class="opts">${optsHtml}</div><div class="feedback"></div><button class="check">检查答案 Check</button>`;
+  qb.appendChild(d);
+  const fb=d.querySelector('.feedback');
+  const check=d.querySelector('.check');
+  check.addEventListener('click',()=>{
+    const sel=d.querySelector('input[name="q'+i+'"]:checked');
+    if(!sel){fb.textContent='请先选择一个答案。';fb.style.color='#b91c1c';return;}
+    const j=+sel.value;
+    d.querySelectorAll('label').forEach(l=>l.classList.remove('correct','wrong'));
+    if(j===item.ans){
+      d.querySelector('label[data-j="'+j+'"]').classList.add('correct');
+      fb.innerHTML='✅ '+item.fb;fb.style.color='#166534';
+    }else{
+      d.querySelector('label[data-j="'+j+'"]').classList.add('wrong');
+      d.querySelector('label[data-j="'+item.ans+'"]').classList.add('correct');
+      fb.innerHTML='❌ 正确答案已标绿。'+item.fb;fb.style.color='#991b1b';
+    }
+  });
+});
+</script>
+<!-- 预生成音频播放层 -->
+<script>
+(function(){
+  var origSpeak=null,origCancel=null;
+  try{origSpeak=window.speechSynthesis.speak.bind(window.speechSynthesis);origCancel=window.speechSynthesis.cancel.bind(window.speechSynthesis);}catch(e){}
+  var currentAudio=null;
+  function stopAll(){if(currentAudio){try{currentAudio.pause();}catch(e){}currentAudio=null;}}
+  function resetBtnSafe(){if(typeof resetBtn==='function'){try{resetBtn();}catch(e){}}}
+
+  /* 动态计算音频路径前缀 */
+  var pageName=(window.location.pathname.split('/').pop()||'').toLowerCase();
+  var audioPrefix='';
+  if(pageName && pageName!=='interactive_lesson.html' && pageName!=='index.html'){
+    audioPrefix=pageName.replace('.html','')+'/';
+  }
+
+  function findAudioFile(text){
+    if(typeof segmentTexts!=='undefined'&&segmentTexts){
+      for(var i=0;i<segmentTexts.length;i++){
+        if(segmentTexts[i]===text)return audioPrefix+'seg'+i+'.mp3';
+      }
+    }
+    var wordEls=document.querySelectorAll('[data-word]');
+    for(var j=0;j<wordEls.length;j++){
+      if(wordEls[j].getAttribute('data-word')===text){
+        var safe=text.replace(/[^a-zA-Z0-9]/g,'_');
+        return audioPrefix+'word_'+safe+'.mp3';
+      }
+    }
+    return null;
+  }
+
+  window.speechSynthesis.speak=function(utterance){
+    stopAll();
+    var text=utterance.text||'';
+    var file=findAudioFile(text);
+    if(file){
+      var audio=new Audio(file);
+      audio.onended=function(){
+        currentAudio=null;
+        if(typeof utterance.onend==='function')utterance.onend();
+        resetBtnSafe();
+      };
+      audio.onerror=function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      };
+      currentAudio=audio;
+      audio.play().then(function(){}).catch(function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      });
+    }else{
+      if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+    }
+  };
+  window.speechSynthesis.cancel=function(){
+    stopAll();
+    if(origCancel){origCancel();}
+    resetBtnSafe();
+  };
+})();
+</script>
+
+</body>
+</html>

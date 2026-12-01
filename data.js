@@ -8564,6 +8564,140 @@ const EPISODES = [
   },
   {
     "level": "B2",
+    "date": "2026-11-29",
+    "title": "The Word That Slips In Unnoticed",
+    "category": "general",
+    "emoji": "🎓",
+    "desc": "B2 高中大学英语",
+    "slug": "2026-11-29-the-word-that-slips-in-unnoticed",
+    "url": "lessons/b2/2026-11-29-the-word-that-slips-in-unnoticed.html",
+    "vocab": [
+      {
+        "word": "imperceptible",
+        "zh": "察觉不到的（副词 imperceptibly）。<b>im-</b>（不）+ perceptible（可感知的），与 perceptive（有洞察力的）同源。注意区分：imperceptible 是“难以被察觉”，imperceptive 才是“缺乏感知力的”",
+        "ex": "\"David Hume, reading the moral philosophers of his day, found this shift so quiet that he called it imperceptible, yet so important that he said it was of the last consequence.\""
+      },
+      {
+        "word": "consequence",
+        "zh": "后果；重要性（形容词 consequential）。<b>of the last consequence</b> 是十八世纪的说法，意为“极其重要”。常见搭配：as a consequence 因此；take the consequences 承担后果",
+        "ex": "\"David Hume, reading the moral philosophers of his day, found this shift so quiet that he called it imperceptible, yet so important that he said it was of the last consequence.\""
+      },
+      {
+        "word": "deduce",
+        "zh": "推断；演绎（名词 deduction，形容词 deductive）。de-（向下）+ duce（引导）。<b>deduce sth from sth</b> 从……推出……。比 infer 更强调逻辑上的必然性：deduction 演绎 vs induction 归纳",
+        "ex": "\"In 1739, in the Treatise of Human Nature, he asked how a conclusion about what ought to happen could possibly be deduced from premises that only state what happens.\""
+      },
+      {
+        "word": "premise",
+        "zh": "前提（复数 premises）。逻辑论证中用来推出结论的陈述。另有“营业场所”义且通常用复数（the premises 场内），学术写作里基本只作“前提”讲。<b>major / minor premise</b> 大前提／小前提",
+        "ex": "\"A premise tells you that a person lied, that a knife was found, that a policy raised prices.\""
+      },
+      {
+        "word": "obligation",
+        "zh": "义务；责任（动词 oblige，形容词 obligatory）。ob-（朝向）+ lig（绑）。<b>be under an obligation to do sth</b> 有义务做某事。比 duty 更偏“被某种约束绑住的状态”，duty 更偏“应尽之本分”",
+        "ex": "\"Examine them as closely as you like: you will find facts about actions and their results, but no obligation hiding inside the facts.\""
+      },
+      {
+        "word": "sentiment",
+        "zh": "情感；情操（形容词 sentimental）。源自拉丁语 sensus（感觉）。<b>ground A in B</b> 把 A 建立在 B 之上。在休谟那里，sentiment 是人面对行为时产生的赞许或不赞许的必然感受，不是一时心情",
+        "ex": "\"To arrive at an ought, the argument must smuggle in something extra — a value, a sentiment, a rule about what counts as good.\""
+      },
+      {
+        "word": "passion",
+        "zh": "激情；强烈情感（复数 passions，形容词 passionate）。休谟名句：<b>reason is, and ought only to be, the slave of the passions</b>——理性只能服务于情感，本身并不产生行动的动机。日常义“热爱”：a passion for music",
+        "ex": "\"Reason, in his famous phrase, is and ought only to be the slave of the passions.\""
+      },
+      {
+        "word": "guillotine",
+        "zh": "断头台。<b>Hume's guillotine</b> 休谟断头台：后人对“不能从 is 推出 ought”这一主张的形象说法，像是把 ought 一刀砍掉。休谟本人从未用过这个词，属于后人的修辞",
+        "ex": "\"They called it Hume's law, or Hume's guillotine: no ought from is.\""
+      },
+      {
+        "word": "fallacy",
+        "zh": "谬误（形容词 fallacious）。<b>naturalistic fallacy</b> 自然主义谬误：摩尔在《伦理学原理》中批评“用某种自然属性定义善”。它常被误当成休谟问题，其实一个是词义问题，一个是推理问题",
+        "ex": "\"G. E. Moore, in 1903, attacked a different target — defining good in terms of some natural property — and his naturalistic fallacy is routinely confused with Hume's point.\""
+      },
+      {
+        "word": "counterexample",
+        "zh": "反例（counter- 反 + example）。用来推翻一个全称命题的单个例子。注意与 <b>counterargument</b>（反驳论点）区分：反例是例子，反驳是论证。a clean counter-example 一个干净利落的反例",
+        "ex": "\"John Searle argued in 1964 that a promise gives a clean counterexample: Jones promises to pay Smith five pounds, and from that single descriptive sentence, step by careful step, a genuine obligation follows.\""
+      },
+      {
+        "word": "verdict",
+        "zh": "裁决；判断。原指陪审团的裁决，引申为最终判断。<b>label the moment</b> 给那个时刻贴上标签，即明确指认它。常见搭配：reach a verdict 作出裁决；a guilty verdict 有罪裁决",
+        "ex": "\"It is a demand that we label the moment a description quietly becomes a verdict.\""
+      }
+    ]
+  },
+  {
+    "level": "B2",
+    "date": "2026-11-30",
+    "title": "The Line That Would Not Stay Still",
+    "category": "general",
+    "emoji": "🎓",
+    "desc": "B2 高中大学英语",
+    "slug": "2026-11-30-the-line-that-would-not-stay-still",
+    "url": "lessons/b2/2026-11-30-the-line-that-would-not-stay-still.html",
+    "vocab": [
+      {
+        "word": "cosmetic",
+        "zh": "表面的；装点门面的（名词 cosmetics 化妆品）。<b>cosmetic changes</b> 只改外观、不动实质的变化。这里说差异 not cosmetic，即差异涉及意义，不只是拼写或标点不同",
+        "ex": "\"But the sentence exists in more than one wording, and the differences are not cosmetic.\""
+      },
+      {
+        "word": "immortal",
+        "zh": "不朽的；永存的（im- 不 + mortal 会死的）。与 mortal（凡人的／致命的）相对。<b>immortal line</b> 不朽的诗句，是文学评论里的常见说法，并非字面意义的“不死”",
+        "ex": "\"What looks like a single immortal line is, in fact, a small editorial problem.\""
+      },
+      {
+        "word": "quarto",
+        "zh": "四开本（复数 quartos，缩写 Q）。一张大纸折成四叶、八页的早期印刷书册，与对开本 folio 相对。<b>Q1 / Q2</b> 是《哈姆雷特》1603 与 1604–05 年的两个四开本",
+        "ex": "\"The earliest of the three is a 1603 quarto known as Q1, discovered only in 1823.\""
+      },
+      {
+        "word": "reconstruction",
+        "zh": "重建本；复原稿（动词 reconstruct）。re-（重新）+ construct（构造）。<b>memorial reconstruction</b> 记忆复原说：认为 Q1 是演员凭记忆写下的脚本。注意 reconstruction 也可指实物重建",
+        "ex": "\"Editors once called it the bad quarto, though some now read it as a touring script or a reconstruction from memory, and the question remains unsettled.\""
+      },
+      {
+        "word": "unsettled",
+        "zh": "未解决的；不确定的（settle 解决 + un- 否定）。<b>an unsettled question</b> 悬而未决的问题。比 unsolved 更强调“还在争论、没有定论”；也可形容人心神不宁",
+        "ex": "\"Editors once called it the bad quarto, though some now read it as a touring script or a reconstruction from memory, and the question remains unsettled.\""
+      },
+      {
+        "word": "variant",
+        "zh": "异文；变体（形容词 various，动词 vary）。文本校勘里 variant 指同一处在传抄或刊刻中出现的不同写法。<b>variant reading</b> 异文，是版本研究的基本单位",
+        "ex": "\"One variant makes fear the reason we endure life; the other makes expectation.\""
+      },
+      {
+        "word": "overhear",
+        "zh": "偷听到；无意中听到（over- 越过 + hear）。<b>overhear 强调“并非对着你说，你却听见了”</b>，与 eavesdrop（刻意偷听）语气不同。过去式 / 过去分词 overheard",
+        "ex": "\"In the received scene the king and his adviser have hidden to overhear it, so a soliloquy that seems to bare a man's soul is also a performance before an audience — including one that intends to use what it hears.\""
+      },
+      {
+        "word": "soliloquy",
+        "zh": "独白（复数 soliloquies）。sol-（单独）+ loqui（说话）。指角色独自一人向观众吐露心声的戏剧手法；与之相对的是 <b>aside</b>（旁白）与 <b>dialogue</b>（对白）",
+        "ex": "\"In the received scene the king and his adviser have hidden to overhear it, so a soliloquy that seems to bare a man's soul is also a performance before an audience — including one that intends to use what it hears.\""
+      },
+      {
+        "word": "composite",
+        "zh": "拼合的；合成的（动词 compose，名词 composition）。<b>composite text</b> 指编者把多个版本的文字拼在一起形成的“理想文本”，它比任何现存版本都完整，却从未在任何舞台上真正存在过",
+        "ex": "\"A composite text assembled from more than one source can look more complete than any surviving copy, yet it never existed on any stage.\""
+      },
+      {
+        "word": "manuscript",
+        "zh": "手稿；抄本（形容词 manual 手工的）。manuscript 指印刷术之前或之外由人工抄写的文本；与 <b>print</b>（印本）、<b>inscription</b>（铭文）相对",
+        "ex": "\"Readers of any widely copied work — a poem passed down in manuscript, a song learned by ear, a speech repeated from memory — know that repetition is never perfectly faithful.\""
+      },
+      {
+        "word": "faithful",
+        "zh": "忠实的；准确的（名词 faith，反义 unfaithful）。<b>be faithful to the original</b> 忠实于原作。在传抄语境里指“不走样”，但完全不走样的复制其实不存在",
+        "ex": "\"Readers of any widely copied work — a poem passed down in manuscript, a song learned by ear, a speech repeated from memory — know that repetition is never perfectly faithful.\""
+      }
+    ]
+  },
+  {
+    "level": "B2",
     "date": "2026-12-01",
     "title": "The Car That Was Too Good to Sell",
     "category": "general",
