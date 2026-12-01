@@ -11366,5 +11366,67 @@ const EPISODES = [
         "ex": "Whether an utterance counts as an apology depends less on its wording than on how the person addressed chooses to take it."
       }
     ]
+  },
+  {
+    "level": "C1",
+    "date": "2026-12-01",
+    "title": "The Land That Would Not Build",
+    "category": "general",
+    "emoji": "🏆",
+    "desc": "C1-C2 雅思托福英语",
+    "slug": "2026-12-01-the-land-that-would-not-build",
+    "url": "lessons/c1/2026-12-01-the-land-that-would-not-build.html",
+    "vocab": [
+      {
+        "word": "elasticity",
+        "zh": "弹性、响应程度（形容词 elastic；supply elasticity 供给弹性＝供给变动百分比÷价格变动百分比；取「响应度」义，非物理弹力）",
+        "ex": "A high elasticity means that a small price rise calls forth a large increase in new units, so prices barely move."
+      },
+      {
+        "word": "heterogeneity",
+        "zh": "异质性、内部差异大（形容词 heterogeneous；前缀 hetero-「异」对 homo-「同」；指样本差异大到平均值失去代表性）",
+        "ex": "The heterogeneity across cities is so great that an average elasticity conceals more than it reveals."
+      },
+      {
+        "word": "developable",
+        "zh": "可开发的、可建设的（develop + -able；developable land 可建设用地，不同于 vacant land 只是空着）",
+        "ex": "Satellite data can count the developable land inside a city, but not the permission required to use it."
+      },
+      {
+        "word": "curtail",
+        "zh": "削减、抑制（名词 curtailment；比 reduce 正式；curtail spending 削减开支；指压到某界限以下）",
+        "ex": "Steep slopes and water bodies effectively curtail residential building long before any rule is written."
+      },
+      {
+        "word": "topography",
+        "zh": "地形、地势（形容词 topographic(al)；专指地表高低形态，与 geography 含人文经济的「地理」不同）",
+        "ex": "Two cities with identical rules can diverge simply because their topography leaves one far less room to grow."
+      },
+      {
+        "word": "proxy",
+        "zh": "代理指标、替代量（原义「代理权」；proxy variable 指在无法直接测量时代替的可观测量）",
+        "ex": "Terrain is a proxy for regulation too, because difficult ground and strict rules tend to appear in the same places."
+      },
+      {
+        "word": "conflate",
+        "zh": "把……混为一谈（名词 conflation；与 confuse 不同，强调把本可分开的两物合成一个，含批评意味；conflate A with B）",
+        "ex": "To conflate a physical constraint with a regulatory one is to mistake a cause for its own consequence."
+      },
+      {
+        "word": "exogenous",
+        "zh": "外生的（反义 endogenous 内生的；计量核心词；工具变量须外生，即不受模型内变量影响）",
+        "ex": "If a constraint were truly exogenous, it could be used to explain price changes without being explained by them."
+      },
+      {
+        "word": "equilibrium",
+        "zh": "均衡（形容词同形；market equilibrium 市场均衡；指多方力量抵消后的稳定状态；注意拼写 e-q-u-i-l-i-b-r-i-u-m）",
+        "ex": "The elasticity is best read as the signature of an equilibrium, not as a fixed property of the soil."
+      },
+      {
+        "word": "inelastic",
+        "zh": "缺乏弹性的、无响应的（in- 否定前缀 + elastic；inelastic supply 指供给对价格几乎不反应；本文所谓「难盖房的城市」）",
+        "ex": "In an inelastic city, an influx of buyers bids up a nearly fixed stock instead of calling forth new homes."
+      }
+    ]
   }
 ];
