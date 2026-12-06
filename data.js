@@ -8764,6 +8764,73 @@ const EPISODES = [
     ]
   },
   {
+    "level": "B2",
+    "date": "2026-12-06",
+    "title": "The World Nobody Would Choose",
+    "category": "general",
+    "emoji": "🎓",
+    "desc": "B2 高中大学英语",
+    "slug": "2026-12-06-the-world-nobody-would-choose",
+    "url": "lessons/b2/2026-12-06-the-world-nobody-would-choose.html",
+    "vocab": [
+      {
+        "word": "welfare",
+        "zh": "福祉；福利（不可数）。well（好）+ fare（生存状态）。<b>very high welfare</b> 很高的福祉；<b>social welfare</b> 社会福利。本课指「一个人生活有多好」，不是领救济",
+        "ex": "\"In A, ten billion people live lives of very high welfare: secure, fulfilling, rich in friendship.\""
+      },
+      {
+        "word": "barely",
+        "zh": "勉强地；几乎不（含否定意味，= almost not）。<b>barely worth living</b> 勉强值得过——全课最关键，指好处刚压过坏处，不是痛苦。别与 hardly 混用",
+        "ex": "\"In Z, a far larger population, each life is barely worth living — not suffering, but small pleasures just outweighing small pains.\""
+      },
+      {
+        "word": "repugnant",
+        "zh": "令人厌恶的（名词 repugnance）。re-（回）+ pugn（打斗）。<b>the repugnant conclusion</b> 令人厌恶的结论，帕菲特给推论起的专名，不是骂人的话",
+        "ex": "\"In 1984 Derek Parfit put the question in Reasons and Persons and named the answer to shock: the repugnant conclusion.\""
+      },
+      {
+        "word": "impersonal",
+        "zh": "非个人的；不掺杂私人立场的（名词 impersonality）。<b>the impersonal point of view</b> 非个人的视角。帕菲特主张从「宇宙视角」比较世界，不问「我想住哪」",
+        "ex": "\"The comparison is deliberately impersonal: it asks which world is better, not which one I would rather inhabit.\""
+      },
+      {
+        "word": "population ethics",
+        "zh": "人口伦理学。ethics 伦理学。<b>population ethics</b> 研究：当人数、各人福祉、人的身份都不同时，如何比较结果好坏。ethic（伦理的）与 ethical 同源",
+        "ex": "\"The puzzle defines population ethics: how to compare outcomes when the number of people, their welfare, and their identities all vary.\""
+      },
+      {
+        "word": "mere addition",
+        "zh": "单纯追加。mere 仅仅的（a mere child 不过是个孩子）。<b>mere addition claim</b> 单纯追加主张：多来一群过着值得过的人生的人，不会让世界变坏——推出悖论的第一块基石",
+        "ex": "\"Add a group whose lives are worth living, though less good than A's, and you get A+: nobody in A is worse off, so A+ cannot be worse than A — the mere addition claim.\""
+      },
+      {
+        "word": "transitivity",
+        "zh": "传递性（形容词 transitive）。<b>if A beats B and B beats C, then A beats C</b> 若 A 优于 B、B 优于 C，则 A 优于 C。帕菲特追问：这条看似必需的推理规则，在比较人口时还成立吗",
+        "ex": "\"By transitivity — if B beats A+ and A+ is at least as good as A, B beats A — a larger, less happy world turns out better.\""
+      },
+      {
+        "word": "plausible",
+        "zh": "貌似合理的；说得通的（副词 plausibly，名词 plausibility）。<b>a plausible argument</b> 看似有理的论证——暗示「未必真」，比 reasonable 多一层保留",
+        "ex": "\"What makes the conclusion disturbing is not a sum but a clash of plausible commitments: that adding a life worth living cannot make a world worse, that equality is good, and that better than is transitive.\""
+      },
+      {
+        "word": "impossibility",
+        "zh": "不可能性（possible 的反义名词）。<b>an impossibility result</b> 不可能性定理：证明一组各自合理的条件无法同时满足。前缀 im- 表否定，如 impossible",
+        "ex": "\"Gustaf Arrhenius proved an impossibility result: no theory of population ethics can satisfy all the conditions we want at once.\""
+      },
+      {
+        "word": "counterintuitive",
+        "zh": "反直觉的（counter- 反 + intuitive 直觉的）。<b>a counterintuitive result</b> 违背直觉的结论——逻辑上成立、直觉上不肯接受，正是本课的标题式张力",
+        "ex": "\"A counterintuitive result is not automatically false; it may be a stress test for our axioms.\""
+      },
+      {
+        "word": "axiom",
+        "zh": "公理；不证自明的前提（复数 axioms）。<b>a stress test for our axioms</b> 对我们前提的压强测试。数学与哲学里 axiom 是推理起点，不再往上追问",
+        "ex": "\"The lesson is methodological. A counterintuitive result is not automatically false; it may be a stress test for our axioms.\""
+      }
+    ]
+  },
+  {
     "level": "C1",
     "date": "2026-08-12",
     "title": "When Algorithms Author Life",
@@ -11560,6 +11627,68 @@ const EPISODES = [
         "word": "inelastic",
         "zh": "缺乏弹性的、无响应的（in- 否定前缀 + elastic；inelastic supply 指供给对价格几乎不反应；本文所谓「难盖房的城市」）",
         "ex": "In an inelastic city, an influx of buyers bids up a nearly fixed stock instead of calling forth new homes."
+      }
+    ]
+  },
+  {
+    "level": "C1",
+    "date": "2026-12-06",
+    "title": "The Face That Did Not Travel",
+    "category": "general",
+    "emoji": "🏆",
+    "desc": "C1-C2 雅思托福英语",
+    "slug": "2026-12-06-the-face-that-did-not-travel",
+    "url": "lessons/c1/2026-12-06-the-face-that-did-not-travel.html",
+    "vocab": [
+      {
+        "word": "continuity",
+        "zh": "连续性、延续（形容词 continuous；与 continue 同源；学术语境指属性在时间／物种间不间断；反义 discontinuity）",
+        "ex": "Darwin argued that expression showed continuity across species, so its signs should appear in every culture."
+      },
+      {
+        "word": "postulate",
+        "zh": "公设、假定（作动词读 /ˈpɒstjuleɪt/，postulate that...；比 assumption 更正式，指推理的奠基性假设）",
+        "ex": "The whole research programme rested on a postulate that a given face maps onto a given emotion."
+      },
+      {
+        "word": "preliterate",
+        "zh": "前文字的、尚无书写系统的（pre- + literate；人类学术语，指知识靠口传的社会；非「不识字」的评判说法）",
+        "ex": "The study travelled to a preliterate community to test whether recognition really was universal."
+      },
+      {
+        "word": "protocol",
+        "zh": "实验程序、方案、规程（experimental protocol；指预先规定的一整套操作步骤，非单条规则）",
+        "ex": "He argued that the protocol itself, not the participants, manufactured the apparent agreement."
+      },
+      {
+        "word": "elicit",
+        "zh": "引出、诱出（反应／回答／数据；名词 elicitation；elicit a response from sb；比 get／ask for 更技术化）",
+        "ex": "A forced-choice format elicits a label even from someone who has no clear perception at all."
+      },
+      {
+        "word": "spurious",
+        "zh": "虚假的、似是而非的（spurious correlation／universality；强调「看起来真」正是由混杂因素造成）",
+        "ex": "What looks like a universal pattern may be a spurious by-product of the testing method."
+      },
+      {
+        "word": "configuration",
+        "zh": "构型、构造（动词 configure；facial configuration 面部动作组合模式；强调部分按特定方式排列的整体）",
+        "ex": "One configuration of facial movements may serve several emotions rather than a single one."
+      },
+      {
+        "word": "taxonomy",
+        "zh": "分类法、分类体系（形容词 taxonomic；原为生物学分类学，现泛指任何分类框架；本文指六种基本情绪的划分）",
+        "ex": "The six emotion categories are a taxonomy learned from a culture, not a list written into the face."
+      },
+      {
+        "word": "hedged",
+        "zh": "有所保留的、加了限定语的（名词／动词 hedge；a hedged conclusion 不把话说满的结论；学术分寸感）",
+        "ex": "The review reached a hedged conclusion: the common view is not baseless, but it is far too simple."
+      },
+      {
+        "word": "inference",
+        "zh": "推断、推论（动词 infer，infer A from B；指从证据推出结论的过程或该结论本身；本文指由肌肉推到内心的跳跃）",
+        "ex": "The inference from muscle to mind is a guess that context can sharpen or dissolve."
       }
     ]
   }

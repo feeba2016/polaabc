@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLA NEWS · B2 English — The World Nobody Would Choose</title>
+<style>
+:root{
+  --accent:#5b21b6;
+  --accent2:#0f766e;
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --text:#1f2430;
+  --muted:#67707e;
+  --highlight:#ede9fe;
+  --border:#e2e7ee;
+  --soft:#f2f5f9;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;}
+#progress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:1000;transition:width .15s ease;}
+header.topbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;gap:14px;}
+.brand{font-weight:800;font-size:20px;color:var(--accent);letter-spacing:.3px;}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px;}
+.level-badge{margin-left:auto;background:var(--accent);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;letter-spacing:1px;}
+.menu-btn{display:none;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:18px;cursor:pointer;}
+.wrap{display:flex;min-height:calc(100vh - 60px);}
+nav.sidebar{width:240px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;}
+nav.sidebar a{display:flex;align-items:center;gap:10px;padding:11px 14px;margin:4px 0;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:14.5px;transition:.2s;}
+nav.sidebar a .ic{font-size:18px;width:24px;text-align:center;}
+nav.sidebar a:hover{background:var(--soft);}
+nav.sidebar a.active{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(91,33,182,.3);}
+main{flex:1;padding:26px clamp(16px,4vw,48px);max-width:980px;margin:0 auto;}
+section{display:none;animation:fade .35s ease;}
+section.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+h1.title{font-size:30px;margin:0 0 4px;color:var(--accent);}
+.subtitle{color:var(--muted);margin-bottom:18px;font-size:15px;}
+h2.sec{font-size:24px;margin:0 0 16px;color:var(--text);border-left:5px solid var(--accent);padding-left:12px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px rgba(31,36,48,.05);}
+.seg{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--soft);margin-bottom:14px;border:1px solid var(--border);flex-wrap:wrap;}
+.seg .num{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;}
+.seg .body{flex:1;min-width:240px;}
+.seg .role{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.seg p{margin:0;}
+.play-btn{background:var(--accent);color:#fff;border:none;border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(91,33,182,.35);}
+.play-btn.playing{animation:pulse 1s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,33,182,.5);}70%{box-shadow:0 0 0 12px rgba(91,33,182,0);}100%{box-shadow:0 0 0 0 rgba(91,33,182,0);}}
+.kw{background:var(--highlight);padding:1px 5px;border-radius:6px;cursor:pointer;font-weight:600;border-bottom:2px solid var(--accent2);transition:.15s;}
+.kw:hover{background:#d8cff5;}
+#tip{position:fixed;z-index:1200;background:#111827;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;line-height:1.5;}
+#tip b{color:#fbbf24;}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.vocab{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;position:relative;transition:.2s;}
+.vocab:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,36,48,.1);}
+.vocab .word{font-weight:800;font-size:18px;color:var(--accent);}
+.vocab .pos{font-size:12px;color:var(--muted);font-weight:700;margin-left:6px;}
+.vocab .zh{color:#374151;font-size:14px;margin:6px 0;}
+.vocab .ex{font-size:13.5px;color:#4b5563;font-style:italic;border-left:3px solid var(--accent2);padding-left:8px;}
+.speak-btn{position:absolute;top:14px;right:14px;background:var(--accent2);color:#fff;border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px;}
+.speak-btn.playing{animation:pulse 1s infinite;}
+.item{margin-bottom:16px;padding-bottom:16px;border-bottom:1px dashed var(--border);}
+.item:last-child{border-bottom:none;}
+.item h3{margin:0 0 6px;color:var(--accent);font-size:17px;}
+.item .zh{color:var(--muted);font-size:14px;margin-bottom:8px;}
+.item .eg{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px;}
+.practice{margin-top:8px;font-size:14px;color:#374151;}
+.practice input{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-top:5px;font-family:inherit;}
+.q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
+.q .qt{font-weight:700;margin-bottom:10px;}
+.q .opts{display:flex;flex-direction:column;gap:8px;}
+.q label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:.15s;font-size:14.5px;}
+.q label:hover{background:var(--soft);}
+.q label.correct{background:#dcfce7;border-color:#22c55e;color:#166534;font-weight:600;}
+.q label.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+.q .feedback{margin-top:10px;font-size:14px;font-weight:600;min-height:20px;}
+.q .check{margin-top:10px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:600;}
+.ext p{margin:10px 0;font-size:15px;}
+.ext h3{color:var(--accent);font-size:18px;margin-top:18px;}
+.ext ul{padding-left:22px;}
+.ext li{margin:6px 0;}
+.ext blockquote{margin:10px 0;padding:10px 14px;background:var(--soft);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-style:italic;color:#374151;}
+.ext blockquote em{font-style:normal;color:var(--muted);font-size:13.5px;display:block;margin-top:6px;}
+.ext .source{font-size:13px;color:var(--muted);}
+table.facts{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;}
+table.facts th,table.facts td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top;}
+table.facts th{background:var(--soft);color:var(--accent);font-weight:700;white-space:nowrap;}
+.goal{display:flex;gap:10px;align-items:flex-start;margin:8px 0;}
+.goal .ic{font-size:20px;}
+.print-btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(91,33,182,.3);}
+.print-btn:hover{filter:brightness(1.05);}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;}
+@media(max-width:780px){
+  .menu-btn{display:block;}
+  nav.sidebar{position:fixed;left:0;top:60px;height:calc(100vh - 60px);transform:translateX(-100%);transition:.25s;z-index:800;box-shadow:6px 0 24px rgba(0,0,0,.12);}
+  nav.sidebar.open{transform:none;}
+  .seg{flex-wrap:wrap;}
+}
+@media print{
+  header.topbar,.menu-btn,nav.sidebar,#progress,.play-btn,.speak-btn,.print-btn,.check{display:none!important;}
+  body{background:#fff;}
+  main{max-width:100%;padding:0;}
+  section{display:block!important;page-break-inside:avoid;}
+  .card,.vocab,.q{border:1px solid #ccc;box-shadow:none;}
+  .kw{background:#ede9fe;color:#000;}
+  .level-badge{display:none!important;}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="menu">☰</button>
+  <div class="brand">POLA NEWS<small>B2 English Learning · Philosophy 哲学思考</small></div>
+  <div class="level-badge">B2 · 中高级</div>
+</header>
+
+<div class="wrap">
+  <nav class="sidebar" id="sidebar">
+    <a href="#reading" class="active" data-sec="reading"><span class="ic">📖</span> 全文阅读</a>
+    <a href="#vocab" data-sec="vocab"><span class="ic">🔤</span> 词汇表</a>
+    <a href="#patterns" data-sec="patterns"><span class="ic">💡</span> 句型练习</a>
+    <a href="#grammar" data-sec="grammar"><span class="ic">📐</span> 语法点</a>
+    <a href="#quiz" data-sec="quiz"><span class="ic">✅</span> 练习测验</a>
+    <a href="#ext" data-sec="ext"><span class="ic">🌏</span> 中文知识扩展</a>
+    <a href="#about" data-sec="about"><span class="ic">⭐</span> 关于本课</a>
+  </nav>
+
+  <main>
+    <!-- 1. READING -->
+    <section id="reading" class="active">
+      <h1 class="title">The World Nobody Would Choose</h1>
+      <p class="subtitle">两个可能世界：A 是百亿人个个幸福，Z 是人口多得多、人人都只是勉强值得活着。若按福祉总量计算，Z 反而「更好」——帕菲特把这个结论叫作「令人厌恶的结论」｜点高亮词看释义，点 ▶ 听朗读</p>
+
+      <div class="card">
+        <div class="seg">
+          <div class="num">1</div>
+          <div class="body">
+            <div class="role">Paragraph 1 · Two Worlds 两个世界</div>
+            <p>Consider two possible worlds. In A, ten billion people live lives of very high <span class="kw" data-def="welfare 福祉；福利（不可数名词）。well（好）+ fare（生存状态）。live lives of very high welfare 过着福祉很高的生活。社会政策语境里常见 social welfare 社会福利，但哲学这里指一个人的生活有多好">welfare</span>: secure, fulfilling, rich in friendship. In Z, a far larger population, each life is <span class="kw" data-def="barely 勉强地；几乎不（副词）。barely worth living 勉强值得过——这是全课最关键的一句：不是痛苦，而是好处刚刚压过坏处。barely 含否定意味，等于 almost not，别和 hardly 混用">barely</span> worth living — not suffering, but small pleasures just outweighing small pains. Which world is better? In 1984 Derek Parfit put the question in Reasons and Persons and named the answer to shock: the <span class="kw" data-def="repugnant 令人厌恶的；极其反感的（名词 repugnance）。re-（回）+ pugn（打斗，如 pugilist 拳击手）。repugnant conclusion 令人厌恶的结论，是帕菲特给这个推论起的专名，不是骂人的话">repugnant</span> conclusion. The comparison is deliberately <span class="kw" data-def="impersonal 非个人的；不掺杂私人立场的（名词 impersonality，反义 personal）。帕菲特说，要从「宇宙视角」（the point of view of the universe）比较世界，不能问「我自己更想住在哪」">impersonal</span>: it asks which world is better, not which one I would rather inhabit. If what matters is total welfare, Z's enormous sum must beat A, even though almost no one would choose to live there. Parfit did not embrace the result; he called it repugnant to show that a familiar way of thinking leads where nearly everyone refuses to go. The puzzle defines <span class="kw" data-def="population ethics 人口伦理学。ethics 伦理学（ethic 伦理的）。这个分支研究：当人数、各人的福祉、以及人的身份都可以不同时，如何比较不同结果的好坏">population ethics</span>: how to compare outcomes when the number of people, their welfare, and their identities all vary.</p>
+          </div>
+          <button class="play-btn" data-seg="0" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">2</div>
+          <div class="body">
+            <div class="role">Paragraph 2 · The Ladder 阶梯</div>
+            <p>The conclusion is not a leap but a ladder. Add a group whose lives are worth living, though less good than A's, and you get A+: nobody in A is worse off, so A+ cannot be worse than A — the <span class="kw" data-def="mere addition 单纯追加。mere 仅仅的（a mere child 不过是个孩子）。帕菲特的「单纯追加主张」：多来一群过着值得过的人生的人，不会让世界变坏。这是推出悖论的第一块基石">mere addition</span> claim. Now take B: the same number of people as A+ and the same total welfare, but spread evenly, with no one much better off than anyone else. Equality makes B at least as good as A+. Other things being equal, a larger population contains more welfare. By <span class="kw" data-def="transitivity 传递性（形容词 transitive）。若 A 优于 B、B 优于 C，则 A 优于 C。帕菲特追问：这个看似必需的推理规则，在比较人口时还成立吗">transitivity</span> — if B beats A+ and A+ is at least as good as A, B beats A — a larger, less happy world turns out better. Repeat the move from B to C, from C to D, and in the end you reach Z. Only when the ladder reaches Z does the flaw become visible: each rung looks harmless; the view from the top does not.</p>
+          </div>
+          <button class="play-btn" data-seg="1" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">3</div>
+          <div class="body">
+            <div class="role">Paragraph 3 · Why It Won't Go Away 为什么甩不掉</div>
+            <p>Most philosophers reject the conclusion, but rejecting it is harder than it looks. One move is to deny transitivity: if better than <span class="kw" data-def="were —— 虚拟语气里 be 动词一律用 were（不分人称）。if better than were not transitive 假如「优于」并不传递——说话人并不真信，只是假设，所以用 were 而不是 was">were</span> not transitive, the ladder would break. Yet without it, choice is hard to defend: if A beats B and B beats C but A does not beat C, what should you pick? A second move is to count average rather than total welfare: adding people helps <span class="kw" data-def="only if 只有当……才（= only when，但 only if 强调必要条件）。注意与 if only（要是……就好了，表愿望）完全不同：only if 讲条件，if only 讲遗憾">only if</span> they raise the average. Parfit called this the Absurd Conclusion — a world grows worse by adding a group whose lives are worth living, <span class="kw" data-def="merely because 仅仅因为（merely = only，副词）。merely because those lives fall below the average 只因为那些人的生活低于平均值。用 merely 有意轻描淡写，凸显理由之荒唐">merely because</span> those lives fall below the average. A third response accepts the result: Z really is better, since its inhabitants are glad to exist. None is comfortable. Parfit's own suspicion was that our intuitions here are unreliable, and that the puzzle exposes a limit in the idea of better, not a mistake in arithmetic.</p>
+          </div>
+          <button class="play-btn" data-seg="2" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">4</div>
+          <div class="body">
+            <div class="role">Paragraph 4 · What the Puzzle Teaches 谜题教给我们什么</div>
+            <p>What makes the conclusion disturbing is not a sum but a clash of <span class="kw" data-def="plausible 貌似合理的；说得通的（副词 plausibly，名词 plausibility）。a plausible argument 一个看似有理的论证——注意暗示「未必真」，比 reasonable 多一层保留">plausible</span> commitments: that adding a life worth living cannot make a world worse, that equality is good, and that better than is transitive. Each seems reasonable; together they force Z. Later work sharpened the problem. Gustaf Arrhenius proved an <span class="kw" data-def="impossibility 不可能性（名词，possible 的反义名词形式）。an impossibility result 不可能性定理：证明一组各自合理的条件无法同时满足。前缀 im- 表否定，如 impossible">impossibility</span> result: no theory of population ethics can satisfy all the conditions we want at once. Other fixes — critical levels, caps on welfare, refusing to compare populations with different people — each escape Z only by paying elsewhere, as in the Sadistic Conclusion, where a few miserable lives beat many mildly good ones. The lesson is methodological. A <span class="kw" data-def="counterintuitive 反直觉的（counter- 反 + intuitive 直觉的）。a counterintuitive result 一个违背直觉的结论——本课标题式表述：逻辑上成立、直觉上不肯接受">counterintuitive</span> result is not automatically false; it may be a stress test for our <span class="kw" data-def="axiom 公理；不证自明的前提（复数 axioms）。stress test for our axioms 对我们前提的压强测试。数学与哲学里 axiom 是推理起点，不再往上追问">axioms</span>. Parfit used an ugly answer to ask a clean question: what are we doing when we call one possible world better than another?</p>
+          </div>
+          <button class="play-btn" data-seg="3" aria-label="play">▶</button>
+        </div>
+      </div>
+    </section>
+    <!-- 2. VOCAB -->
+    <section id="vocab">
+      <h2 class="sec">🔤 词汇表 Core Vocabulary</h2>
+      <p class="subtitle">11 个 B2 核心词，全部出自正文｜点 🔊 听发音，例句均取自课文原句</p>
+      <div class="card vocab-grid">
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="welfare">🔊</button><div class="word">welfare<span class="pos">n.</span></div><div class="zh">福祉；福利（不可数）。well（好）+ fare（生存状态）。<b>very high welfare</b> 很高的福祉；<b>social welfare</b> 社会福利。本课指「一个人生活有多好」，不是领救济</div><div class="ex">"In A, ten billion people live lives of very high welfare: secure, fulfilling, rich in friendship."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="barely">🔊</button><div class="word">barely<span class="pos">adv.</span></div><div class="zh">勉强地；几乎不（含否定意味，= almost not）。<b>barely worth living</b> 勉强值得过——全课最关键，指好处刚压过坏处，不是痛苦。别与 hardly 混用</div><div class="ex">"In Z, a far larger population, each life is barely worth living — not suffering, but small pleasures just outweighing small pains."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="repugnant">🔊</button><div class="word">repugnant<span class="pos">adj.</span></div><div class="zh">令人厌恶的（名词 repugnance）。re-（回）+ pugn（打斗）。<b>the repugnant conclusion</b> 令人厌恶的结论，帕菲特给推论起的专名，不是骂人的话</div><div class="ex">"In 1984 Derek Parfit put the question in Reasons and Persons and named the answer to shock: the repugnant conclusion."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="impersonal">🔊</button><div class="word">impersonal<span class="pos">adj.</span></div><div class="zh">非个人的；不掺杂私人立场的（名词 impersonality）。<b>the impersonal point of view</b> 非个人的视角。帕菲特主张从「宇宙视角」比较世界，不问「我想住哪」</div><div class="ex">"The comparison is deliberately impersonal: it asks which world is better, not which one I would rather inhabit."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="population ethics">🔊</button><div class="word">population ethics<span class="pos">n.</span></div><div class="zh">人口伦理学。ethics 伦理学。<b>population ethics</b> 研究：当人数、各人福祉、人的身份都不同时，如何比较结果好坏。ethic（伦理的）与 ethical 同源</div><div class="ex">"The puzzle defines population ethics: how to compare outcomes when the number of people, their welfare, and their identities all vary."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="mere addition">🔊</button><div class="word">mere addition<span class="pos">n.</span></div><div class="zh">单纯追加。mere 仅仅的（a mere child 不过是个孩子）。<b>mere addition claim</b> 单纯追加主张：多来一群过着值得过的人生的人，不会让世界变坏——推出悖论的第一块基石</div><div class="ex">"Add a group whose lives are worth living, though less good than A's, and you get A+: nobody in A is worse off, so A+ cannot be worse than A — the mere addition claim."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="transitivity">🔊</button><div class="word">transitivity<span class="pos">n.</span></div><div class="zh">传递性（形容词 transitive）。<b>if A beats B and B beats C, then A beats C</b> 若 A 优于 B、B 优于 C，则 A 优于 C。帕菲特追问：这条看似必需的推理规则，在比较人口时还成立吗</div><div class="ex">"By transitivity — if B beats A+ and A+ is at least as good as A, B beats A — a larger, less happy world turns out better."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="plausible">🔊</button><div class="word">plausible<span class="pos">adj.</span></div><div class="zh">貌似合理的；说得通的（副词 plausibly，名词 plausibility）。<b>a plausible argument</b> 看似有理的论证——暗示「未必真」，比 reasonable 多一层保留</div><div class="ex">"What makes the conclusion disturbing is not a sum but a clash of plausible commitments: that adding a life worth living cannot make a world worse, that equality is good, and that better than is transitive."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="impossibility">🔊</button><div class="word">impossibility<span class="pos">n.</span></div><div class="zh">不可能性（possible 的反义名词）。<b>an impossibility result</b> 不可能性定理：证明一组各自合理的条件无法同时满足。前缀 im- 表否定，如 impossible</div><div class="ex">"Gustaf Arrhenius proved an impossibility result: no theory of population ethics can satisfy all the conditions we want at once."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="counterintuitive">🔊</button><div class="word">counterintuitive<span class="pos">adj.</span></div><div class="zh">反直觉的（counter- 反 + intuitive 直觉的）。<b>a counterintuitive result</b> 违背直觉的结论——逻辑上成立、直觉上不肯接受，正是本课的标题式张力</div><div class="ex">"A counterintuitive result is not automatically false; it may be a stress test for our axioms."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="axiom">🔊</button><div class="word">axiom<span class="pos">n.</span></div><div class="zh">公理；不证自明的前提（复数 axioms）。<b>a stress test for our axioms</b> 对我们前提的压强测试。数学与哲学里 axiom 是推理起点，不再往上追问</div><div class="ex">"The lesson is methodological. A counterintuitive result is not automatically false; it may be a stress test for our axioms."</div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--accent);">词族速记 Word Webs</h3>
+        <p class="ext"><b>① 「好生活」的程度尺：</b>well-being（福祉）→ <b>welfare</b> 福祉 → a life worth living 值得过的生活 → <b>barely</b> worth living 勉强值得过 → miserable 痛苦的。从右往左读，是这条阶梯由高到低。<br>
+        <b>② 「推理规则」家族：</b><b>transitivity</b> 传递性 → <b>transitive</b> 形容词 → intransitive 不传递的。否认传递性 = deny transitivity。同族还有 symmetry 对称性、reflexivity 自反性。<br>
+        <b>③ 「看似合理」的保留语气：</b><b>plausible</b> 貌似合理（未必真）→ credible 可信的 → reasonable 合情理的。三词按「证据强度」递增；学术写作里 plausible 最常用于引出你打算反驳的观点。<br>
+        <b>④ 「否定前缀」：</b>im- 在 p/b/m 前（<b>impossible / impersonal / impossibility</b>），un- 与 in- 是另两种（unhappy / intolerant）。记着一个词就能串出一串。<br>
+        <b>⑤ 「不过／仅仅」：</b><b>mere</b>（a mere addition）与 <b>merely</b>（merely because）是同一词根。no mere 还表示「不只是」：no mere coincidence 绝非巧合。<br>
+        <b>⑥ 「直觉」正反：</b>intuitive 直觉的 → <b>counterintuitive</b> 反直觉的 → counter- 前缀表「反」：counterexample 反例、counterargument 反驳。哲学写作高频词族。</p>
+      </div>
+    </section>
+
+    <!-- 3. SENTENCE PATTERNS -->
+    <section id="patterns">
+      <h2 class="sec">💡 句型练习 Key Sentence Patterns</h2>
+      <p class="subtitle">5 个高级句型，全部取自正文原句，语法板块逐一拆解</p>
+      <div class="card">
+        <div class="item">
+          <h3>1. What 主语从句 + not…but… · What makes the conclusion disturbing is not a sum but a clash of plausible commitments.</h3>
+          <div class="zh">结构：<b>What + 从句 + is + not A but B</b>。what 从句整体作主语，相当于 the thing that；not…but… 把「一个数字」与「一组信念的冲突」并置，明确否定前者、肯定后者。<b>写作提示</b>：要纠正读者的第一反应时，先摆出他以为的原因（a sum），再推翻它、给出真正的原因，比直接下结论有力得多。句末 that- 同位语从句继续列出那组信念，层层展开。</div>
+          <div class="eg">What makes the conclusion disturbing is not a sum but a clash of plausible commitments: that adding a life worth living cannot make a world worse, that equality is good, and that better than is transitive.</div>
+          <div class="practice">仿写：让这道题变难的不是计算，而是两个都成立的原则之间没法调和。
+            <input type="text" placeholder="What makes the problem hard is not ... but ..." data-ans="What makes the problem hard is not the calculation but a conflict between two principles that both seem right.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>2. Only + 状语置于句首的倒装 · Only when the ladder reaches Z does the flaw become visible.</h3>
+          <div class="zh">结构：<b>Only when + 从句 + 助动词 + 主语 + 实义动词</b>。only 加状语（here / then / when 从句 / by doing）放句首，主句部分倒装：助动词 does 提前，实义动词 become 留原位。正常语序是 The flaw becomes visible only when the ladder reaches Z.<b>关键例外</b>：only 修饰主语时不倒装（Only Parfit saw it 不倒装）。这个句型把「直到最后一步才看清」的门槛感放在句首，正是本段的高潮。</div>
+          <div class="eg">Only when the ladder reaches Z does the flaw become visible: each rung looks harmless; the view from the top does not.</div>
+          <div class="practice">仿写：只有走到最后，我们才发现每一步都合理。
+            <input type="text" placeholder="Only at the end do we find ..." data-ans="Only at the end do we find that every step seemed reasonable.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>3. 虚拟语气 if…were…would · if better than were not transitive, the ladder would break.</h3>
+          <div class="zh">结构：<b>if + 主语 + were + 主句 would + 动词原形</b>。这是对<b>与现在事实相反</b>的假设：说话人并不真信「优于」不传递，只是假设，所以用 were（不分人称）而非 was。此刻作者是在做「反证」——假设否定那条规则，看会付出什么代价。<b>常见错误</b>：写 if it was not transitive（正式写作应避免）；主句漏掉 would。<b>写作提示</b>：想检验一条前提有多重要，就说「假如它不成立，会怎样」。</div>
+          <div class="eg">One move is to deny transitivity: if better than were not transitive, the ladder would break.</div>
+          <div class="practice">仿写：假如这个规则不成立，整个论证就垮了。
+            <input type="text" placeholder="If the rule were not sound, ..." data-ans="If the rule were not sound, the whole argument would collapse.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>4. 破折号插入 + 非谓语列举 + where 定语从句 · Other fixes — critical levels, caps on welfare, refusing to compare… — each escape Z…</h3>
+          <div class="zh">结构：<b>主语 + — 插入语 — + 谓语 + as in…, where 定语从句</b>。两个破折号之间是一串<code>名词短语 + 动名词短语</code>的列举，补充说明 Other fixes 是哪些；插入语拿掉后 <b>Other fixes each escape Z only by paying elsewhere</b> 仍然完整。句末 <b>where a few miserable lives beat many mildly good ones</b> 用 where 引导非限定性定语从句，描述「在那种情形里」发生的事——抽象地点也用 where。<b>写作提示</b>：学术写作常用破折号插入把备选方案一次性摊开，再回到主干下判断。</div>
+          <div class="eg">Other fixes — critical levels, caps on welfare, refusing to compare populations with different people — each escape Z only by paying elsewhere, as in the Sadistic Conclusion, where a few miserable lives beat many mildly good ones.</div>
+          <div class="practice">仿写：别的办法——加税、限购、提高门槛——都只是把代价挪到别处。
+            <input type="text" placeholder="Other measures — ... — each only shift the cost elsewhere." data-ans="Other measures — raising taxes, limiting purchases, tightening rules — each only shift the cost elsewhere.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>5. 独立主格结构 · Other things being equal, a larger population contains more welfare.</h3>
+          <div class="zh">结构：<b>名词 + 现在分词 + 主句</b>。Other things being equal 是独立主格（absolute construction）：它自带逻辑主语 Other things，与主句主语 a larger population 不同，所以用 being 独立成块，意为「其他条件相同的情况下」。这是从拉丁语 ablative absolute 借来的书面语，学术写作里常见（Weather permitting, we will go / All things considered, …）。<b>注意</b>：别写成 Other things are equal, …（两个句子没有连词，会成为逗号拼接句 comma splice）。</div>
+          <div class="eg">Other things being equal, a larger population contains more welfare.</div>
+          <div class="practice">仿写：若其他条件不变，更多的选择反而让人更难决定。
+            <input type="text" placeholder="Other things being equal, ..." data-ans="Other things being equal, more choices actually make people harder to decide.">
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 4. GRAMMAR -->
+    <section id="grammar">
+      <h2 class="sec">📐 语法点 Grammar Focus</h2>
+      <p class="subtitle">5 个语法点，例句均取自正文</p>
+      <div class="card">
+        <div class="item">
+          <h3>① what 引导的名词性从句：本身内含关系词，前面不再加名词</h3>
+          <div class="zh">what 从句相当于 <b>the thing(s) that</b>。判别口诀：<b>从句里缺主语或宾语、前面又没有先行词，就用 what</b>；前面有名词（the conclusion, the sum）就用 that / which。本课三处：What makes the conclusion disturbing（作主语，谓语用单数 is）、If <b>what matters</b> is total welfare（if 从句里的主语）、what are we doing（宾语从句，作 asking 的内容）。注意 what 从句作主语时谓语一般用单数：<b>What matters is</b> the principle, not the number.</div>
+          <div class="eg">What makes the conclusion disturbing is not a sum but a clash of plausible commitments: that adding a life worth living cannot make a world worse, that equality is good, and that better than is transitive.</div>
+          <div class="eg" style="margin-top:8px;">If what matters is total welfare, Z's enormous sum must beat A, even though almost no one would choose to live there.</div>
+        </div>
+
+        <div class="item">
+          <h3>② 部分倒装：only + 状语置于句首</h3>
+          <div class="zh">当 <b>only + 状语</b>（only when / only then / only by doing / only here）位于句首，主句部分倒装：助动词提到主语前，主要动词留在原位。<b>Only when</b> the ladder reaches Z <b>does</b> the flaw <b>become</b> visible = The flaw becomes visible only when…。同类需倒装的还有 seldom / never / rarely / hardly 放句首：<b>Never has</b> a result been so widely rejected。<b>关键例外</b>：only 修饰主语时不倒装——<b>Only Parfit</b> saw the problem（不是 Only did Parfit see）。</div>
+          <div class="eg">Only when the ladder reaches Z does the flaw become visible: each rung looks harmless; the view from the top does not.</div>
+        </div>
+
+        <div class="item">
+          <h3>③ 虚拟语气：与现在事实相反的假设</h3>
+          <div class="zh">if 从句表示「与现在事实相反」时，be 动词一律用 <b>were</b>（即使主语是 it / he），主句用 <b>would / could / might + 动词原形</b>：if better than <b>were</b> not transitive, the ladder <b>would break</b>。语气是「我知道它不是真的，但让我们假设」。若与过去事实相反，则用 <b>had + 过去分词</b> 与 <b>would have + 过去分词</b>：If Parfit <b>had found</b> a way out, he <b>would have published</b> it. 注意本句的 if 是对<b>一条规则</b>做反证，不是对某个人。</div>
+          <div class="eg">One move is to deny transitivity: if better than were not transitive, the ladder would break.</div>
+        </div>
+
+        <div class="item">
+          <h3>④ 定语从句：whose 作关系词 + 非限定性 where 从句</h3>
+          <div class="zh"><b>whose + 名词</b> 表所属关系，既可指人也可指物：a group <b>whose lives</b> are worth living = a group, the lives of which are worth living。<b>非限定性</b>从句加逗号、不能用 that，只能用 which / who / where：<b>where</b> a few miserable lives beat many mildly good ones 用 where 是因为从句描述的是一个「抽象处境」（在那种结果里）。<b>判别口诀</b>：删掉从句，对象还指得清吗？指得清用逗号，指不清不用。whose 从句此处是限定性的（哪一种群体），不加逗号。</div>
+          <div class="eg">Add a group whose lives are worth living, though less good than A's, and you get A+: nobody in A is worse off, so A+ cannot be worse than A — the mere addition claim.</div>
+          <div class="eg" style="margin-top:8px;">Other fixes — critical levels, caps on welfare, refusing to compare populations with different people — each escape Z only by paying elsewhere, as in the Sadistic Conclusion, where a few miserable lives beat many mildly good ones.</div>
+        </div>
+
+        <div class="item">
+          <h3>⑤ 独立主格与过去分词：两个「自带主语」的结构</h3>
+          <div class="zh"><b>独立主格</b>：<b>Other things being equal</b>, … = 若其他条件相同。它自带逻辑主语 Other things，用现在分词 being，与主句主语不同，故「独立」。同类：<b>All things considered</b>, the result stands.<b>过去分词作后置定语</b>：the same total welfare, but <b>spread evenly</b> = which is spread evenly；过去分词短语放名词后，表被动与完成。<b>防错</b>：独立主格不能写成 Other things are equal, …（缺连词的两个主句，逗号拼接）；过去分词别误用现在分词 spreading，福利是「被分配」的。</div>
+          <div class="eg">Other things being equal, a larger population contains more welfare.</div>
+          <div class="eg" style="margin-top:8px;">Now take B: the same number of people as A+ and the same total welfare, but spread evenly, with no one much better off than anyone else.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. QUIZ -->
+    <section id="quiz">
+      <h2 class="sec">✅ 练习测验 Comprehension Quiz</h2>
+      <div id="quizBox"></div>
+    </section>
+    <!-- 6. EXTENSION -->
+    <section id="ext">
+      <h2 class="sec">🌏 中文知识扩展 Extension</h2>
+      <div class="card ext">
+
+        <h3>一、这不是一道算术题，而是一次「归谬」</h3>
+        <p>1984 年，英国哲学家德里克·帕菲特（Derek Parfit, 1942—2017）在《理与人》（<i>Reasons and Persons</i>）第十九章提出一个思想实验：既有 A 世界（一百亿人，人人幸福），是否可能有一个「更好」的世界 Z，那里人口多得多，每个人却只是勉强值得活着？他给出的名字带着警告意味——<b>令人厌恶的结论</b>（the Repugnant Conclusion）。</p>
+        <p>要读对这篇课文，关键在一句话：帕菲特<b>并不主张</b>去建这样一个世界。他是在做<b>归谬法</b>（reductio ad absurdum）：先接受几条几乎人人同意的前提，一步步推到一个几乎无人愿意接受的结果，然后问——到底哪条前提该被放弃？这是一把检验我们直觉的尺子，不是一份建设蓝图。</p>
+        <blockquote>Parfit used an ugly answer to ask a clean question: what are we doing when we call one possible world better than another?
+          <em>帕菲特用一个难看的答案，问了一个干净的问题：我们说一个可能世界「更好」时，究竟在做什么。——本课第 4 段</em>
+        </blockquote>
+
+        <h3>二、梯子是怎么一级级搭上去的</h3>
+        <p>悖论的力量在于每一级台阶单独看都合理。把它拆开（下面的字母与数字只是记号，不代表任何真实人口数据）：</p>
+        <table class="facts">
+          <tr><th>台阶</th><th>发生了什么</th><th>为什么看着合理</th></tr>
+          <tr><td><b>① A</b></td><td>一百亿人，生活质量极高</td><td>起点，人人同意它很好</td></tr>
+          <tr><td><b>② A+</b></td><td>A 中的人不变，另加一群人，生活也值得过、只是稍差</td><td>没有人变差，还多了一群愿意活着的人——「单纯追加」</td></tr>
+          <tr><td><b>③ B</b></td><td>人数与 A+ 相同、福祉总量相同，但平均分配</td><td>同样的总量，分得更平等，似乎更好</td></tr>
+          <tr><td><b>④ 传递</b></td><td>B &gt; A+，A+ ≥ A，于是 B &gt; A</td><td>「优于」应当可以传递</td></tr>
+          <tr><td><b>⑤ 重复</b></td><td>B → C → D …… 一直做下去，最终到 Z</td><td>每一步都与上一步同样合理</td></tr>
+          <tr><td><b>⑥ Z</b></td><td>人口极多，每人只勉强值得活着，总量却最大</td><td>结论：Z 比 A 更好——这一步没人愿意接受</td></tr>
+        </table>
+        <p>矛盾点在于：单独承认 ②③⑤ 中的每一条都不难，可一旦放在一起，就被逼到了 ⑥。<b>问题不在某一级，而在这些原则不能同时成立。</b>这正是课文末段「压强测试」（stress test）的含义：反直觉的结论是拿来压测前提的，不是拿来照单全收的。</p>
+
+        <h3>三、三条出路，各有代价</h3>
+        <p>几十年来，哲学家提出的办法大体可归为四类。没有哪一种是免费的：</p>
+        <table class="facts">
+          <tr><th>出路</th><th>做法</th><th>要付的代价</th></tr>
+          <tr><td><b>拒绝传递性</b><br>Temkin、Rachels</td><td>说「优于」未必能一路传下去：B 胜 A+、A+ 不差于 A，不代表 B 胜 A</td><td>排序可能绕圈，选择失去依据：A 胜 B、B 胜 C，A 却未必胜 C</td></tr>
+          <tr><td><b>平均而非总量</b><br>average utilitarianism</td><td>只在新人抬高平均值时才算更好</td><td>帕菲特的「荒谬结论」：加进一群值得过活的人，只因低于平均，世界反而变坏</td></tr>
+          <tr><td><b>干脆接受</b><br>Tännsjö、Huemer</td><td>承认 Z 真的更好：那里的居民也庆幸自己活着</td><td>与多数人的道德直觉正面冲突</td></tr>
+          <tr><td><b>不可能性定理</b><br>Arrhenius</td><td>证明一组各自合理的条件无法被任何理论同时满足</td><td>与其找完美理论，不如看清必须放弃哪一条</td></tr>
+        </table>
+        <p>还有临界水平（critical levels）、给福祉设上限、拒绝比较人口构成不同的世界等方案，但每一种都会引出新的反直觉结果——例如<b>施虐结论</b>（Sadistic Conclusion）：按某些规则，加进少数痛苦的生命，竟然优于加进许多 mildly good 的生命。课文本段正是用这个例子说明：躲开 Z 的代价，常常是撞上另一个更怪的结论。</p>
+
+        <h3>四、中外对照：两种不同的「 impartiality 不偏不倚」</h3>
+        <p>帕菲特推导的核心前提之一，是<b>非个人的视角</b>（impersonal point of view）：比较世界时，不站在任何特定的人一边，把每个人的福祉同等计入。先秦诸子里，有两条与此遥相呼应、但层面并不相同的思路：</p>
+        <ul>
+          <li><b>墨家「兼爱」：</b>《墨子·兼爱上》主张「视人之国若视其国，视人之家若视其家，视人之身若视其身」——把别人的利益当作自己的同等对待。这与功利主义「每个人的福祉同等计数」在<b>结构上</b>相近：都要求跳出自己的立场。</li>
+          <li><b>儒家「爱有差等」：</b>孟子批评兼爱「是无父也」（《孟子·滕文公下》），认为情感与责任有亲疏远近，不能一刀切。这提示：无差别计算虽整齐，却可能抹平人具体的关系与义务。</li>
+          <li><b>庄子「齐物」：</b>《庄子·齐物论》说「物无贵贱」「是亦彼也，彼亦是也」，怀疑我们赖以排序高下的分别本身。这与帕菲特追问「优于是否成立、是否可传递」在<b>提问方式</b>上相通：都在检查比较所用的那把尺子。</li>
+        </ul>
+        <p>读这组对照，要守住三点辨析：</p>
+        <ul>
+          <li><b>① 层面不同，不是同一命题。</b>兼爱是<b>伦理主张</b>（应当如何待人），功利主义的同等计数是<b>计算前提</b>（如何比较结果）；齐物是对分别心的<b>认识论怀疑</b>，不是一条人口伦理规则。相通的是思路的形状，不是结论。</li>
+          <li><b>② 不比高下。</b>这里不评价哪家「更正确」，只是显示：把每个人的福祉同等看待、以及怀疑排序本身，都是人类反复出现的思想动作，不是某一传统独有。</li>
+          <li><b>③ 不作现实引申。</b>这些古代文本都不是人口政策的论述，本课也不借它们评价任何现实制度。</li>
+        </ul>
+
+        <h3>五、把话说窄：本课明确不做的几件事</h3>
+        <ul>
+          <li><b>不谈现实生育或人口政策。</b>这是抽象的思想实验，不指向、也不评价任何国家或地区的任何政策；不作国际比较。</li>
+          <li><b>「勉强值得活」不等于「痛苦」。</b>正文已写明：Z 里的人没有受苦，是小小的快乐刚压过小小的痛苦，本人也庆幸活着。把它读成「让人受苦换总量」，就误读了。</li>
+          <li><b>数字只为说明机制。</b>一百亿、A 到 Z 的字母都是记号，不是任何真实统计，也不代表任何真实世界。</li>
+          <li><b>better 是技术性术语。</b>它指「在给定标准下哪个结果更可取」，不等于日常说的「更幸福」或「更值得向往」——这正是悖论能同时「逻辑成立、直觉拒绝」的原因。</li>
+          <li><b>不把归谬当主张。</b>帕菲特把结论叫作 repugnant，是为逼出问题，不是为推荐它。任何把它读成「作者支持 Z」的理解都颠倒了原意。</li>
+          <li><b>不把古代文本当现代结论。</b>第四节只是义理上的呼应，不做等同、不作高低评判。</li>
+        </ul>
+
+        <h3>六、参考来源</h3>
+        <p class="source">Derek Parfit, <i>Reasons and Persons</i> (Oxford: Clarendon Press, 1984), Part III, ch. 19 「The Mere Addition Paradox」与 ch. 20 「Why All This Matters」, p. 388 附近（repugnant conclusion 的原初表述）· Arrhenius, Gustaf, 「The Impossibility of a Satisfactory Population Ethics」, in *The Future of Philosophical Ethics* / 相关论文集中的不可能性结果 · Tännsjö, Torbjörn, 「Why We Ought to Accept the Repugnant Conclusion」(2002) · Huemer, Michael, 「In Defence of Repugnance」(2008) · Temkin, Larry S., *Rationality and Inequality* (1993) 中关于传递性的讨论 · 《墨子·兼爱上》《孟子·滕文公下》《庄子·齐物论》。译文与措辞为提高可读性作了简化，术语以通行译名为准。</p>
+
+      </div>
+    </section>
+    <!-- 7. ABOUT -->
+    <section id="about">
+      <h2 class="sec">⭐ 关于本课 About This Lesson</h2>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--accent);">本课内容</h3>
+        <p style="margin-top:0;"><b>类别：</b>🤔 哲学思考 Philosophy　|　<b>级别：</b>B2 中高级　|　<b>主题：</b>帕菲特「令人厌恶的结论」——当人数与福祉都能改变，按总量计算，一个人人勉强活着的多人口世界，竟然优于一个人人幸福的小世界。</p>
+        <p>1984 年，帕菲特用四级台阶搭出一个悖论：加进值得过活的人不会让世界变差（单纯追加）、总量相同就更平等似乎更好（平等原则）、「优于」可以传递——三条都合理，推到最后却到达没人愿意住的 Z。他并不主张建 Z，而是用这个难看的答案检验我们的道德直觉。几十年来，拒绝传递性、改算平均值、干脆接受、证明「不可能」等出路各付出代价，至今没有公认的完美理论。这是一次关于「我们说更好的时候在做什么」的思维训练。</p>
+
+        <h3 style="color:var(--accent);">学习目标 Learning Goals</h3>
+        <div class="goal"><span class="ic">🎯</span><div><b>词汇：</b>掌握 11 个 B2 级哲学与抽象词汇（welfare · barely · repugnant · impersonal · population ethics · mere addition · transitivity · plausible · impossibility · counterintuitive · axiom），并分清 plausible 与 reasonable、counter- 前缀词族。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>阅读：</b>读懂约 520 词的哲学评论文，能追踪「两个世界 → 四级台阶 → 三条出路 → 方法论落点」这条论证链，并区分归谬法与作者主张。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>语法：</b>掌握五种高级结构——what 名词性从句、only 置于句首的倒装、与现在事实相反的虚拟语气、whose 与非限定性 where 定语从句、独立主格与过去分词后置定语。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>思维：</b>练习一个可迁移的提问方式：<b>这个结论让人不舒服，是因为它错了，还是因为它逼我放弃了一条我原本珍视的原则？</b>用在伦理、政策与日常判断上，答案往往不同。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>对照：</b>通过墨家兼爱、儒家爱有差等、庄子齐物的义理呼应，理解「同等计入每个人」与「怀疑排序本身」都是人类共有的思想动作；同时守住层面不同、不比高下、不作现实引申。</div></div>
+
+        <h3 style="color:var(--accent);">核心句背下来 Core Sentences</h3>
+        <div class="item" style="border-bottom:none;">
+          <div class="eg">1. What makes the conclusion disturbing is not a sum but a clash of plausible commitments: that adding a life worth living cannot make a world worse, that equality is good, and that better than is transitive.</div>
+          <div class="eg" style="margin-top:8px;">2. Only when the ladder reaches Z does the flaw become visible: each rung looks harmless; the view from the top does not.</div>
+          <div class="eg" style="margin-top:8px;">3. One move is to deny transitivity: if better than were not transitive, the ladder would break.</div>
+          <div class="eg" style="margin-top:8px;">4. Other things being equal, a larger population contains more welfare.</div>
+          <div class="eg" style="margin-top:8px;">5. A counterintuitive result is not automatically false; it may be a stress test for our axioms.</div>
+        </div>
+
+        <button class="print-btn" onclick="window.print()">🖨️ 打印本页 Print</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>POLA NEWS · B2 English Learning · 2026-12-06 · 哲学思考 Philosophy｜令人厌恶的结论：一个人人勉强活着的世界，怎么会「更好」？</footer>
+
+<div id="tip"></div>
+<script>
+/* ---------- Sidebar ---------- */
+const sidebar=document.getElementById('sidebar');
+const menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.querySelectorAll('nav.sidebar a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const sec=a.dataset.sec;
+    document.querySelectorAll('nav.sidebar a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(sec).classList.add('active');
+    sidebar.classList.remove('open');
+    stopSpeech();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---------- Progress bar ---------- */
+const prog=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const sc=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  prog.style.width=(sc*100)+'%';
+});
+
+/* ---------- Tooltip ---------- */
+const tip=document.getElementById('tip');
+document.querySelectorAll('.kw').forEach(w=>{
+  w.addEventListener('click',e=>{
+    e.stopPropagation();
+    tip.innerHTML='<b>'+(w.textContent)+'</b><br>'+(w.dataset.def||'');
+    tip.style.display='block';
+    const r=w.getBoundingClientRect();
+    let top=r.bottom+8, left=r.left;
+    if(left+280>window.innerWidth)left=window.innerWidth-290;
+    tip.style.top=top+'px';tip.style.left=left+'px';
+  });
+});
+document.addEventListener('click',()=>{tip.style.display='none';});
+
+/* ---------- Pattern practice check ---------- */
+document.querySelectorAll('.practice input').forEach(inp=>{
+  inp.addEventListener('blur',()=>{
+    const v=(inp.value||'').trim();
+    const key=(inp.dataset.ans||'').trim();
+    if(!v){inp.style.borderColor='';return;}
+    const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+    inp.style.borderColor=(norm(v)===norm(key))?'#22c55e':'#ef4444';
+  });
+});
+
+/* ---------- Web Speech API ---------- */
+let voices=[];
+function loadVoices(){voices=window.speechSynthesis.getVoices()||[];}
+if('speechSynthesis' in window){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged=loadVoices;
+}
+function pickVoice(){
+  const en=(voices||[]).filter(v=>(v.lang||'').toLowerCase().startsWith('en'));
+  if(!en.length)return null;
+  const match=p=>en.find(p);
+  let v=match(v=>/enhanced/i.test(v.name)&&/(female|woman)/i.test(v.name)); if(v)return v;
+  v=match(v=>/samantha/i.test(v.name)); if(v)return v;
+  v=match(v=>/zira/i.test(v.name)); if(v)return v;
+  v=match(v=>/karen/i.test(v.name)); if(v)return v;
+  v=match(v=>/(female|woman)/i.test(v.name)); if(v)return v;
+  return en[0];
+}
+let activeBtn=null;
+function resetBtn(){
+  if(activeBtn){activeBtn.textContent=activeBtn.dataset.icon||'▶';activeBtn.classList.remove('playing');activeBtn=null;}
+}
+function stopSpeech(){
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  resetBtn();
+}
+function speak(text,btn){
+  if(!('speechSynthesis' in window)){alert('您的浏览器不支持语音朗读，请使用 Chrome / Edge / Safari。');return;}
+  window.speechSynthesis.cancel();
+  resetBtn();
+  const u=new SpeechSynthesisUtterance(text);
+  const v=pickVoice(); if(v)u.voice=v;
+  u.lang='en-US';
+  u.rate=0.92; u.pitch=1.0;
+  u.onend=resetBtn;
+  u.onerror=resetBtn;
+  if(btn){btn.textContent='⏸';btn.classList.add('playing');activeBtn=btn;}
+  window.speechSynthesis.speak(u);
+}
+const segmentTexts=["Consider two possible worlds. In A, ten billion people live lives of very high welfare: secure, fulfilling, rich in friendship. In Z, a far larger population, each life is barely worth living — not suffering, but small pleasures just outweighing small pains. Which world is better? In 1984 Derek Parfit put the question in Reasons and Persons and named the answer to shock: the repugnant conclusion. The comparison is deliberately impersonal: it asks which world is better, not which one I would rather inhabit. If what matters is total welfare, Z's enormous sum must beat A, even though almost no one would choose to live there. Parfit did not embrace the result; he called it repugnant to show that a familiar way of thinking leads where nearly everyone refuses to go. The puzzle defines population ethics: how to compare outcomes when the number of people, their welfare, and their identities all vary.", "The conclusion is not a leap but a ladder. Add a group whose lives are worth living, though less good than A's, and you get A+: nobody in A is worse off, so A+ cannot be worse than A — the mere addition claim. Now take B: the same number of people as A+ and the same total welfare, but spread evenly, with no one much better off than anyone else. Equality makes B at least as good as A+. Other things being equal, a larger population contains more welfare. By transitivity — if B beats A+ and A+ is at least as good as A, B beats A — a larger, less happy world turns out better. Repeat the move from B to C, from C to D, and in the end you reach Z. Only when the ladder reaches Z does the flaw become visible: each rung looks harmless; the view from the top does not.", "Most philosophers reject the conclusion, but rejecting it is harder than it looks. One move is to deny transitivity: if better than were not transitive, the ladder would break. Yet without it, choice is hard to defend: if A beats B and B beats C but A does not beat C, what should you pick? A second move is to count average rather than total welfare: adding people helps only if they raise the average. Parfit called this the Absurd Conclusion — a world grows worse by adding a group whose lives are worth living, merely because those lives fall below the average. A third response accepts the result: Z really is better, since its inhabitants are glad to exist. None is comfortable. Parfit's own suspicion was that our intuitions here are unreliable, and that the puzzle exposes a limit in the idea of better, not a mistake in arithmetic.", "What makes the conclusion disturbing is not a sum but a clash of plausible commitments: that adding a life worth living cannot make a world worse, that equality is good, and that better than is transitive. Each seems reasonable; together they force Z. Later work sharpened the problem. Gustaf Arrhenius proved an impossibility result: no theory of population ethics can satisfy all the conditions we want at once. Other fixes — critical levels, caps on welfare, refusing to compare populations with different people — each escape Z only by paying elsewhere, as in the Sadistic Conclusion, where a few miserable lives beat many mildly good ones. The lesson is methodological. A counterintuitive result is not automatically false; it may be a stress test for our axioms. Parfit used an ugly answer to ask a clean question: what are we doing when we call one possible world better than another?"];
+document.querySelectorAll('.play-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(segmentTexts[+b.dataset.seg],b);
+  });
+});
+document.querySelectorAll('.speak-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(b.dataset.word,b);
+  });
+});
+
+/* ---------- Quiz ---------- */
+const quizData=[
+  {q:"In paragraph 1, why does the writer say world Z must 'beat' world A? 第 1 段为什么说 Z 世界一定「胜过」A 世界？",
+   opts:["Because its people are much happier 因为那里的人幸福得多（正文说只是勉强值得过）","Because it has fewer people 因为人口更少（恰好相反）","Because its total welfare is larger, even though almost no one would choose to live there 因为福祉总量更大，尽管几乎没人愿意住在那里","Because Parfit recommended building it 因为帕菲特建议建造它（他明确反对）"],
+   ans:2,
+   fb:"正确！第 1 段：If what matters is total welfare, Z's enormous sum must beat A, even though almost no one would choose to live there. 这是归谬，不是主张。"},
+  {q:"What does the 'mere addition' claim say? 「单纯追加」主张说了什么？",
+   opts:["Adding a group whose lives are worth living cannot make a world worse 加进一群过着值得过的人生的人，不会让世界变坏","Adding people always raises the average 加人总能提高平均值（这是另一种方案）","Equality is irrelevant to a good world 平等与好世界无关（恰好相反）","Transitivity cannot be trusted 传递性不可信（那是另一条思路）"],
+   ans:0,
+   fb:"正确！第 2 段：nobody in A is worse off, so A+ cannot be worse than A — the mere addition claim。这是梯子第一级。"},
+  {q:"Why is average utilitarianism called the 'Absurd Conclusion'? 为什么「平均功利主义」被称作「荒谬结论」？",
+   opts:["It denies that anyone's life is worth living 它否认任何人生值得过（正文未说）","It proves Z is better than A 它证明 Z 优于 A（那是总量计算的结论）","It rejects the idea of equality 它拒绝平等这一观念（无关）","It says a world grows worse by adding people whose lives are worth living, merely because they fall below the average 它说加进值得过活的人反而使世界变坏，只因这些人低于平均值"],
+   ans:3,
+   fb:"正确！第 3 段：a world grows worse by adding a group whose lives are worth living, merely because those lives fall below the average。帕菲特以此反对「只算平均值」。"},
+  {q:"What does 'transitivity' require in the argument? 论证中的「传递性」要求什么？",
+   opts:["That every person has equal welfare 每个人福祉相等（那是平等原则）","That if B beats A+ and A+ is at least as good as A, then B beats A 若 B 胜 A+、A+ 不差于 A，则 B 胜 A","That no one is allowed to compare worlds 不允许比较世界（恰好相反）","That we count only the average 只算平均值（那是另一方案）"],
+   ans:1,
+   fb:"正确！第 2 段：By transitivity — if B beats A+ and A+ is at least as good as A, B beats A。否认它会让选择失去依据。"},
+  {q:"According to paragraph 4, what did Gustaf Arrhenius prove? 第 4 段说 Arrhenius 证明了什么？",
+   opts:["That Z is the best of all worlds 证明 Z 是最好的世界（与文意相反）","That equality always wins 证明平等总占上风（未说）","That transitivity is false 证明传递性为假（未说）","An impossibility result: no theory can satisfy all the conditions we want at once 一个不可能性结果：没有理论能同时满足所有想要的条件"],
+   ans:3,
+   fb:"正确！第 4 段：Gustaf Arrhenius proved an impossibility result: no theory of population ethics can satisfy all the conditions we want at once。"},
+  {q:"Which statement best captures the writer's final point? 哪一句最准确地概括了作者的落点？",
+   opts:["We should build world Z 我们应当建造 Z 世界（作者明确反对）","Arithmetic is unreliable 算术不可靠（问题不在算术）","A counterintuitive result may be a stress test for our axioms, not automatically a falsehood 反直觉的结论可能是对我们前提的压强测试，而非自动为假","Philosophy cannot ask about welfare 哲学不能讨论福祉（与全文相反）"],
+   ans:2,
+   fb:"正确！第 4 段：A counterintuitive result is not automatically false; it may be a stress test for our axioms. Parfit used an ugly answer to ask a clean question."}
+];
+const qb=document.getElementById('quizBox');
+quizData.forEach((item,i)=>{
+  const d=document.createElement('div');d.className='q';
+  let optsHtml=item.opts.map((o,j)=>`<label data-j="${j}"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('');
+  d.innerHTML=`<div class="qt">${i+1}. ${item.q}</div><div class="opts">${optsHtml}</div><div class="feedback"></div><button class="check">检查答案 Check</button>`;
+  qb.appendChild(d);
+  const fb=d.querySelector('.feedback');
+  const check=d.querySelector('.check');
+  check.addEventListener('click',()=>{
+    const sel=d.querySelector('input[name="q'+i+'"]:checked');
+    if(!sel){fb.textContent='请先选择一个答案。';fb.style.color='#b91c1c';return;}
+    const j=+sel.value;
+    d.querySelectorAll('label').forEach(l=>l.classList.remove('correct','wrong'));
+    if(j===item.ans){
+      d.querySelector('label[data-j="'+j+'"]').classList.add('correct');
+      fb.innerHTML='✅ '+item.fb;fb.style.color='#166534';
+    }else{
+      d.querySelector('label[data-j="'+j+'"]').classList.add('wrong');
+      d.querySelector('label[data-j="'+item.ans+'"]').classList.add('correct');
+      fb.innerHTML='❌ 正确答案已标绿。'+item.fb;fb.style.color='#991b1b';
+    }
+  });
+});
+</script>
+<!-- 预生成音频播放层 -->
+<script>
+(function(){
+  var origSpeak=null,origCancel=null;
+  try{origSpeak=window.speechSynthesis.speak.bind(window.speechSynthesis);origCancel=window.speechSynthesis.cancel.bind(window.speechSynthesis);}catch(e){}
+  var currentAudio=null;
+  function stopAll(){if(currentAudio){try{currentAudio.pause();}catch(e){}currentAudio=null;}}
+  function resetBtnSafe(){if(typeof resetBtn==='function'){try{resetBtn();}catch(e){}}}
+
+  /* 动态计算音频路径前缀 */
+  var pageName=(window.location.pathname.split('/').pop()||'').toLowerCase();
+  var audioPrefix='';
+  if(pageName && pageName!=='interactive_lesson.html' && pageName!=='index.html'){
+    audioPrefix=pageName.replace('.html','')+'/';
+  }
+
+  function findAudioFile(text){
+    if(typeof segmentTexts!=='undefined'&&segmentTexts){
+      for(var i=0;i<segmentTexts.length;i++){
+        if(segmentTexts[i]===text)return audioPrefix+'seg'+i+'.mp3';
+      }
+    }
+    var wordEls=document.querySelectorAll('[data-word]');
+    for(var j=0;j<wordEls.length;j++){
+      if(wordEls[j].getAttribute('data-word')===text){
+        var safe=text.replace(/[^a-zA-Z0-9]/g,'_');
+        return audioPrefix+'word_'+safe+'.mp3';
+      }
+    }
+    return null;
+  }
+
+  window.speechSynthesis.speak=function(utterance){
+    stopAll();
+    var text=utterance.text||'';
+    var file=findAudioFile(text);
+    if(file){
+      var audio=new Audio(file);
+      audio.onended=function(){
+        currentAudio=null;
+        if(typeof utterance.onend==='function')utterance.onend();
+        resetBtnSafe();
+      };
+      audio.onerror=function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      };
+      currentAudio=audio;
+      audio.play().then(function(){}).catch(function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      });
+    }else{
+      if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+    }
+  };
+  window.speechSynthesis.cancel=function(){
+    stopAll();
+    if(origCancel){origCancel();}
+    resetBtnSafe();
+  };
+})();
+</script>
+
+</body>
+</html>

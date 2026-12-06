@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pola News · The Face That Did Not Travel — Advanced English (C1-C2)</title>
+<style>
+:root{
+  --accent:#6d1f4e;
+  --accent2:#92600a;
+  --bg:#fbf8fa;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#64748b;
+  --highlight:#fae8f0;
+  --border:#f0b8d0;
+  --soft:#fdf2f7;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;}
+#progress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:1000;transition:width .15s ease;}
+header.topbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;gap:14px;}
+.brand{font-weight:800;font-size:20px;color:var(--accent);letter-spacing:.3px;}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px;}
+.menu-btn{display:none;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:18px;cursor:pointer;}
+.wrap{display:flex;min-height:calc(100vh - 60px);}
+nav.sidebar{width:248px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;}
+nav.sidebar a{display:flex;align-items:center;gap:10px;padding:11px 14px;margin:4px 0;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:14px;transition:.2s;}
+nav.sidebar a .ic{font-size:18px;width:24px;text-align:center;}
+nav.sidebar a .en{display:block;font-size:11px;color:var(--muted);font-weight:500;}
+nav.sidebar a:hover{background:var(--soft);}
+nav.sidebar a.active{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(109,31,78,.3);}
+nav.sidebar a.active .en{color:rgba(255,255,255,.8);}
+main{flex:1;padding:26px clamp(16px,4vw,48px);max-width:1000px;margin:0 auto;}
+section{display:none;animation:fade .35s ease;}
+section.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+h1.title{font-size:30px;margin:0 0 4px;color:var(--accent);}
+.subtitle{color:var(--muted);margin-bottom:18px;font-size:15px;}
+h2.sec{font-size:23px;margin:0 0 16px;color:var(--text);border-left:5px solid var(--accent);padding-left:12px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px rgba(31,41,55,.05);}
+.seg{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--soft);margin-bottom:14px;border:1px solid var(--border);}
+.seg .num{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;}
+.seg .body{flex:1;}
+.seg .role{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.seg p{margin:0;font-size:16.5px;line-height:1.85;}
+.play-btn{background:var(--accent);color:#fff;border:none;border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(109,31,78,.35);}
+.play-btn.playing{animation:pulse 1s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(109,31,78,.55);}70%{box-shadow:0 0 0 12px rgba(109,31,78,0);}100%{box-shadow:0 0 0 0 rgba(109,31,78,0);}}
+.kw{background:var(--highlight);padding:1px 5px;border-radius:6px;cursor:pointer;font-weight:600;border-bottom:2px solid var(--accent);transition:.15s;}
+.kw:hover{background:#f0b8d0;}
+#tip{position:fixed;z-index:1200;background:#3d0f2a;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;max-width:320px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;line-height:1.5;}
+#tip b{color:#fbbf24;}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.vocab{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;position:relative;transition:.2s;}
+.vocab:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,41,55,.1);}
+.vocab .word{font-weight:800;font-size:18px;color:var(--accent);}
+.vocab .pos{font-size:12px;color:var(--muted);font-weight:700;margin-left:6px;}
+.vocab .zh{color:#374151;font-size:14px;margin:6px 0;}
+.vocab .ex{font-size:13.5px;color:#4b5563;font-style:italic;border-left:3px solid var(--accent2);padding-left:8px;}
+.vocab .lvl{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--accent2);border-radius:6px;padding:1px 7px;margin-top:6px;}
+.speak-btn{position:absolute;top:14px;right:14px;background:var(--accent2);color:#fff;border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px;}
+.speak-btn.playing{animation:pulse 1s infinite;}
+.item{margin-bottom:16px;padding-bottom:16px;border-bottom:1px dashed var(--border);}
+.item:last-child{border-bottom:none;}
+.item h3{margin:0 0 6px;color:var(--accent);font-size:17px;}
+.item .zh{color:var(--muted);font-size:14px;margin-bottom:8px;}
+.item .eg{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px;}
+.practice{margin-top:8px;font-size:14px;color:#374151;}
+.practice input{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-top:5px;font-family:inherit;}
+.q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
+.q .qt{font-weight:700;margin-bottom:10px;}
+.q .opts{display:flex;flex-direction:column;gap:8px;}
+.q label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:.15s;font-size:14.5px;}
+.q label:hover{background:var(--soft);}
+.q label.correct{background:#dcfce7;border-color:#22c55e;color:#166534;font-weight:600;}
+.q label.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+.q .feedback{margin-top:10px;font-size:14px;font-weight:600;min-height:20px;}
+.q .check{margin-top:10px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:600;}
+.ext p{margin:10px 0;font-size:15px;}
+.ext h3{color:var(--accent);font-size:18px;margin-top:18px;}
+.ext ul{padding-left:22px;}
+.ext li{margin:6px 0;}
+.ext .box{background:var(--soft);border-left:4px solid var(--accent2);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:14.5px;}
+.ext table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+.ext th,.ext td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top;}
+.ext th{background:var(--soft);color:var(--accent);font-weight:700;}
+.goal{display:flex;gap:10px;align-items:flex-start;margin:8px 0;}
+.goal .ic{font-size:20px;}
+.print-btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(109,31,78,.3);}
+.print-btn:hover{filter:brightness(1.05);}
+.level-badge{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:700;font-size:12px;padding:3px 12px;border-radius:20px;letter-spacing:.5px;}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;}
+@media(max-width:780px){
+  .menu-btn{display:block;}
+  nav.sidebar{position:fixed;left:0;top:60px;height:calc(100vh - 60px);transform:translateX(-100%);transition:.25s;z-index:800;box-shadow:6px 0 24px rgba(0,0,0,.12);width:248px;}
+  nav.sidebar.open{transform:none;}
+}
+@media print{
+  header.topbar,.menu-btn,nav.sidebar,#progress,.play-btn,.speak-btn,.print-btn,.check{display:none!important;}
+  body{background:#fff;}
+  main{max-width:100%;padding:0;}
+  section{display:block!important;page-break-inside:avoid;}
+  .card,.vocab,.q{border:1px solid #ccc;box-shadow:none;}
+  .kw{background:#fae8f0;color:#000;}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="menu">☰</button>
+  <div class="brand">POLA NEWS<small>Advanced English · C1–C2 · IELTS / TOEFL</small></div>
+</header>
+
+<div class="wrap">
+  <nav class="sidebar" id="sidebar">
+    <a href="#reading" class="active" data-sec="reading"><span class="ic">📖</span> 全文阅读<span class="en">Full Text</span></a>
+    <a href="#vocab" data-sec="vocab"><span class="ic">🔤</span> 词汇表<span class="en">Vocabulary</span></a>
+    <a href="#patterns" data-sec="patterns"><span class="ic">🗣️</span> 句型练习<span class="en">Sentence Patterns</span></a>
+    <a href="#grammar" data-sec="grammar"><span class="ic">📐</span> 语法点<span class="en">Grammar</span></a>
+    <a href="#quiz" data-sec="quiz"><span class="ic">✅</span> 练习测验<span class="en">Quiz</span></a>
+    <a href="#ext" data-sec="ext"><span class="ic">🔄</span> 中文知识扩展<span class="en">Deep Dive</span></a>
+    <a href="#about" data-sec="about"><span class="ic">ℹ️</span> 关于本课<span class="en">About</span></a>
+  </nav>
+
+  <main>
+    <!-- 1. READING -->
+    <section id="reading" class="active">
+      <span class="level-badge">C1–C2 · 跨文化比较 Cross-cultural</span>
+      <h1 class="title">The Face That Did Not Travel</h1>
+      <p class="subtitle">What a century of experiments on facial expression really measured — 2026-12-06 · 全文阅读（点高亮词看中文释义）</p>
+
+      <div class="card">
+        <div class="seg">
+          <div class="num">1</div>
+          <div class="body">
+            <div class="role">Paragraph 1 · A claim built on continuity</div>
+            <p>Darwin's 1872 account made expression a matter of <span class="kw" data-def="continuity（名词）：连续性，读音 /ˌkɒnˈtɪnjuːəti/，形容词 continuous。由 continue 派生。学术语境里指某属性在时间或物种间不间断地延续，本文指达尔文主张表情随进化连续保留，故跨文化应可见。反义词 discontinuity。">continuity</span>: if emotions had evolved, their outward signs should survive wherever humans went. Ekman and Friesen took that <span class="kw" data-def="postulate（名词／动词）：公设、假定，读音 /ˈpɒstʃuleɪt/。作动词读作 /ˈpɒstjuleɪt/，postulate that... 表「假定……」。哲学与科学写作里指不需证明即作为推理起点的基本假设，比 assumption 更正式、更强调其奠基性。">postulate</span> to the South Fore of New Guinea, a <span class="kw" data-def="preliterate（形容词）：前文字的、尚无文字系统的，读音 /ˌpriːˈlɪtərət/。前缀 pre-「在……之前」+ literate「有读写能力的」，名词 literate／literacy。人类学术语，指社会尚未发展出书写系统，知识靠口传；注意并非「不识字的人」这种带评判的说法。">preliterate</span> community with little exposure to Western photographs. Hearing a story, participants chose the matching face; most selections agreed with American judges. Six expressions — happiness, sadness, anger, fear, disgust, surprise — came to be treated as a universal vocabulary.</p>
+          </div>
+          <button class="play-btn" data-i="0" data-icon="▶">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">2</div>
+          <div class="body">
+            <div class="role">Paragraph 2 · The instrument under suspicion</div>
+            <p>Russell (1994) did not deny that faces and labels correlate; he argued that the experimental <span class="kw" data-def="protocol（名词）：实验程序、方案，读音 /ˈprəʊtəkɒl/。原义为「规程、议定书」，科学写作里指一套预先规定的操作步骤（experimental protocol／research protocol）。本文指研究设计与施测流程本身，而非某一条具体规则。">protocol</span> manufactured the agreement. Forced-choice formats <span class="kw" data-def="elicit（动词）：引出、诱出（反应、回答、数据），读音 /ɪˈlɪsɪt/，名词 elicitation。及物动词，不与 from 连用表「从某人处引出」时用 elicit a response from sb。心理学与语言学高频词：用刺激「引出」被试的反应，比 get／ask for 更技术化。">elicit</span> a name from a short list, so an unsure participant still selects something. Photographs were preselected, posed and exaggerated; within-subject designs exposed everyone to every category; story cues supplied the concept being tested. Each feature inflates consistency, and together they can make a <span class="kw" data-def="spurious（形容词）：虚假的、似是而非的，读音 /ˈspjuːəriəs/。常搭配 spurious correlation／spurious universality，指表面成立、实则由混杂因素造成的关联。学术批评里的高频词，比 false 更精确——它强调「看起来真」这一点正是问题所在。">spurious</span> universality look like a fact of nature.</p>
+          </div>
+          <button class="play-btn" data-i="1" data-icon="▶">▶</button>
+        </div>
+        <div class="seg">
+          <div class="num">3</div>
+          <div class="body">
+            <div class="role">Paragraph 3 · A task without labels</div>
+            <p>Gendron and colleagues (2014) replaced the list with an open task. Himba participants in northwestern Namibia sorted thirty-six posed photographs into piles of their own making; American participants did the same. Without emotion words, the groups differed: Americans converged on six familiar categories, while the Himba clustered several negative <span class="kw" data-def="configuration（名词）：构型、构造，读音 /kənˌfɪɡəˈreɪʃn/，动词 configure。指各部分按特定方式排列形成的整体形状。心理与神经科学里 facial configuration 指面部各动作的特定组合模式；本文强调同一构型未必指向同一情绪。">configurations</span> together. Supplying the words nudged both towards the standard <span class="kw" data-def="taxonomy（名词）：分类法、分类体系，读音 /tækˈsɒnəmi/，形容词 taxonomic。原为生物学「分类学」，现泛指任何领域对事物分门别类的框架。本文 the standard taxonomy 指那套流行的六种基本情绪分类——分类框架本身是研究要检验的对象，不是中性背景。">taxonomy</span>, yet the difference persisted. Categories, it appeared, were partly furnished by the instrument.</p>
+          </div>
+          <button class="play-btn" data-i="2" data-icon="▶">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">4</div>
+          <div class="body">
+            <div class="role">Paragraph 4 · A careful verdict</div>
+            <p>Barrett and colleagues (2019) surveyed the evidence and reached a <span class="kw" data-def="hedged（形容词）：有所保留的、加了限定语的，读音 /hedʒd/，名词／动词 hedge。学术写作里 to hedge a claim 指用 may／tend to／in some cases 等限定语降低断言力度；a hedged conclusion 即不把话说满的结论。这是学术分寸感的重要体现，与名词 hedging 同义。">hedged</span> conclusion. People do smile when happy and frown when sad more often than chance allows; the common view is not baseless. Yet one facial movement can serve several emotions, and a scowl often signals something other than anger. Communication varies across cultures, situations and individuals. The <span class="kw" data-def="inference（名词）：推断、推论，读音 /ˈɪnfərəns/，动词 infer（infer A from B）。指从证据推出结论的心理过程或该结论本身。本文 the inference from muscle to mind 即从面部肌肉动作推到内在情绪状态——全文质疑的正是这一步跳跃的可靠性。">inference</span> from muscle to mind remains a guess that context sharpens or dissolves.</p>
+          </div>
+          <button class="play-btn" data-i="3" data-icon="▶">▶</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. VOCABULARY -->
+    <section id="vocab">
+      <h2 class="sec">🔤 词汇表 Vocabulary（10 个 C1–C2 学术词）</h2>
+      <div class="card">
+        <p style="margin-top:0;color:var(--muted);font-size:14.5px;">本期十个词按在正文出现的顺序排列，分三类：<b>科学与认识论术语</b>（continuity、postulate、inference、spurious）、<b>研究设计与方法词</b>（protocol、preliterate、elicit、configuration、taxonomy）与<b>学术写作的风格词</b>（hedged）。第一类多见于雅思阅读的自然科学与心理学文章，第二类在托福讲座里常被解释，第三类是写作 Task 2 里体现分寸感的高分词。请连同例句的语域一起记。</p>
+      </div>
+      <div class="vocab-grid">
+
+        <div class="vocab">
+          <button class="speak-btn" data-word="continuity" data-icon="🔊">🔊</button>
+          <div class="word">continuity<span class="pos">n.</span></div>
+          <div class="zh">连续性、延续（形容词 continuous；与 continue 同源；学术语境指属性在时间／物种间不间断；反义 discontinuity）</div>
+          <div class="ex">Darwin argued that expression showed continuity across species, so its signs should appear in every culture.</div>
+          <span class="lvl">C1</span>
+        </div>
+
+        <div class="vocab">
+          <button class="speak-btn" data-word="postulate" data-icon="🔊">🔊</button>
+          <div class="word">postulate<span class="pos">n./v.</span></div>
+          <div class="zh">公设、假定（作动词读 /ˈpɒstjuleɪt/，postulate that...；比 assumption 更正式，指推理的奠基性假设）</div>
+          <div class="ex">The whole research programme rested on a postulate that a given face maps onto a given emotion.</div>
+          <span class="lvl">C2</span>
+        </div>
+
+        <div class="vocab">
+          <button class="speak-btn" data-word="preliterate" data-icon="🔊">🔊</button>
+          <div class="word">preliterate<span class="pos">adj.</span></div>
+          <div class="zh">前文字的、尚无书写系统的（pre- + literate；人类学术语，指知识靠口传的社会；非「不识字」的评判说法）</div>
+          <div class="ex">The study travelled to a preliterate community to test whether recognition really was universal.</div>
+          <span class="lvl">C2</span>
+        </div>
+
+        <div class="vocab">
+          <button class="speak-btn" data-word="protocol" data-icon="🔊">🔊</button>
+          <div class="word">protocol<span class="pos">n.</span></div>
+          <div class="zh">实验程序、方案、规程（experimental protocol；指预先规定的一整套操作步骤，非单条规则）</div>
+          <div class="ex">He argued that the protocol itself, not the participants, manufactured the apparent agreement.</div>
+          <span class="lvl">C1</span>
+        </div>
+
+        <div class="vocab">
+          <button class="speak-btn" data-word="elicit" data-icon="🔊">🔊</button>
+          <div class="word">elicit<span class="pos">v.</span></div>
+          <div class="zh">引出、诱出（反应／回答／数据；名词 elicitation；elicit a response from sb；比 get／ask for 更技术化）</div>
+          <div class="ex">A forced-choice format elicits a label even from someone who has no clear perception at all.</div>
+          <span class="lvl">C2</span>
+        </div>
+
+        <div class="vocab">
+          <button class="speak-btn" data-word="spurious" data-icon="🔊">🔊</button>
+          <div class="word">spurious<span class="pos">adj.</span></div>
+          <div class="zh">虚假的、似是而非的（spurious correlation／universality；强调「看起来真」正是由混杂因素造成）</div>
+          <div class="ex">What looks like a universal pattern may be a spurious by-product of the testing method.</div>
+          <span class="lvl">C2</span>
+        </div>
+
+        <div class="vocab">
+          <button class="speak-btn" data-word="configuration" data-icon="🔊">🔊</button>
+          <div class="word">configuration<span class="pos">n.</span></div>
+          <div class="zh">构型、构造（动词 configure；facial configuration 面部动作组合模式；强调部分按特定方式排列的整体）</div>
+          <div class="ex">One configuration of facial movements may serve several emotions rather than a single one.</div>
+          <span class="lvl">C1</span>
+        </div>
+
+        <div class="vocab">
+          <button class="speak-btn" data-word="taxonomy" data-icon="🔊">🔊</button>
+          <div class="word">taxonomy<span class="pos">n.</span></div>
+          <div class="zh">分类法、分类体系（形容词 taxonomic；原为生物学分类学，现泛指任何分类框架；本文指六种基本情绪的划分）</div>
+          <div class="ex">The six emotion categories are a taxonomy learned from a culture, not a list written into the face.</div>
+          <span class="lvl">C2</span>
+        </div>
+
+        <div class="vocab">
+          <button class="speak-btn" data-word="hedged" data-icon="🔊">🔊</button>
+          <div class="word">hedged<span class="pos">adj.</span></div>
+          <div class="zh">有所保留的、加了限定语的（名词／动词 hedge；a hedged conclusion 不把话说满的结论；学术分寸感）</div>
+          <div class="ex">The review reached a hedged conclusion: the common view is not baseless, but it is far too simple.</div>
+          <span class="lvl">C2</span>
+        </div>
+
+        <div class="vocab">
+          <button class="speak-btn" data-word="inference" data-icon="🔊">🔊</button>
+          <div class="word">inference<span class="pos">n.</span></div>
+          <div class="zh">推断、推论（动词 infer，infer A from B；指从证据推出结论的过程或该结论本身；本文指由肌肉推到内心的跳跃）</div>
+          <div class="ex">The inference from muscle to mind is a guess that context can sharpen or dissolve.</div>
+          <span class="lvl">C1</span>
+        </div>
+
+      </div>
+    </section>
+    <!-- 3. SENTENCE PATTERNS -->
+    <section id="patterns">
+      <h2 class="sec">🗣️ 句型练习 Sentence Patterns（5 个高级学术句型）</h2>
+      <div class="card">
+
+        <div class="item">
+          <h3>句型 1 · 冒号 + 条件从句立论</h3>
+          <div class="zh">Darwin's 1872 account made expression a matter of continuity: if emotions had evolved, their outward signs should survive wherever humans went. 冒号前先给出一个概括判断（表情是「连续性」问题），冒号后用 if 条件从句展开这一判断的推理，should 表「按理应当」，wherever 引导让步状语句。这种「先定框架、再演示推理」的句子是学术段落开篇的高效写法：读者先知道要讨论哪个属性，再看它为什么值得讨论。</div>
+          <div class="eg">Darwin's 1872 account made expression a matter of continuity: if emotions had evolved, their outward signs should survive wherever humans went.</div>
+          <div class="practice">✍️ 练习：用该句型改写「语言是适应问题：若语言曾受选择压力塑造，其核心机制应在所有社群中出现」。<input type="text" placeholder="... made ... a matter of ...: if ... had ..., their ... should ... wherever ..."></div>
+        </div>
+
+        <div class="item">
+          <h3>句型 2 · did not deny that...; he argued that... 的让步—转折论证</h3>
+          <div class="zh">Russell (1994) did not deny that faces and labels correlate; he argued that the experimental protocol manufactured the agreement. 先用 did not deny that 主动让开一步（承认对方有据），再用分号 + he argued that 提出真正的分歧点。这种「先承认、再转移战场」的写法让批评显得公允而非抬杠，是学术论辩最重要的礼貌策略：争的不是现象是否存在，而是现象由什么造成。注意分号连接两个完整分句，语气比 but 更正式。</div>
+          <div class="eg">Russell (1994) did not deny that faces and labels correlate; he argued that the experimental protocol manufactured the agreement.</div>
+          <div class="practice">✍️ 练习：用该句型改写「他并不否认两组数据相关；他主张是抽样方式制造了这一相关」。<input type="text" placeholder="... did not deny that ...; he argued that ..."></div>
+        </div>
+
+        <div class="item">
+          <h3>句型 3 · so...that... 结果结构写「一件小事被放大」</h3>
+          <div class="zh">Forced-choice formats elicit a name from a short list, so an unsure participant still selects something. 前半句陈述机制（列表逼迫选择），so 引出必然后果（没把握的人也得选一个）。下一句 Each feature inflates consistency 顺势总结。这种「机制 → 后果 → 总结」的三连句是方法学批评的常用推进方式，把看似微小的程序细节与宏大的错误结论连成因果链。to make A look like B 是收尾的形象化表达。</div>
+          <div class="eg">Forced-choice formats elicit a name from a short list, so an unsure participant still selects something.</div>
+          <div class="practice">✍️ 练习：用该句型改写「限时任务逼迫快速作答，所以犹豫的考生也会猜一个答案」。<input type="text" placeholder="... so an unsure ... still ..."></div>
+        </div>
+
+        <div class="item">
+          <h3>句型 4 · A..., while B... 的对照并列 + 现在分词收尾</h3>
+          <div class="zh">Without emotion words, the groups differed: Americans converged on six familiar categories, while the Himba clustered several negative configurations together. 冒号后是一组 while 引导的对照并列，把两组的差异并置；句末 Categories, it appeared, were partly furnished by the instrument. 用插入语 it appeared 降低断言力度，把结论写成「看起来的推断」而非定论。while 表对比而非让步，此处不可用 although 替换。</div>
+          <div class="eg">Without emotion words, the groups differed: Americans converged on six familiar categories, while the Himba clustered several negative configurations together.</div>
+          <div class="practice">✍️ 练习：用该句型改写「不给提示时两组表现不同：一组归为六类，另一组把负面表情合为一堆」。<input type="text" placeholder="Without ..., the groups differed: ..., while ..."></div>
+        </div>
+
+        <div class="item">
+          <h3>句型 5 · do... + more often than chance allows 的强调与限制</h3>
+          <div class="zh">People do smile when happy and frown when sad more often than chance allows; the common view is not baseless. do 是强调助动词，表「确实」；more often than chance allows 用「超过随机水平」这一统计口径替代笼统的「经常」，是学术写作里量化限定的典范。后半句 not baseless 用双重否定式缓和，既不让步到底，也不全盘否定。这一句同时完成了全文的态度定位：承认核心、否定简化。</div>
+          <div class="eg">People do smile when happy and frown when sad more often than chance allows; the common view is not baseless.</div>
+          <div class="practice">✍️ 练习：用该句型改写「人们确实在某些情境下能读出情绪，但准确率只略高于随机水平」。<input type="text" placeholder="People do ... more often than chance allows; ... is not baseless."></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. GRAMMAR -->
+    <section id="grammar">
+      <h2 class="sec">📐 语法点 Grammar（5 个高级语法点）</h2>
+      <div class="card">
+
+        <div class="item">
+          <h3>语法 1 · 过去分词短语作后置定语</h3>
+          <div class="zh">the South Fore of New Guinea, <b>a preliterate community</b> with little exposure to Western photographs. a preliterate community 是同位语，其后 with 介词短语作后置定语修饰 community。学术写作里常用「名词 + with + 抽象名词」替代定语从句（a community that had little exposure to...），更紧凑。同类：a society with strict norms / a species with wide distribution。注意 with 短语要紧贴被修饰词，否则歧义。</div>
+          <div class="eg">Ekman and Friesen took that postulate to the South Fore of New Guinea, a preliterate community with little exposure to Western photographs.</div>
+          <div class="practice">📌 要点：同位语 + with 短语可在一句内补足背景，省去一个从句。检验法：能否还原成 which had...？能则后置定语成立。</div>
+        </div>
+
+        <div class="item">
+          <h3>语法 2 · 分号连接两个独立分句</h3>
+          <div class="zh">Russell (1994) did not deny that faces and labels correlate<b>;</b> he argued that the experimental protocol manufactured the agreement. 分号连接两个都主谓完整、意义上对照的分句，语气介于逗号与句号之间：比逗号更强调两事的并列独立，比句号更强调两者同属一个论证。学术写作里分号常用于「让步—转折」结构（did not deny...; he argued...）。注意分号后首字母小写（除非是专有名词）。</div>
+          <div class="eg">Russell (1994) did not deny that faces and labels correlate; he argued that the experimental protocol manufactured the agreement.</div>
+          <div class="practice">📌 要点：分号两边必须都是能独立成句的完整分句；若一边缺主语或谓语，应改用逗号 + 连词。</div>
+        </div>
+
+        <div class="item">
+          <h3>语法 3 · 现在分词作结果状语</h3>
+          <div class="zh">Each feature inflates consistency, and together they can make a spurious universality <b>look like a fact of nature</b>. make + 宾语 + 不带 to 的不定式（look like）是使役结构；look like 后接名词短语作表语。整句用 can 表可能性而非必然，是学术谨慎语气的体现。同类：make X appear Y / render X indistinguishable from Y。使役动词 make／let／have 后不定式省略 to，是雅思写作常见失分点。</div>
+          <div class="eg">Each feature inflates consistency, and together they can make a spurious universality look like a fact of nature.</div>
+          <div class="practice">📌 要点：make + 宾语 + 动词原形（不加 to）；但被动语态中 to 要还原（be made to look like...）。</div>
+        </div>
+
+        <div class="item">
+          <h3>语法 4 · 插入语 it appeared 的缓和功能</h3>
+          <div class="zh">Categories<b>, it appeared,</b> were partly furnished by the instrument. 逗号之间的 it appeared 是评注性插入语（comment clause），表示「据当时所见」，把整句降格为基于证据的推断，而非绝对断言。同类插入语：it seems／it would appear／as the data suggest。学术写作刻意用这类插入语避免 overstatement，与 hedged 一词呼应。插入语可置于句中或句首，去掉后句子语法仍完整。</div>
+          <div class="eg">Categories, it appeared, were partly furnished by the instrument.</div>
+          <div class="practice">📌 要点：插入语用逗号隔开；检验法——去掉后主句仍成立。它只改变语气，不改变命题内容。</div>
+        </div>
+
+        <div class="item">
+          <h3>语法 5 · 主语 + that 定语从句的名词化收尾</h3>
+          <div class="zh">The inference from muscle to mind remains a guess <b>that context sharpens or dissolves</b>. that 引导限定性定语从句修饰 a guess，从句谓语是两个并列动词 sharpens／dissolves，形成「语境使之清晰或消解」的对仗。全句把整段论证压缩进一个名词化结构（The inference from A to B）+ 系动词 remains + 表语 + 定语从句，是学术英语「高信息密度」的典型句式：一个句子容纳判断、比喻与条件。</div>
+          <div class="eg">The inference from muscle to mind remains a guess that context sharpens or dissolves.</div>
+          <div class="practice">📌 要点：名词化（inference／guess）让抽象论证成为句子主语，是学术语体的标志；但一段里不宜连用过多，否则行文沉重。</div>
+        </div>
+
+      </div>
+
+      <div class="card">
+        <h3 style="color:var(--accent);margin-top:0;">🧭 语法在文中的作用</h3>
+        <p style="font-size:14.5px;">本文五个语法选择服务于同一件事：<b>让一个被推翻的常识显得既不是全错、也不是全对</b>。冒号 + 条件从句先立框架，did not deny...; he argued... 把争论从「有没有」转移到「为什么」，so...that 把程序细节连成因果链，插入语 it appeared 给结论降温，名词化 + 定语从句则把全文压缩成一句带条件的判断。值得注意的是全文<b>不评价任何文化或群体的高低</b>：所有批评都指向「实验工具如何制造一致性」。这正是 IELTS 写作 Grammatical Range and Accuracy 与 Task Response 同时看重的能力——每个结构都在承担论证功能，而非堆砌。</p>
+      </div>
+    </section>
+
+    <!-- 5. QUIZ -->
+    <section id="quiz">
+      <h2 class="sec">✅ 练习测验 Quiz（6 题 · 雅思 / 托福风格）</h2>
+      <div class="card">
+        <p style="margin-top:0;color:var(--muted);font-size:14.5px;">题型分布：细节题 2 · 推断题 2 · 语境词汇题 1 · 主旨题 1。本期第 2 题考的是<b>谁主张什么</b>——罗素并不否认表情与标签有相关，他质疑的是实验程序制造了这种一致；这类「让步—转折」是观点归属题的高频陷阱，务必先把 argued 与 denied 的对象分清。</p>
+      </div>
+      <div id="quizBox"></div>
+    </section>
+    <!-- 6. CHINESE EXTENSION -->
+    <section id="ext">
+      <h2 class="sec">🔄 中文知识扩展 Deep Dive</h2>
+      <div class="card ext">
+
+        <h3>一、争的不是「脸会不会动」</h3>
+        <p>这节课讲的不是「笑是不是全世界都表示高兴」这种趣谈，而是一场持续半个世纪、方法与证据都极扎实的学术争论：<b>面部表情到底能不能被当作一种跨文化的通用语言来「读」</b>。两边都承认面孔会动、都承认跨文化之间存在相似；真正的分歧只有一处——这些相似是否足以支持「从一块肌肉读到一个内心状态」的推断。</p>
+        <p>把这一点分清，是读所有心理学跨文化文章的前提。若把争论误读成「表情有没有普遍性」的站队，就会错过全文的转轴：<b>被质疑的不是现象，而是测量现象的那套工具。</b></p>
+
+        <h3>二、科学证据的来历：从达尔文到埃克曼</h3>
+        <p>1872 年，达尔文在《人类和动物的表情》中提出：表情是进化留下的遗产，因此应当跨物种、跨文化连续。这是<b>一个漂亮的推论，但当时靠的是通信、轶事与观察，不是可重复的识别实验</b>——这一点在正文里被特意隐去，在扩展里必须补上，因为它正是后来方法学批评的靶子。</p>
+        <p>一个世纪后，保罗·埃克曼把推论变成了实验。1969 年发表于《Science》的跨文化研究（164(3875): 86–88）在美、巴西、日本、新几内亚皮钦语区、新几内亚福雷族与婆罗洲六个群体中，出示摆拍照片让人匹配情绪。随后 1971 年发表于《人格与社会心理学杂志》的研究（17(2): 124–129）深入新几内亚南福雷族：向受试讲一个情绪故事，让他们在若干照片中选出相称的一张，多数选择与美国受试一致。此后「六种基本情绪」（快乐、悲伤、愤怒、恐惧、厌恶、惊讶）与面部动作编码系统 FACS 成为数十年的标准框架。</p>
+        <div class="box">
+          <b>史实分层（务必注意）</b>：可证的是论文、卷期、页码与设计（上述数字均据原文）；需保留的是「六种清单本身晚于 1971 年实验、FACS 编码的是肌肉动作而非心灵状态」这一学术辨析。把 FACS 的动作单元直接读成情绪标签，是后来应用层的跳跃，不是编码手册自己的主张。
+        </div>
+
+        <h3>三、罗素的拆解：四个方法因素</h3>
+        <p>1994 年，詹姆斯·罗素在《心理学公报》（115(1): 102–141）发表综述，逐一指出支持普遍性实验的方法漏洞。他的高明之处在于：<b>不否认相关，只拆解相关的来源</b>。四个因素被点名：</p>
+        <ul>
+          <li><b>强制选择</b>：只给几个情绪词让被试挑，即使真实感知完全不同，只要挑了「最不坏」的那项，数据就记为「一致」。</li>
+          <li><b>预选摆拍照片</b>：用的是演员刻意摆出的、强度与清晰度远超日常的高刻板表情——用最容易的题目测出的正确率，被当成了普遍能力。</li>
+          <li><b>被试内设计</b>：同一批人看完所有类别，类别间的对照反而提示了答案。</li>
+          <li><b>故事线索</b>：故事本身已把要测的情绪概念塞进了语境。</li>
+        </ul>
+        <p>罗素的关键句是：这些因素各自有问题，<b>合在一起则可能共同塑造了结果</b>（may help to shape the results）。同一年，埃克曼在同一刊物撰文回应（115(2): 268–287），主张证据压倒性地支持普遍性。两边对峙的正是「这些数字到底记录了什么」。</p>
+
+        <h3>四、换一把尺子：金德伦与辛巴族</h3>
+        <p>2014 年，玛丽亚·金德伦等人在纳米比亚西北部的辛巴族中重做实验（《Emotion》，14(2): 251–262，doi 10.1037/a0036052）。关键改动是<b>撤掉情绪词表</b>：让受试把照片按「感受相似」自行分堆，事后自己命名。</p>
+        <p>结果是：在没有情绪词提示时，美国受试分出了接近西方预设的类别，而辛巴受试没有出现这套「普遍」结构——他们把愤怒、厌恶、悲伤等负面表情聚到一处，命名时也多用「笑」「看着某物」这类动作描述。<b>一旦加入六个情绪词，两组的分类都向预设结构靠拢，但文化差异依然存在。</b>结论不是「谁对谁错」，而是：<b>概念词本身在做感知的工作</b>——给一个人「愤怒」这个词，他就更可能在脸上找到愤怒。</p>
+
+        <h3>五、2019 年的全景评估：分寸感的范本</h3>
+        <p>2019 年，丽莎·费尔德曼·巴雷特与四位合作者在《心理科学公共利益》（20(1): 1–68，doi 10.1177/1529100619832930）发表长篇评估，逐项审查「从面部动作推断情绪」的证据。结论极为克制：<b>人的确在高兴时笑、悲伤时皱眉，频率高于随机水平，所以通俗看法并非毫无根据</b>；但同一面部构型可以服务多种情绪、同一表情在不同文化与情境乃至同一情境的不同人之间差异很大，而且一个皱眉常常传达的根本不是情绪状态。全文不宣布某一派获胜，而是提出研究方向：研究人们在日常生活中究竟怎样动脸、又怎样从面部动作里读出社会意义。</p>
+
+        <h3>六、年代与口径表（易错点集中）</h3>
+        <table>
+          <tr><th>项目</th><th>出处 / 数字</th><th>口径与易错点</th></tr>
+          <tr><td>达尔文论点</td><td>1872《人类和动物的表情》</td><td>提出连续性，但证据是通信与观察，非识别实验</td></tr>
+          <tr><td>六文化研究</td><td>Ekman, Sorenson &amp; Friesen 1969, Science 164(3875): 86–88</td><td>摆拍照片匹配；六个群体不等于六种情绪已定谳</td></tr>
+          <tr><td>新几内亚研究</td><td>Ekman &amp; Friesen 1971, JPSP 17(2): 124–129</td><td>南福雷族；故事 + 照片匹配；摘要措辞是「至少有一些」表情与情绪概念相连</td></tr>
+          <tr><td>方法学批评</td><td>Russell 1994, Psychological Bulletin 115(1): 102–141</td><td>他讨论的是效度（生态、聚合、内部），不是「表情不存在」</td></tr>
+          <tr><td>同年回应</td><td>Ekman 1994, 115(2): 268–287</td><td>与批评发表于同一卷不同期；双方对峙的是「数字记录了什么」</td></tr>
+          <tr><td>辛巴族分类</td><td>Gendron et al. 2014, Emotion 14(2): 251–262</td><td>自由分堆 vs 词锚分堆是两种条件；不是「摆拍照 vs 真实表情」</td></tr>
+          <tr><td>全景评估</td><td>Barrett et al. 2019, PSPI 20(1): 1–68</td><td>结论是「高于随机 but 高度可变」，不是「表情与情绪无关」</td></tr>
+        </table>
+        <p><b>易错点一：「普遍」的层级。</b>「微笑在多数文化被识别为快乐」与「六种情绪是生物学的自然种类」是两个完全不同的主张，前者有证据，后者争议极大。把两者混为一谈，是这类文章最常见的误读。</p>
+        <p><b>易错点二：2014 不是 1971 的简单复现。</b>它同时换了参与者、刺激、类别数量、指导语与回答格式，因此不能把差异单独归因于「有没有情绪词」。准确的说法是：它检验了「当概念词出现或撤去时，分类怎样变化」。</p>
+        <p><b>易错点三：2019 没有宣布表情无用。</b>作者明说面部动作是社会交流的重要信息源，只是反对把它直接当作内在情绪的读数。主旨题里出现「表情与情绪毫无关系」这类绝对选项，一律排除。</p>
+
+        <h3>七、本土对照：只谈文献学，不谈优劣</h3>
+        <p>跨文化题最危险的是滑向「某文化更含蓄 / 某文化更外露」的本质主义。本节因此只做<b>纯文本层面的对照</b>：中国自身的情感分类传统同样表明「用什么词切分情感」会影响人怎么看待表情。</p>
+        <p>一个可查证的例子是《礼记·礼运》把人情列为<b>「喜、怒、哀、惧、爱、恶、欲」七者</b>，并称「七者弗学而能」——它主张这些情感是天生的，却同时给出了一套<b>七项的分类名单</b>。另一个例子是传统文论里「喜怒哀乐之未发谓之中」的表述，它以「未发／已发」区分情感的状态而非以六种面部构型命名。这两个例子与西方的六种基本情绪名单可以并读：<b>它们都在做同一件事——给连续的情感经验划线分段</b>，而分段的方式不同。这说明分类框架既有发现成分，也有约定成分，正好与正文「categories were partly furnished by the instrument」相互印证。</p>
+        <div class="box">
+          <b>对照不是评判</b>：以上只陈述可查证的经典文本表述，<b>不比较任何文化、民族或国家的优劣，不对任何群体的表情习惯作判断</b>。中西分类名单的差异反映的是分类框架不同，不构成高低、优劣或「谁更懂情绪」的判断。
+        </div>
+
+        <h3>八、可迁移的读法：怎样读「一个常识被方法学拆解」的文章</h3>
+        <p>这类文章有一条稳定骨架，本期是它的标准形态：<b>广泛接受的直觉 → 经典实验支持 → 方法学拆解 → 换任务重做 → 全景评估收口</b>。读的时候按这条线走：</p>
+        <ul>
+          <li>第一段找<b>被拆解的对象</b>：作者为什么先说 continuity？因为要先立起那个「像自然事实一样稳固」的直觉。</li>
+          <li>第二段找<b>让步—转折</b>：did not deny...; he argued... 是全文方向标，把争论从「有没有」移到「由什么造成」。</li>
+          <li>第三段找<b>替代任务</b>：换掉词表、换成分堆，是回应批评最有力的方式——比再争一次「有没有」更有效。</li>
+          <li>第四段找<b>有分寸的结论</b>：not baseless / but... 是态度题答案的落点。主旨题的正确选项通常就描述这种「核心成立、简化不成立」的分寸。</li>
+        </ul>
+        <p>主旨题的错误选项有两个典型形态：一是<b>把文章读成站队</b>（普遍派赢／建构派赢）；二是<b>把结论扩大化</b>（「表情与情绪无关」「读脸毫无价值」）。凡出现「哪一方才是正确的」「某种表情应被放弃」这类单边措辞，先怀疑。</p>
+
+        <div class="box">
+          <b>事实与立场（必读）</b><br>
+          ① 本页只转述公开出版的论文、综述与经典文本，<b>年份、卷期、页码与 DOI 以原始文献为准</b>；正文与本节对这些文献的表述均为<b>转述</b>，非逐字引用。<br>
+          ② 涉及在世研究者的部分只写其<b>已发表的方法主张与证据评价</b>，不构成对任何个人的评价；双方争议属学术分歧。<br>
+          ③ 本页<b>不评价任何国家、民族、文化或群体的高低，不作任何政治判断</b>，不对任何个人、群体或国家作心理特质推断。<br>
+          ④ 「高于随机水平」「文化差异显著」均为<b>文献中的群体层面统计发现</b>，个体差异远大于群体平均差异，不得用于对任何个人的判断。<br>
+          ⑤ 本页为英语学习材料，内容为教学用转述与评论，非任何论著的翻译，<b>不构成心理学、医学或法律意见</b>；表情推断在安防、招聘、司法等场景的适用性存在广泛争议，本页不作推荐。
+        </div>
+
+      </div>
+    </section>
+    <!-- 7. ABOUT -->
+    <section id="about">
+      <h2 class="sec">ℹ️ 关于本课 About This Lesson</h2>
+      <div class="card">
+        <h3 style="color:var(--accent);margin-top:0;">🎯 本课学习目标</h3>
+        <div class="goal"><span class="ic">1️⃣</span><div><b>词汇</b>：掌握 10 个 C1–C2 学术词。核心是三个「方法学态度词」——<b>spurious</b>（似是而非的）、<b>hedged</b>（有保留的）、<b>inference</b>（推断），它们决定你能否读懂学术文章的批评力度与分寸；搭配三个研究设计词 <b>protocol</b>、<b>elicit</b>、<b>taxonomy</b> 一起记。</div></div>
+        <div class="goal"><span class="ic">2️⃣</span><div><b>句式</b>：掌握 5 个可迁移句型，重点是<b>让步—转折论证</b>（did not deny that...; he argued that...）与<b>强调 + 量化限制</b>（do... more often than chance allows）。前者让批评显得公允，后者让论断精确到可检验。</div></div>
+        <div class="goal"><span class="ic">3️⃣</span><div><b>语法</b>：同位语 + with 后置定语、分号连接独立分句、make + 宾语 + 原形、插入语 it appeared、名词化 + 定语从句——五项均为学术写作的直接得分点。其中分号与插入语是中国学生最不熟悉、却最能体现学术语体感的两处。</div></div>
+        <div class="goal"><span class="ic">4️⃣</span><div><b>阅读</b>：建立「常识被方法学拆解」类文章的骨架：广泛直觉 → 经典实验 → 方法拆解 → 替代任务 → 全景评估。这条骨架可迁移到一切「研究工具塑造结论」题材，是雅思阅读社科类文章的高频结构。</div></div>
+        <div class="goal"><span class="ic">5️⃣</span><div><b>思辨</b>：区分三个层次——<b>现象是否存在</b>（微笑普遍被识别）、<b>如何测量</b>（强制选择、摆拍照片）、<b>能推出什么</b>（从肌肉到内心）。把三者混为一谈，是读心理学文章时最常见的误读来源，也是本课第 2、5 题的考点。</div></div>
+
+        <h3 style="color:var(--accent);">📝 考试技巧 · 观点归属与态度题的三个落点</h3>
+        <p style="font-size:15px;"><b>① 先分清「承认什么」与「质疑什么」。</b>本期 Russell 的立场是 did not deny that faces and labels correlate; he argued that the protocol manufactured the agreement。承认的是现象，质疑的是来源。观点归属题最爱把这两半对调做成干扰项：选项说「他认为表情与标签毫无关联」——错，因为那恰是他否认否认的东西。</p>
+        <p style="font-size:15px;"><b>② 年份与人名是定位符，不是答案本身。</b>文中出现 1872 Darwin、1994 Russell、2014 Gendron、2019 Barrett 四组定位符。做题时先按人名回到段落，再看他说了什么；干扰项的典型手法是「把 A 的话安到 B 头上」。1994 年尤其要小心：同一年有批评与回应两篇，卷号相同、期号不同。</p>
+        <p style="font-size:15px;"><b>③ 末段的 hedged 语气就是态度题答案。</b>全文收在 not baseless / yet... / varies / remains a guess。作者既不宣布常识全错，也不夸大它的适用边界。这类「核心成立、简化不成立」的收尾，在雅思阅读里对应的态度是<b>有保留的认可</b>。选 critical、sceptical 或 enthusiastic 之前，先问：作者有没有同时说出「哪些对」与「哪些被夸大」？</p>
+
+        <h3 style="color:var(--accent);">🔗 原始文献与延伸阅读</h3>
+        <p style="font-size:14.5px;color:#4b5563;">Darwin, C., The Expression of the Emotions in Man and Animals (1872) · Ekman, P., Sorenson, E. R. &amp; Friesen, W. V., Pan-cultural Elements in Facial Displays of Emotion, <i>Science</i> 164(3875) (1969) 86–88 · Ekman, P. &amp; Friesen, W. V., Constants Across Cultures in the Face and Emotion, <i>Journal of Personality and Social Psychology</i> 17(2) (1971) 124–129 · Russell, J. A., Is There Universal Recognition of Emotion From Facial Expression? A Review of the Cross-Cultural Studies, <i>Psychological Bulletin</i> 115(1) (1994) 102–141, doi 10.1037/0033-2909.115.1.102 · Ekman, P., Strong Evidence for Universals in Facial Expressions: A Reply to Russell's Mistaken Critique, <i>Psychological Bulletin</i> 115(2) (1994) 268–287, doi 10.1037/0033-2909.115.2.268 · Gendron, M., Roberson, D., van der Vyver, J. M. &amp; Barrett, L. F., Perceptions of Emotion From Facial Expressions Are Not Culturally Universal: Evidence From a Remote Culture, <i>Emotion</i> 14(2) (2014) 251–262, doi 10.1037/a0036052 · Barrett, L. F., Adolphs, R., Marsella, S., Martinez, A. M. &amp; Pollak, S. D., Emotional Expressions Reconsidered: Challenges to Inferring Emotion From Human Facial Movements, <i>Psychological Science in the Public Interest</i> 20(1) (2019) 1–68, doi 10.1177/1529100619832930。<br>本页为英语学习材料，内容为教学用转述与评论，非任何论著的翻译，不构成心理学、医学或法律意见；一切年份、卷期与页码以原始文献为准。</p>
+
+        <button class="print-btn" onclick="window.print()">🖨️ 打印本页 / 导出 PDF</button>
+      </div>
+    </section>
+
+    <footer>Pola News · Advanced English C1–C2 · 2026-12-06 · The Face That Did Not Travel</footer>
+  </main>
+</div>
+
+<div id="tip"></div>
+
+<script>
+/* ---------- Navigation ---------- */
+const sidebar=document.getElementById('sidebar');
+const menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>{sidebar.classList.toggle('open');});
+function go(sec){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(sec).classList.add('active');
+  document.querySelectorAll('nav.sidebar a').forEach(a=>a.classList.remove('active'));
+  const link=document.querySelector('nav.sidebar a[data-sec="'+sec+'"]');
+  if(link)link.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(window.innerWidth<=780)sidebar.classList.remove('open');
+}
+document.querySelectorAll('nav.sidebar a').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.sec);});
+});
+
+/* ---------- Reading progress bar ---------- */
+const prog=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const sc=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  prog.style.width=(sc*100)+'%';
+});
+
+/* ---------- Keyword tooltip ---------- */
+const tip=document.getElementById('tip');
+document.querySelectorAll('.kw').forEach(w=>{
+  w.addEventListener('mouseenter',()=>{
+    tip.innerHTML='<b>'+w.textContent.trim()+'</b><br>'+w.dataset.def;
+    tip.style.display='block';
+    const r=w.getBoundingClientRect();
+    let left=r.left;
+    if(left+330>window.innerWidth)left=window.innerWidth-340;
+    tip.style.left=Math.max(10,left)+'px';
+    tip.style.top=(r.bottom+8)+'px';
+  });
+  w.addEventListener('mouseleave',()=>{tip.style.display='none';});
+});
+
+/* ---------- Speech (Web Speech API, replaced by pre-generated audio) ---------- */
+let voices=[];
+function loadVoices(){voices=window.speechSynthesis.getVoices()||[];}
+loadVoices();
+if(typeof window.speechSynthesis!=='undefined')window.speechSynthesis.onvoiceschanged=loadVoices;
+function pickVoice(){
+  const en=(voices||[]).filter(v=>(v.lang||'').toLowerCase().startsWith('en'));
+  const match=p=>en.find(p);
+  return match(v=>/Samantha|Google US English|Microsoft Aria|Daniel/i.test(v.name))
+      || match(v=>/en-US/i.test(v.lang))
+      || en[0]
+      || null;
+}
+function resetBtn(){
+  document.querySelectorAll('.play-btn,.speak-btn').forEach(b=>{
+    b.classList.remove('playing');
+    b.textContent=b.dataset.icon||'🔊';
+  });
+}
+function stopSpeech(){
+  if(typeof window.speechSynthesis!=='undefined')window.speechSynthesis.cancel();
+  resetBtn();
+}
+function speak(text,btn){
+  stopSpeech();
+  if(typeof window.speechSynthesis==='undefined')return;
+  const u=new SpeechSynthesisUtterance(text);
+  const v=pickVoice(); if(v)u.voice=v;
+  u.rate=0.95; u.pitch=1;
+  u.onend=resetBtn; u.onerror=resetBtn;
+  if(btn){btn.classList.add('playing');btn.textContent='⏸';}
+  window.speechSynthesis.speak(u);
+}
+
+/* ---------- Segment texts (auto-extracted from the reading section) ---------- */
+const segmentTexts=[
+  "Darwin's 1872 account made expression a matter of continuity: if emotions had evolved, their outward signs should survive wherever humans went. Ekman and Friesen took that postulate to the South Fore of New Guinea, a preliterate community with little exposure to Western photographs. Hearing a story, participants chose the matching face; most selections agreed with American judges. Six expressions — happiness, sadness, anger, fear, disgust, surprise — came to be treated as a universal vocabulary.",
+  "Russell (1994) did not deny that faces and labels correlate; he argued that the experimental protocol manufactured the agreement. Forced-choice formats elicit a name from a short list, so an unsure participant still selects something. Photographs were preselected, posed and exaggerated; within-subject designs exposed everyone to every category; story cues supplied the concept being tested. Each feature inflates consistency, and together they can make a spurious universality look like a fact of nature.",
+  "Gendron and colleagues (2014) replaced the list with an open task. Himba participants in northwestern Namibia sorted thirty-six posed photographs into piles of their own making; American participants did the same. Without emotion words, the groups differed: Americans converged on six familiar categories, while the Himba clustered several negative configurations together. Supplying the words nudged both towards the standard taxonomy, yet the difference persisted. Categories, it appeared, were partly furnished by the instrument.",
+  "Barrett and colleagues (2019) surveyed the evidence and reached a hedged conclusion. People do smile when happy and frown when sad more often than chance allows; the common view is not baseless. Yet one facial movement can serve several emotions, and a scowl often signals something other than anger. Communication varies across cultures, situations and individuals. The inference from muscle to mind remains a guess that context sharpens or dissolves."
+];
+document.querySelectorAll('.play-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(segmentTexts[+b.dataset.i],b);
+  });
+});
+document.querySelectorAll('.speak-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(b.dataset.word,b);
+  });
+});
+
+/* ---------- Quiz ---------- */
+const quizData=[
+  {q:"1. According to the passage, what did Ekman and Friesen do among the South Fore?",
+   opts:["They asked participants to name the emotion on freely sorted face piles.","They had listeners choose a face matching an emotion-laden story.","They measured how often people smile in everyday encounters.","They asked whether a scowl always signals anger."],
+   ans:1,
+   fb:"正确。第一段写明 Hearing a story, participants chose the matching face，即听故事后选出相称的照片。A 是金德伦 2014 年的自由分堆任务，属「把后来的方法安到早期研究头上」的典型干扰；C、D 都是文中未做的无中生有。"},
+  {q:"2. Which statement best captures Russell's position in the 1994 review?",
+   opts:["He proved that expressions carry no information at all.","He accepted the universality claim and added new data in its favour.","He denied that faces and emotion labels ever correlate.","He accepted a correlation but argued the method produced the agreement."],
+   ans:3,
+   fb:"正确。第二段用 did not deny that faces and labels correlate; he argued that the experimental protocol manufactured the agreement 精确定位：承认相关、质疑来源。C 与 did not deny 直接相反；B 是埃克曼同年回应的立场，不是罗素的；A 属夸大，全文从未说表情不含信息。这是观点归属题最常见的「对调两半」陷阱。"},
+  {q:"3. Why does the author mention that forced-choice formats elicit a name from a short list?",
+   opts:["To show that a label can be produced even without a clear perception.","To argue that emotion words are learned rather than innate.","To explain why posed photographs were exaggerated.","To prove that American judges were more accurate than the Fore."],
+   ans:0,
+   fb:"正确。紧接着的 so an unsure participant still selects something 就是一句之内的因果解释：列表逼迫选择，没把握的人也得挑一项，于是「一致率」被抬高。B 虽与文章主题相关，却是第三段的任务要说明的，不是这里举例的目的；C 是并列的另一个因素，非本句重点；D 属无中生有。"},
+  {q:"4. In Paragraph 3, the word taxonomy is closest in meaning to —",
+   opts:["a set of photographs","a research protocol","a system of classification","a type of inference"],
+   ans:2,
+   fb:"正确。taxonomy 指分类法／分类体系，the standard taxonomy 即那套流行的六种基本情绪分类。语境线索很强：前文说 Americans converged on six familiar categories，后文说 supplying the words nudged both towards the standard taxonomy——说的都是「分类框架」。A、B、D 虽都是文中出现过的概念（照片、实验程序、推断），却不是该词的含义。"},
+  {q:"5. What did the 2014 study with the Himba suggest about emotion categories?",
+   opts:["That the Himba cannot recognise any expression on a face.","That categories are partly supplied by the words given in the task.","That Americans and the Himba share exactly the same six categories.","That posed photographs should be replaced by real photographs."],
+   ans:1,
+   fb:"正确。第三段末句 Categories, it appeared, were partly furnished by the instrument 是全文关键判断：词表一给，分类就向预设靠拢。A 与原文相反——辛巴受试并非不能识别，只是分类方式不同；C 与 the groups differed 相悖；D 是过度推论，文章没有给出「改用真实照片」这一具体建议。"},
+  {q:"6. Which of the following best expresses the main idea of the passage?",
+   opts:["Facial expressions are a universal language that every culture can read.","Emotion research should abandon the study of facial movements altogether.","A familiar claim survives in part, but the tools used to test it shaped the result.","Himba and American participants classify faces in fundamentally different ways."],
+   ans:2,
+   fb:"正确。全文骨架是「常识 → 经典实验 → 方法拆解 → 替代任务 → 全景评估」，末段 not baseless / yet... / remains a guess 明确定位为「核心成立、简化不成立」。A 是被拆解的常识本身；B 把结论扩大化，2019 年综述并未主张放弃研究；D 只覆盖第三段一个细节，不是全文主旨。"}
+];
+const qb=document.getElementById('quizBox');
+quizData.forEach((item,i)=>{
+  const d=document.createElement('div');d.className='q';
+  let optsHtml=item.opts.map((o,j)=>`<label data-j="${j}"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('');
+  d.innerHTML=`<div class="qt">${item.q}</div><div class="opts">${optsHtml}</div><div class="feedback"></div><button class="check">检查答案 Check</button>`;
+  qb.appendChild(d);
+  const fb=d.querySelector('.feedback');
+  const check=d.querySelector('.check');
+  check.addEventListener('click',()=>{
+    const sel=d.querySelector('input[name="q'+i+'"]:checked');
+    if(!sel){fb.textContent='请先选择一个答案。';fb.style.color='#b45309';return;}
+    const j=+sel.value;
+    d.querySelectorAll('label').forEach(l=>l.classList.remove('correct','wrong'));
+    if(j===item.ans){
+      d.querySelector('label[data-j="'+j+'"]').classList.add('correct');
+      fb.textContent='✅ '+item.fb;fb.style.color='#166534';
+    }else{
+      d.querySelector('label[data-j="'+j+'"]').classList.add('wrong');
+      d.querySelector('label[data-j="'+item.ans+'"]').classList.add('correct');
+      fb.textContent='❌ 正确答案已标绿。'+item.fb;fb.style.color='#991b1b';
+    }
+  });
+});
+</script>
+<!-- 预生成音频播放层 -->
+<script>
+(function(){
+  var origSpeak=null,origCancel=null;
+  try{origSpeak=window.speechSynthesis.speak.bind(window.speechSynthesis);origCancel=window.speechSynthesis.cancel.bind(window.speechSynthesis);}catch(e){}
+  var currentAudio=null;
+  function stopAll(){if(currentAudio){try{currentAudio.pause();}catch(e){}currentAudio=null;}}
+  function resetBtnSafe(){if(typeof resetBtn==='function'){try{resetBtn();}catch(e){}}}
+
+  /* 动态计算音频路径前缀 */
+  var pageName=(window.location.pathname.split('/').pop()||'').toLowerCase();
+  var audioPrefix='';
+  if(pageName && pageName!=='interactive_lesson.html' && pageName!=='index.html'){
+    audioPrefix=pageName.replace('.html','')+'/';
+  }
+
+  function findAudioFile(text){
+    if(typeof segmentTexts!=='undefined'&&segmentTexts){
+      for(var i=0;i<segmentTexts.length;i++){
+        if(segmentTexts[i]===text)return audioPrefix+'seg'+i+'.mp3';
+      }
+    }
+    var wordEls=document.querySelectorAll('[data-word]');
+    for(var j=0;j<wordEls.length;j++){
+      if(wordEls[j].getAttribute('data-word')===text){
+        var safe=text.replace(/[^a-zA-Z0-9]/g,'_');
+        return audioPrefix+'word_'+safe+'.mp3';
+      }
+    }
+    return null;
+  }
+
+  window.speechSynthesis.speak=function(utterance){
+    stopAll();
+    var text=utterance.text||'';
+    var file=findAudioFile(text);
+    if(file){
+      var audio=new Audio(file);
+      audio.onended=function(){
+        currentAudio=null;
+        if(typeof utterance.onend==='function')utterance.onend();
+        resetBtnSafe();
+      };
+      audio.onerror=function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      };
+      currentAudio=audio;
+      audio.play().then(function(){}).catch(function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      });
+    }else{
+      if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+    }
+  };
+  window.speechSynthesis.cancel=function(){
+    stopAll();
+    if(origCancel){origCancel();}
+    resetBtnSafe();
+  };
+})();
+</script>
