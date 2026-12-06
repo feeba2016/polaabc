@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLA NEWS · B2 English — The Rules That Taught the Eye to See</title>
+<style>
+:root{
+  --accent:#1e40af;
+  --accent2:#0f766e;
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --text:#1f2430;
+  --muted:#67707e;
+  --highlight:#dbeafe;
+  --border:#e2e7ee;
+  --soft:#f2f5f9;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;}
+#progress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:1000;transition:width .15s ease;}
+header.topbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;gap:14px;}
+.brand{font-weight:800;font-size:20px;color:var(--accent);letter-spacing:.3px;}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px;}
+.level-badge{margin-left:auto;background:var(--accent);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;letter-spacing:1px;}
+.menu-btn{display:none;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:18px;cursor:pointer;}
+.wrap{display:flex;min-height:calc(100vh - 60px);}
+nav.sidebar{width:240px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;}
+nav.sidebar a{display:flex;align-items:center;gap:10px;padding:11px 14px;margin:4px 0;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:14.5px;transition:.2s;}
+nav.sidebar a .ic{font-size:18px;width:24px;text-align:center;}
+nav.sidebar a:hover{background:var(--soft);}
+nav.sidebar a.active{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(91,33,182,.3);}
+main{flex:1;padding:26px clamp(16px,4vw,48px);max-width:980px;margin:0 auto;}
+section{display:none;animation:fade .35s ease;}
+section.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+h1.title{font-size:30px;margin:0 0 4px;color:var(--accent);}
+.subtitle{color:var(--muted);margin-bottom:18px;font-size:15px;}
+h2.sec{font-size:24px;margin:0 0 16px;color:var(--text);border-left:5px solid var(--accent);padding-left:12px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px rgba(31,36,48,.05);}
+.seg{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--soft);margin-bottom:14px;border:1px solid var(--border);flex-wrap:wrap;}
+.seg .num{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;}
+.seg .body{flex:1;min-width:240px;}
+.seg .role{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.seg p{margin:0;}
+.play-btn{background:var(--accent);color:#fff;border:none;border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(91,33,182,.35);}
+.play-btn.playing{animation:pulse 1s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,33,182,.5);}70%{box-shadow:0 0 0 12px rgba(91,33,182,0);}100%{box-shadow:0 0 0 0 rgba(91,33,182,0);}}
+.kw{background:var(--highlight);padding:1px 5px;border-radius:6px;cursor:pointer;font-weight:600;border-bottom:2px solid var(--accent2);transition:.15s;}
+.kw:hover{background:#d8cff5;}
+#tip{position:fixed;z-index:1200;background:#111827;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;line-height:1.5;}
+#tip b{color:#fbbf24;}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.vocab{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;position:relative;transition:.2s;}
+.vocab:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,36,48,.1);}
+.vocab .word{font-weight:800;font-size:18px;color:var(--accent);}
+.vocab .pos{font-size:12px;color:var(--muted);font-weight:700;margin-left:6px;}
+.vocab .zh{color:#374151;font-size:14px;margin:6px 0;}
+.vocab .ex{font-size:13.5px;color:#4b5563;font-style:italic;border-left:3px solid var(--accent2);padding-left:8px;}
+.speak-btn{position:absolute;top:14px;right:14px;background:var(--accent2);color:#fff;border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px;}
+.speak-btn.playing{animation:pulse 1s infinite;}
+.item{margin-bottom:16px;padding-bottom:16px;border-bottom:1px dashed var(--border);}
+.item:last-child{border-bottom:none;}
+.item h3{margin:0 0 6px;color:var(--accent);font-size:17px;}
+.item .zh{color:var(--muted);font-size:14px;margin-bottom:8px;}
+.item .eg{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px;}
+.practice{margin-top:8px;font-size:14px;color:#374151;}
+.practice input{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-top:5px;font-family:inherit;}
+.q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
+.q .qt{font-weight:700;margin-bottom:10px;}
+.q .opts{display:flex;flex-direction:column;gap:8px;}
+.q label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:.15s;font-size:14.5px;}
+.q label:hover{background:var(--soft);}
+.q label.correct{background:#dcfce7;border-color:#22c55e;color:#166534;font-weight:600;}
+.q label.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+.q .feedback{margin-top:10px;font-size:14px;font-weight:600;min-height:20px;}
+.q .check{margin-top:10px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:600;}
+.ext p{margin:10px 0;font-size:15px;}
+.ext h3{color:var(--accent);font-size:18px;margin-top:18px;}
+.ext ul{padding-left:22px;}
+.ext li{margin:6px 0;}
+.ext blockquote{margin:10px 0;padding:10px 14px;background:var(--soft);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-style:italic;color:#374151;}
+.ext blockquote em{font-style:normal;color:var(--muted);font-size:13.5px;display:block;margin-top:6px;}
+.ext .source{font-size:13px;color:var(--muted);}
+table.facts{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;}
+table.facts th,table.facts td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top;}
+table.facts th{background:var(--soft);color:var(--accent);font-weight:700;white-space:nowrap;}
+.goal{display:flex;gap:10px;align-items:flex-start;margin:8px 0;}
+.goal .ic{font-size:20px;}
+.print-btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(91,33,182,.3);}
+.print-btn:hover{filter:brightness(1.05);}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;}
+@media(max-width:780px){
+  .menu-btn{display:block;}
+  nav.sidebar{position:fixed;left:0;top:60px;height:calc(100vh - 60px);transform:translateX(-100%);transition:.25s;z-index:800;box-shadow:6px 0 24px rgba(0,0,0,.12);}
+  nav.sidebar.open{transform:none;}
+  .seg{flex-wrap:wrap;}
+}
+@media print{
+  header.topbar,.menu-btn,nav.sidebar,#progress,.play-btn,.speak-btn,.print-btn,.check{display:none!important;}
+  body{background:#fff;}
+  main{max-width:100%;padding:0;}
+  section{display:block!important;page-break-inside:avoid;}
+  .card,.vocab,.q{border:1px solid #ccc;box-shadow:none;}
+  .kw{background:#ede9fe;color:#000;}
+  .level-badge{display:none!important;}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="menu">☰</button>
+  <div class="brand">POLA NEWS<small>B2 English Learning · Arts 艺术鉴赏</small></div>
+  <div class="level-badge">B2 · 中高级</div>
+</header>
+
+<div class="wrap">
+  <nav class="sidebar" id="sidebar">
+    <a href="#reading" class="active" data-sec="reading"><span class="ic">📖</span> 全文阅读</a>
+    <a href="#vocab" data-sec="vocab"><span class="ic">🔤</span> 词汇表</a>
+    <a href="#patterns" data-sec="patterns"><span class="ic">💡</span> 句型练习</a>
+    <a href="#grammar" data-sec="grammar"><span class="ic">📐</span> 语法点</a>
+    <a href="#quiz" data-sec="quiz"><span class="ic">✅</span> 练习测验</a>
+    <a href="#ext" data-sec="ext"><span class="ic">🌏</span> 中文知识扩展</a>
+    <a href="#about" data-sec="about"><span class="ic">⭐</span> 关于本课</a>
+  </nav>
+
+  <main>
+    <section id="reading" class="active">
+      <h1 class="title">The Rules That Taught the Eye to See</h1>
+      <p class="subtitle">1401 年，一个金匠输掉了佛罗伦萨洗礼堂铜门的竞赛。他后来没有留下那扇门，却留给世界一套「怎么看」的规则——线性透视｜点高亮词看释义，点 ▶ 听朗读</p>
+
+      <div class="card">
+        <div class="seg">
+          <div class="num">1</div>
+          <div class="body">
+            <div class="role">Paragraph 1 · A Failed Competition 一场失利的竞赛</div>
+            <p>In 1401 Filippo Brunelleschi, a trained goldsmith and sculptor, lost a competition to design the bronze doors of Florence's Baptistery. The commission went to his rival Lorenzo Ghiberti. Brunelleschi turned instead to architecture, and in time built the great dome of the cathedral. Yet the achievement that shaped how later generations saw the world was quieter than a dome. Around 1415 he worked out the rules of linear <span class="kw" data-def="perspective 透视法；视角（形容词 perspectival）。linear perspective 线性透视，用几何规则在平面上表现深度。in perspective 透视地／正确地看待">perspective</span>: a way of drawing a three-dimensional scene on a flat surface so that parallel lines appear to meet at a single point. The rules had probably been known to ancient Greek and Roman artists, but no records survived the Middle Ages, so they had to be <span class="kw" data-def="rediscover 重新发现（re- 再 + discover 发现）。rediscovered 被重新发现。注意不是 invent 发明——本课强调这些规则是失传后被找回，而非凭空创造">rediscovered</span>.</p>
+          </div>
+          <button class="play-btn" data-seg="0" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">2</div>
+          <div class="body">
+            <div class="role">Paragraph 2 · The Mirror Experiment 镜子实验</div>
+            <p>He demonstrated the system with two painted panels, both now lost. Each showed a street or building in Florence. In a famous demonstration, a viewer looked through a small hole in the panel at a mirror held behind it; the reflection and the painted scene lined up so closely that it was hard to tell them apart. The geometry was simple but powerful: every <span class="kw" data-def="orthogonal 正交线；垂直线（Here：向深处延伸的平行线）。ortho- 正／直 + angle 角。与 horizontal 水平的、vertical 垂直的区分">orthogonal</span> — a line running straight away from the viewer — <span class="kw" data-def="converge 汇聚；集中于一点（名词 convergence）。converge at one point 汇聚于一点。反义词 diverge 分开、发散">converges</span> at one <span class="kw" data-def="vanishing point 消失点。vanish 消失（vanilla 无关）+ point 点。平行线在视觉上汇合的那一点，位于地平线上">vanishing point</span> on the <span class="kw" data-def="horizon 地平线（horizontal 水平的同源）。horizon line 地平线／视平线。也引申为「眼界、范围」：broaden one's horizons 开阔眼界">horizon</span> line, and objects shrink as they <span class="kw" data-def="recede 后退；变远（re- 向后 + cede 走，如 precede 先行）。recede into the distance 退入远处。近义词 retreat 撤退">recede</span>. What made the demonstration convincing was not the theory but the experiment: a stranger could stand at the hole and see the trick work.</p>
+          </div>
+          <button class="play-btn" data-seg="1" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">3</div>
+          <div class="body">
+            <div class="role">Paragraph 3 · From Experiment to Rulebook 从实验到规则手册</div>
+            <p>Painters soon began to apply the rules systematically. Masaccio's fresco The Holy Trinity, painted in the church of Santa Maria Novella around 1425, is the earliest surviving example of one-point perspective used throughout a picture. Then in 1435 the humanist Leon Battista Alberti set the rules down in a <span class="kw" data-def="treatise 论著；专题论文（比 essay 更系统、比 paper 更正式）。a treatise on painting 论绘画的专著。同源 treat 论述／对待">treatise</span> called On Painting. He <span class="kw" data-def="dedicate 献（词）；题献（名词 dedication 献词；形容词 dedicated 专注的）。dedicate a book to someone 把书题献给某人。本课指阿尔贝蒂公开承认思想来源">dedicated</span> the book warmly to Brunelleschi, an open acknowledgment of where the ideas came from. Once written down, the method could be taught: a painter no longer had to work it out alone but could learn a repeatable procedure. Within a generation, astonishing realism spread through Italian painting.</p>
+          </div>
+          <button class="play-btn" data-seg="2" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">4</div>
+          <div class="body">
+            <div class="role">Paragraph 4 · A Convention, Not a Truth 是约定，不是真理</div>
+            <p>It is tempting to call perspective the discovery of a truth — as if Brunelleschi simply showed artists how the eye really works. But a system of perspective is a <span class="kw" data-def="convention 约定；惯例（con- 共同 + ven 来，如 convene 集合）。a shared convention 一套共同约定。也指「习俗」，social conventions 社会习俗">convention</span>, an agreed way of translating a three-dimensional world into marks on a surface. It produces a convincing <span class="kw" data-def="illusion 幻觉；错觉（il- 不 + lude 玩弄，如 elude 躲避）。an illusion of depth 深度幻觉。注意与 delusion 妄想区分：illusion 是看得见却不是真的">illusion</span> of depth, and it does so by following rules that a viewer has learned to read. Other traditions built space differently, using several viewpoints rather than one. Neither approach is a mistake; each reflects what a painting is being asked to do. The real legacy was not that painting became truer, but that it became consistent: a shared method that any trained artist could use and any viewer could understand.</p>
+          </div>
+          <button class="play-btn" data-seg="3" aria-label="play">▶</button>
+        </div>
+      </div>
+    </section>
+    <section id="vocab">
+      <h2 class="sec">🔤 词汇表 Core Vocabulary</h2>
+      <p class="subtitle">11 个 B2 核心词，全部出自正文｜点 🔊 听发音，例句均取自课文原句</p>
+      <div class="card vocab-grid">
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="perspective">🔊</button><div class="word">perspective<span class="pos">n.</span></div><div class="zh">透视法；视角。<b>linear perspective</b> 线性透视。in perspective 透视地／正确地看待。形容词 perspectival</div><div class="ex">"It is tempting to call perspective the discovery of a truth"</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="rediscover">🔊</button><div class="word">rediscover<span class="pos">v.</span></div><div class="zh">重新发现（re- 再 + discover）。<b>had to be rediscovered</b> 不得不被重新发现。本课强调「失传后找回」，不是 invent 凭空发明</div><div class="ex">"no records survived the Middle Ages, so they had to be rediscovered."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="orthogonal">🔊</button><div class="word">orthogonal<span class="pos">adj./n.</span></div><div class="zh">正交的；正交线（ortho- 正／直 + angle 角）。<b>every orthogonal</b> 每一条向深处延伸的平行线。对比 horizontal 水平的、vertical 垂直的</div><div class="ex">"every orthogonal — a line running straight away from the viewer — converges at one vanishing point"</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="converge">🔊</button><div class="word">converge<span class="pos">v.</span></div><div class="zh">汇聚；集中于一点（名词 convergence）。<b>converge at one point</b> 汇聚于一点。反义词 diverge 分开、发散</div><div class="ex">"converges at one vanishing point on the horizon line"</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="vanishing point">🔊</button><div class="word">vanishing point<span class="pos">n.</span></div><div class="zh">消失点。vanish 消失 + point 点。平行线在视觉上汇合的那一点，位于地平线上</div><div class="ex">"converges at one vanishing point on the horizon line"</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="horizon">🔊</button><div class="word">horizon<span class="pos">n.</span></div><div class="zh">地平线（horizontal 水平的同源）。<b>horizon line</b> 视平线。引申义「眼界」：broaden one's horizons 开阔眼界</div><div class="ex">"on the horizon line, and objects shrink as they recede."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="recede">🔊</button><div class="word">recede<span class="pos">v.</span></div><div class="zh">后退；变远（re- 向后 + cede 走，如 precede 先行）。<b>recede into the distance</b> 退入远处。近义词 retreat 撤退</div><div class="ex">"objects shrink as they recede."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="treatise">🔊</button><div class="word">treatise<span class="pos">n.</span></div><div class="zh">论著；专题论文（比 essay 系统、比 paper 正式）。<b>a treatise on painting</b> 论绘画的专著。同源 treat 论述／对待</div><div class="ex">"set the rules down in a treatise called On Painting."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="dedicate">🔊</button><div class="word">dedicate<span class="pos">v.</span></div><div class="zh">题献；献（名词 dedication 献词；形容词 dedicated 专注的）。<b>dedicate a book to someone</b> 把书题献给某人。本课指公开承认思想来源</div><div class="ex">"He dedicated the book warmly to Brunelleschi, an open acknowledgment of where the ideas came from."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="convention">🔊</button><div class="word">convention<span class="pos">n.</span></div><div class="zh">约定；惯例（con- 共同 + ven 来，如 convene 集合）。<b>a shared convention</b> 一套共同约定。也指「习俗」social conventions</div><div class="ex">"a system of perspective is a convention, an agreed way of translating a three-dimensional world into marks on a surface."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="illusion">🔊</button><div class="word">illusion<span class="pos">n.</span></div><div class="zh">幻觉；错觉（il- 不 + lude 玩弄，如 elude 躲避）。<b>an illusion of depth</b> 深度幻觉。区别于 delusion 妄想：illusion 看得见却不是真的</div><div class="ex">"It produces a convincing illusion of depth, and it does so by following rules that a viewer has learned to read."</div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--accent);">词族速记 Word Webs</h3>
+        <p class="ext"><b>① 「看」的词族：</b><b>perspective</b> 透视／视角 → prospect 前景 → inspect 检查（in- 向内 + spect 看）→ spectator 观众。spect 词根＝看。<br>
+        <b>② 「汇聚 vs 分散」：</b><b>converge</b>（con- 共同 + verge 转向）／<b>diverge</b>（di- 分开）／convergent 收敛的／divergent 发散的。数学、经济、生物里都常用。<br>
+        <b>③ 「前／后」词根 cede（走）：</b><b>recede</b> 后退（re- 向后）→ precede 先行（pre- 前）→ proceed 继续（pro- 向前）→ secede 退出（se- 分开）。<br>
+        <b>④ 「再」前缀 re-：</b><b>rediscover</b> 重新发现 → rebuild 重建 → recall 回忆 → reverse 颠倒。re- 表「再一次／回到原处」。<br>
+        <b>⑤ 「献」家族：</b><b>dedicate</b> 题献／致力 → <b>dedication</b> 献词／奉献 → dedicated 专注的。dedicate oneself to 献身于。<br>
+        <b>⑥ 「真与假」的错觉：</b><b>illusion</b> 错觉（看得见却不真）／delusion 妄想（信以为真）／hallucination 幻觉（无中生有，多指感官）。三者常被混淆，学术写作要分清。</p>
+      </div>
+    </section>
+    <section id="patterns">
+      <h2 class="sec">💡 句型练习 Key Sentence Patterns</h2>
+      <p class="subtitle">5 个高级句型，全部取自正文原句，语法板块逐一拆解</p>
+      <div class="card">
+        <div class="item">
+          <h3>1. so that 目的／结果状语 · …so that parallel lines appear to meet at a single point.</h3>
+          <div class="zh">结构：<b>主句 + so that + 从句</b>。so that 可表目的（为了）或结果（以至于），这里表结果：画法的效果是让平行线看上去在一点相交。从句用 appear to do（似乎……）而非appear doing，不定式是固定搭配。<b>判别</b>：so that 从句前有逗号多表结果，无逗号常表目的，但要看语义。近义结构：in order that（只表目的）。</div>
+          <div class="eg">Around 1415 he worked out the rules of linear perspective: a way of drawing a three-dimensional scene on a flat surface so that parallel lines appear to meet at a single point.</div>
+          <div class="practice">仿写：把灯调暗，好让屏幕上的字更清楚。
+            <input type="text" placeholder="... so that ..." data-ans="He dimmed the lights so that the words on the screen appeared clearer.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>2. so…that 结果状语 · …lined up so closely that it was hard to tell them apart.</h3>
+          <div class="zh">结构：<b>so + 形容词／副词 + that + 结果从句</b>。so closely that…＝如此吻合，以至于……。closely 是副词修饰动词 lined up。<b>辨析</b>：such + (a) + 形容词 + 名词 + that（such a good view that…）；so + 形容词／副词 + that。本课另一处 so…that 在语法板块出现。<b>写作提示</b>：要强调程度到引发某种结果，这个句型比 very… 有力。</div>
+          <div class="eg">the reflection and the painted scene lined up so closely that it was hard to tell them apart.</div>
+          <div class="practice">仿写：两条线如此接近，几乎看不出区别。
+            <input type="text" placeholder="so close that ..." data-ans="The two lines were so close that it was hard to tell them apart.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>3. 破折号插入的同位语 + 现在分词后置定语 · every orthogonal — a line running straight away… — converges…</h3>
+          <div class="zh">结构：<b>主语 + — 同位语 — + 谓语</b>。两个破折号之间是 every orthogonal 的同位语，解释「正交线是什么」；拿掉插入语，every orthogonal converges 主谓仍完整。同位语内部 <b>a line running straight away from the viewer</b> 用现在分词短语作后置定语，＝a line which runs…。<b>写作提示</b>：学术写作常用破折号插入给术语下定义，既不打断主干，又能就地解释。</div>
+          <div class="eg">every orthogonal — a line running straight away from the viewer — converges at one vanishing point on the horizon line, and objects shrink as they recede.</div>
+          <div class="practice">仿写：透视法——一种在平面上表现深度的方法——改变了绘画。
+            <input type="text" placeholder="... — a way of ... — ..." data-ans="Perspective — a way of showing depth on a flat surface — changed painting.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>4. 过去分词作状语（省略结构）· Once written down, the method could be taught.</h3>
+          <div class="zh">结构：<b>Once + 过去分词 + 主句</b>。Once written down＝Once it was written down（一旦被写下来）。当从句主语与主句主语一致（都是 the method）且含 be 动词时，可省略主语和 be，只留过去分词。<b>要点</b>：分词与主语是被动关系（方法被写下）用过去分词；主动关系用现在分词（Seeing the result, he smiled）。同类的有 When asked…, If given…。</div>
+          <div class="eg">Once written down, the method could be taught: a painter no longer had to work it out alone but could learn a repeatable procedure.</div>
+          <div class="practice">仿写：一旦被解释清楚，这个规则就很简单。
+            <input type="text" placeholder="Once explained, ..." data-ans="Once explained, the rule was simple.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>5. as if 引导方式从句 · …as if Brunelleschi simply showed artists how the eye really works.</h3>
+          <div class="zh">结构：<b>as if + 主语 + 谓语（常虚拟）</b>。as if＝好像，引出一种「表面看似、实际未必」的说法；本句是作者对常见误解的模拟，故用 showed（与现在事实相反的假设语气可更正式地用 were showing）。从句里 <b>how the eye really works</b> 是 how 引导的宾语从句，作 showed 的直接宾语。<b>写作提示</b>：想先摆出一种诱人但你会反驳的看法，用 It is tempting to… as if… 很自然。</div>
+          <div class="eg">It is tempting to call perspective the discovery of a truth — as if Brunelleschi simply showed artists how the eye really works.</div>
+          <div class="practice">仿写：好像答案一直就在那里。
+            <input type="text" placeholder="as if the answer ..." data-ans="as if the answer had been there all along">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="grammar">
+      <h2 class="sec">📐 语法点 Grammar Focus</h2>
+      <p class="subtitle">5 个语法点，例句均取自正文</p>
+      <div class="card">
+        <div class="item">
+          <h3>① so that 与 so…that：目的／结果两种从句</h3>
+          <div class="zh"><b>so that + 从句</b>：so that parallel lines appear to meet（目的／结果均可，靠语义判断）。<b>so + 副词 + that + 从句</b>：lined up so closely that it was hard to tell them apart（结果）。对比 such：<b>such + 名词短语 + that</b>（such a clear rule that everyone understood）。口诀：<b>so 跟形容词／副词，such 跟名词</b>。本课两句刚好示范了 so that 与 so…that 两种写法。</div>
+          <div class="eg">a way of drawing a three-dimensional scene on a flat surface so that parallel lines appear to meet at a single point.</div>
+          <div class="eg" style="margin-top:8px;">the reflection and the painted scene lined up so closely that it was hard to tell them apart.</div>
+        </div>
+
+        <div class="item">
+          <h3>② 现在分词作后置定语：a line running straight away…</h3>
+          <div class="zh">现在分词短语放在名词后作定语，＝定语从句的简化：<b>a line running straight away from the viewer</b> = a line which runs straight away from the viewer。<b>判别</b>：名词与分词是主动关系（线自己延伸）用 -ing；被动关系用过去分词（a book written in Latin = a book which was written…）。注意现在分词作定语表主动／进行，过去分词表被动／完成，这是最常考的对比。</div>
+          <div class="eg">every orthogonal — a line running straight away from the viewer — converges at one vanishing point on the horizon line.</div>
+        </div>
+
+        <div class="item">
+          <h3>③ 过去分词作状语：Once written down, …</h3>
+          <div class="zh"><b>Once written down</b>, the method could be taught = Once the method was written down, …。当状语从句的主语与主句一致、且谓语含 be 时，可省略主语＋be，留下过去分词。因为 method 是「被写下」，所以用过去分词 written；若是主动则用现在分词（<b>Working</b> alone, he made progress）。常见引导词：Once / When / If / Although + 分词。</div>
+          <div class="eg">Once written down, the method could be taught: a painter no longer had to work it out alone but could learn a repeatable procedure.</div>
+        </div>
+
+        <div class="item">
+          <h3>④ as if 方式从句 + how 名词性从句</h3>
+          <div class="zh"><b>as if</b>（＝as though）引导方式状语从句，常带虚拟意味：as if Brunelleschi simply showed artists…（好像他只是向画家展示了……）。句中 <b>how the eye really works</b> 是 how 引导的宾语从句，作 showed 的宾语（show sb sth 结构）。名词性从句三要素：<b>语序用陈述句</b>（不是 how does the eye work），<b>连接词 how 在从句中作方式状语</b>。</div>
+          <div class="eg">It is tempting to call perspective the discovery of a truth — as if Brunelleschi simply showed artists how the eye really works.</div>
+        </div>
+
+        <div class="item">
+          <h3>⑤ 定语从句 + 并列对比 neither…nor 式结构</h3>
+          <div class="zh"><b>rules that a viewer has learned to read</b> 是 that 引导的限定性定语从句，修饰 rules（that 作 read 的宾语，可省略）。句末 <b>Neither approach is a mistake</b>：neither + 单数名词＋单数谓语，表示「两者都不」。呼应上文的 different／rather than one，作者用 neither 明确否定「哪种错了」的二选一思路。<b>防错</b>：Neither approach is…（对）／Neither of the approaches are…（正式写作推荐 is）。</div>
+          <div class="eg">It produces a convincing illusion of depth, and it does so by following rules that a viewer has learned to read.</div>
+          <div class="eg" style="margin-top:8px;">Neither approach is a mistake; each reflects what a painting is being asked to do.</div>
+        </div>
+      </div>
+    </section>
+    <!-- 5. QUIZ -->
+    <section id="quiz">
+      <h2 class="sec">✅ 练习测验 Comprehension Quiz</h2>
+      <div id="quizBox"></div>
+    </section>
+    <section id="ext">
+      <h2 class="sec">🌏 中文知识扩展 Extension</h2>
+      <div class="card ext">
+
+        <h3>一、把故事讲窄：重新发现，不是凭空发明</h3>
+        <p>1401 年，佛罗伦萨洗礼堂铜门设计竞赛，金匠出身的菲利波·布鲁内莱斯基（Filippo Brunelleschi, 1377—1446）输给了对手洛伦佐·吉贝尔蒂（Lorenzo Ghiberti）。他转身去做建筑，后来建成了花之圣母大教堂的巨型穹顶——那是他最著名的成就。但真正影响了后世「怎么看画」的，是另一件更小的事：约 1415 年，他重新整理出了<b>线性透视</b>的规则。</p>
+        <blockquote>It is tempting to call perspective the discovery of a truth — as if Brunelleschi simply showed artists how the eye really works.
+          <em>很容易把透视说成「发现了真相」——仿佛布鲁内莱斯基只是告诉画家眼睛究竟怎么工作。——本课第 4 段</em>
+        </blockquote>
+        <p>为什么叫「重新发现」而不是「发明」？因为古希腊罗马的艺术家很可能已经懂得这些规则，只是相关记载在中世纪失传了，到 15 世纪又被人找回。这个用词差别不是咬文嚼字：它决定了我们如何理解这件事的性质——<b>不是某个人灵光一现，而是一套失传的知识被重新系统化了</b>。</p>
+
+        <h3>二、那块板子上的小孔：一个可复现的实验</h3>
+        <p>布鲁内莱斯基用两块画板来演示，两块今天都已不存。每块板上画着佛罗伦萨的街道或建筑。据同时代人马内蒂（Antonio Manetti）后来的记述，演示的方法是：在画板上钻一个小孔，观众从孔中看镜子里板面的倒影，倒影与真实场景几乎完全重合，难分彼此。</p>
+        <table class="facts">
+          <tr><th>几何要素</th><th>含义</th><th>在画面里起什么作用</th></tr>
+          <tr><td><b>正交线 orthogonal</b></td><td>向画面深处延伸的平行线</td><td>它们的走向把视线引向远处</td></tr>
+          <tr><td><b>消失点 vanishing point</b></td><td>平行线在视觉上汇合的那一点</td><td>所有正交线收束到这里，建立深度</td></tr>
+          <tr><td><b>地平线 horizon line</b></td><td>与观者眼睛等高的水平线</td><td>消失点落在它上面，确定观看高度</td></tr>
+          <tr><td><b>缩小 recession</b></td><td>物体越远画得越小</td><td>让二维平面产生立体纵深</td></tr>
+        </table>
+        <p>关键在最后一句：<b>让演示可信的不是理论，而是实验</b>——一个陌生人站在孔前，自己就能看到「把戏」奏效。这是一种很现代的做法：不靠权威宣布，而靠任何人都能重复的操作来证明。</p>
+
+        <h3>三、从实验到规则手册：知识如何变得可教</h3>
+        <p>马萨乔（Masaccio）在圣母大殿（Santa Maria Novella）约 1425 年画的壁画《圣三位一体》，是现存最早通篇采用单点透视的作品。接着，人文主义者阿尔贝蒂（Leon Battista Alberti）在 1435 年写成《论绘画》（<i>Della pittura</i> / <i>De pictura</i>），第一次把透视规则系统地写下来，并把这本书热情地题献给布鲁内莱斯基——等于公开说明思想从何而来。</p>
+        <p>「写下来」这一步非常重要。口头演示只能一对一地传，写成手册就能被教、被学、被传播。正文的说法是 <b>Once written down, the method could be taught</b>：画家不必再独自摸索，而是能学一套可重复的步骤。于是不到一代人的时间，惊人的写实感就传遍了意大利绘画。<b>知识的可复制性，再一次成了改变世界的关键</b>——这点和昨天补的历史课（古登堡印刷术）遥相呼应。</p>
+
+        <h3>四、中外对照：透视是「约定」，不是「真相」</h3>
+        <p>本课第 4 段落在一个关键判断上：透视是一套<b>约定</b>（convention）——一种把三维世界转译成平面标记的、被共同接受的办法；它制造出令人信服的深度<b>幻觉</b>（illusion），前提是观众已经学会了怎么读这些规则。换句话说，它并不是「眼睛真的这样看」，而是一套有效的表达系统。</p>
+        <p>中国绘画提供了极好的对照。传统山水画与现代城市题材长卷（如《清明上河图》《千里江山图》）常采用<b>散点透视／多点透视</b>：观者的视点可以在画中移动，多个视角并置，而不是锁定在一个消失点上。读这组对照，要守住三点辨析：</p>
+        <ul>
+          <li><b>① 不比「谁更科学／谁更正确」。</b>单点透视与散点透视是两套不同的空间建构办法，各自服务于不同的观看目的；不存在哪一套「更符合真相」。本课作者明确说 <b>Neither approach is a mistake</b>。</li>
+          <li><b>② 比的是「约定」与「目的」。</b>透视之所以有效，是因为画家和观众共享一套读法。两种不同的约定，对应的是「固定视点的一次观看」与「游动的、可展开的观看」，是表达方式之别，不是认知水平高低。</li>
+          <li><b>③ 不把技术史写成文明优劣榜。</b>本课只讨论「一套规则如何被建立、写定、传播」这一共同问题，不对任何国家、民族或绘画传统作优劣评价，也不作跨国排名。</li>
+        </ul>
+
+        <h3>五、把话说窄：本课明确不做的几件事</h3>
+        <ul>
+          <li><b>不把「 re-discovered」说成「发明」。</b>正文用 rediscovered 而非 invented，扩展也据此展开；任何「布鲁内莱斯基第一个发明透视」的读法都违背本课用词。</li>
+          <li><b>不把两块演示画板当成存世作品。</b>史料明确两块画板都已遗失（both now lost），正文与扩展都照此写，不虚构图像细节。</li>
+          <li><b>不渲染个人恩怨。</b>1401 年竞赛失利只作为「转向建筑与透视」的背景陈述，不评价两位当事人的高下。</li>
+          <li><b>不把「深度幻觉」说成欺骗。</b>illusion 在这里指视觉上有效但不等于物理真实的表达效果，是中性术语，不含贬义。</li>
+          <li><b>年份按主流记载写。</b>1401 竞赛、约 1415 整理规则、约 1425 马萨乔壁画、1435 阿尔贝蒂成书、1446 布鲁内莱斯基去世——都取通行记载，正文对约数保留 around / about。</li>
+        </ul>
+
+        <h3>六、参考来源</h3>
+        <p class="source">Encyclopaedia Britannica, "linear perspective", "Filippo Brunelleschi", "On Painting" (Alberti), "What is Holy Trinity by Masaccio known for?", "Florence Cathedral" · 布鲁内莱斯基生平与两块透视画板演示据 15 世纪Antonio Manetti 的记述及后续研究。译文与措辞为提高可读性作了简化，年份按主流记载并保留 around / about 的余地。</p>
+
+      </div>
+    </section>
+    <section id="about">
+      <h2 class="sec">⭐ 关于本课 About This Lesson</h2>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--accent);">本课内容</h3>
+        <p style="margin-top:0;"><b>类别：</b>🎨 艺术鉴赏 Arts　|　<b>级别：</b>B2 中高级　|　<b>主题：</b>布鲁内莱斯基与线性透视——一个输掉铜门竞赛的金匠，如何重新整理出一套失传的「看世界」规则，并通过镜子实验、马萨乔的壁画与阿尔贝蒂的手册，让它成为人人可学的共享方法。</p>
+        <p>我们常把透视说成「发现了真相」，但本课换一个角度：透视是一套约定，一种把三维世界转译成平面标记的、被共同接受的办法。它制造深度幻觉，前提是观众学会读它的规则。中国绘画的散点透视提供了极好的对照——两套不同的空间建构方式，服务不同的观看目的，没有谁更正确。本课借这段故事练一个可迁移的判断：<b>一种表达之所以有效，往往不是因为它更「真」，而是因为一套规则被建立、写定、并被人学会</b>。</p>
+
+        <h3 style="color:var(--accent);">学习目标 Learning Goals</h3>
+        <div class="goal"><span class="ic">🎯</span><div><b>词汇：</b>掌握 11 个 B2 级艺术与几何词汇（perspective · rediscover · orthogonal · converge · vanishing point · horizon · recede · treatise · dedicate · convention · illusion），并分清 illusion / delusion、converge / diverge。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>阅读：</b>读懂约 470 词的艺术史评论文，能追踪「失利 → 重新发现 → 镜子实验 → 写成手册 → 是约定不是真理」这条论证链，并区分 rediscover 与 invent。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>语法：</b>掌握五种结构——so that 与 so…that、现在分词作后置定语、过去分词作状语（Once written down）、as if 方式从句 + how 名词性从句、定语从句 + neither 结构。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>思维：</b>练习一个可迁移的提问：<b>一种表达之所以让人信服，是因为它更接近真相，还是因为一套规则被大家学会了？</b>用在绘画、地图、图表与日常沟通上，答案往往不同。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>对照：</b>通过单点透视与中国散点透视的对照，理解两套空间建构约定服务不同观看目的；守住不比「谁更科学」、不写文明优劣榜、不作跨国排名。</div></div>
+
+        <h3 style="color:var(--accent);">核心句背下来 Core Sentences</h3>
+        <div class="item" style="border-bottom:none;">
+          <div class="eg">1. Around 1415 he worked out the rules of linear perspective: a way of drawing a three-dimensional scene on a flat surface so that parallel lines appear to meet at a single point.</div>
+          <div class="eg" style="margin-top:8px;">2. the reflection and the painted scene lined up so closely that it was hard to tell them apart.</div>
+          <div class="eg" style="margin-top:8px;">3. Once written down, the method could be taught.</div>
+          <div class="eg" style="margin-top:8px;">4. But a system of perspective is a convention, an agreed way of translating a three-dimensional world into marks on a surface.</div>
+          <div class="eg" style="margin-top:8px;">5. Neither approach is a mistake; each reflects what a painting is being asked to do.</div>
+        </div>
+
+        <button class="print-btn" onclick="window.print()">🖨️ 打印本页 Print</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>POLA NEWS · B2 English Learning · 2026-12-04 · 艺术鉴赏 Arts｜教眼睛看画的规则：布鲁内莱斯基与线性透视</footer>
+
+<div id="tip"></div>
+<script>
+/* ---------- Sidebar ---------- */
+const sidebar=document.getElementById('sidebar');
+const menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.querySelectorAll('nav.sidebar a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const sec=a.dataset.sec;
+    document.querySelectorAll('nav.sidebar a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(sec).classList.add('active');
+    sidebar.classList.remove('open');
+    stopSpeech();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---------- Progress bar ---------- */
+const prog=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const sc=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  prog.style.width=(sc*100)+'%';
+});
+
+/* ---------- Tooltip ---------- */
+const tip=document.getElementById('tip');
+document.querySelectorAll('.kw').forEach(w=>{
+  w.addEventListener('click',e=>{
+    e.stopPropagation();
+    tip.innerHTML='<b>'+(w.textContent)+'</b><br>'+(w.dataset.def||'');
+    tip.style.display='block';
+    const r=w.getBoundingClientRect();
+    let top=r.bottom+8, left=r.left;
+    if(left+280>window.innerWidth)left=window.innerWidth-290;
+    tip.style.top=top+'px';tip.style.left=left+'px';
+  });
+});
+document.addEventListener('click',()=>{tip.style.display='none';});
+
+/* ---------- Pattern practice check ---------- */
+document.querySelectorAll('.practice input').forEach(inp=>{
+  inp.addEventListener('blur',()=>{
+    const v=(inp.value||'').trim();
+    const key=(inp.dataset.ans||'').trim();
+    if(!v){inp.style.borderColor='';return;}
+    const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+    inp.style.borderColor=(norm(v)===norm(key))?'#22c55e':'#ef4444';
+  });
+});
+
+/* ---------- Web Speech API ---------- */
+let voices=[];
+function loadVoices(){voices=window.speechSynthesis.getVoices()||[];}
+if('speechSynthesis' in window){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged=loadVoices;
+}
+function pickVoice(){
+  const en=(voices||[]).filter(v=>(v.lang||'').toLowerCase().startsWith('en'));
+  if(!en.length)return null;
+  const match=p=>en.find(p);
+  let v=match(v=>/enhanced/i.test(v.name)&&/(female|woman)/i.test(v.name)); if(v)return v;
+  v=match(v=>/samantha/i.test(v.name)); if(v)return v;
+  v=match(v=>/zira/i.test(v.name)); if(v)return v;
+  v=match(v=>/karen/i.test(v.name)); if(v)return v;
+  v=match(v=>/(female|woman)/i.test(v.name)); if(v)return v;
+  return en[0];
+}
+let activeBtn=null;
+function resetBtn(){
+  if(activeBtn){activeBtn.textContent=activeBtn.dataset.icon||'▶';activeBtn.classList.remove('playing');activeBtn=null;}
+}
+function stopSpeech(){
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  resetBtn();
+}
+function speak(text,btn){
+  if(!('speechSynthesis' in window)){alert('您的浏览器不支持语音朗读，请使用 Chrome / Edge / Safari。');return;}
+  window.speechSynthesis.cancel();
+  resetBtn();
+  const u=new SpeechSynthesisUtterance(text);
+  const v=pickVoice(); if(v)u.voice=v;
+  u.lang='en-US';
+  u.rate=0.92; u.pitch=1.0;
+  u.onend=resetBtn;
+  u.onerror=resetBtn;
+  if(btn){btn.textContent='⏸';btn.classList.add('playing');activeBtn=btn;}
+  window.speechSynthesis.speak(u);
+}
+const segmentTexts=["In 1401 Filippo Brunelleschi, a trained goldsmith and sculptor, lost a competition to design the bronze doors of Florence's Baptistery. The commission went to his rival Lorenzo Ghiberti. Brunelleschi turned instead to architecture, and in time built the great dome of the cathedral. Yet the achievement that shaped how later generations saw the world was quieter than a dome. Around 1415 he worked out the rules of linear perspective: a way of drawing a three-dimensional scene on a flat surface so that parallel lines appear to meet at a single point. The rules had probably been known to ancient Greek and Roman artists, but no records survived the Middle Ages, so they had to be rediscovered.", "He demonstrated the system with two painted panels, both now lost. Each showed a street or building in Florence. In a famous demonstration, a viewer looked through a small hole in the panel at a mirror held behind it; the reflection and the painted scene lined up so closely that it was hard to tell them apart. The geometry was simple but powerful: every orthogonal — a line running straight away from the viewer — converges at one vanishing point on the horizon line, and objects shrink as they recede. What made the demonstration convincing was not the theory but the experiment: a stranger could stand at the hole and see the trick work.", "Painters soon began to apply the rules systematically. Masaccio's fresco The Holy Trinity, painted in the church of Santa Maria Novella around 1425, is the earliest surviving example of one-point perspective used throughout a picture. Then in 1435 the humanist Leon Battista Alberti set the rules down in a treatise called On Painting. He dedicated the book warmly to Brunelleschi, an open acknowledgment of where the ideas came from. Once written down, the method could be taught: a painter no longer had to work it out alone but could learn a repeatable procedure. Within a generation, astonishing realism spread through Italian painting.", "It is tempting to call perspective the discovery of a truth — as if Brunelleschi simply showed artists how the eye really works. But a system of perspective is a convention, an agreed way of translating a three-dimensional world into marks on a surface. It produces a convincing illusion of depth, and it does so by following rules that a viewer has learned to read. Other traditions built space differently, using several viewpoints rather than one. Neither approach is a mistake; each reflects what a painting is being asked to do. The real legacy was not that painting became truer, but that it became consistent: a shared method that any trained artist could use and any viewer could understand."];
+document.querySelectorAll('.play-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(segmentTexts[+b.dataset.seg],b);
+  });
+});
+document.querySelectorAll('.speak-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(b.dataset.word,b);
+  });
+});
+
+/* ---------- Quiz ---------- */
+const quizData=[
+  {q:"Why do we say Brunelleschi rediscovered perspective rather than invented it? 为什么说他「重新发现」而非「发明」透视？",
+   opts:["Because he copied it from Ghiberti 因为他抄了吉贝尔蒂的（未说）","Because the rules had probably been known in antiquity but were lost 因为这些规则古代可能已知、后来失传了","Because he never actually used it 因为他其实没用过（与文意相反）","Because painting was already realistic 因为绘画早就写实了（无关）"],
+   ans:1,
+   fb:"正确！第 1 段：The rules had probably been known to ancient Greek and Roman artists, but no records survived the Middle Ages, so they had to be rediscovered."},
+  {q:"What made the mirror demonstration convincing? 镜子演示为什么有说服力？",
+   opts:["It used expensive materials 因为用了昂贵材料（未说）","Only experts could understand it 只有专家能懂（恰好相反）","A stranger could stand at the hole and see the trick work 陌生人站在孔前就能看到把戏奏效","It was described in a treatise 因为它写在论著里（那是后来阿尔贝蒂做的）"],
+   ans:2,
+   fb:"正确！第 2 段：What made the demonstration convincing was not the theory but the experiment: a stranger could stand at the hole and see the trick work."},
+  {q:"Where does the vanishing point lie? 消失点在哪里？",
+   opts:["On the horizon line 在地平线上","At the centre of the frame 在画面正中（未说）","At the top of the painting 在画的最上方（未说）","Where the artist stands 在画家所站之处（未说）"],
+   ans:0,
+   fb:"正确！第 2 段：every orthogonal ... converges at one vanishing point on the horizon line."},
+  {q:"What did Alberti's 1435 book do? 阿尔贝蒂 1435 年的书做了什么？",
+   opts:["It denied Brunelleschi's contribution 它否认了布鲁内莱斯基的贡献（恰好相反）","It invented a new style of painting 它发明了一种新画风（未说）","It set the rules down so the method could be taught 它把规则写下来，使这套方法可以被教","It was the first painting using perspective 它是第一幅用透视的画（那是马萨乔的壁画）"],
+   ans:2,
+   fb:"正确！第 3 段：Alberti set the rules down in a treatise called On Painting ... Once written down, the method could be taught."},
+  {q:"What does the writer say a system of perspective is? 作者说透视系统是什么？",
+   opts:["A truth about how the eye works 关于眼睛如何工作的真相（作者明确反对）","A convention — an agreed way of translating 3D into marks on a surface 一种约定——把三维转译成平面标记的共识办法","A mistake later corrected 一个后来被纠正的错误（未说）","A purely mathematical proof 一个纯数学证明（未说）"],
+   ans:1,
+   fb:"正确！第 4 段：a system of perspective is a convention, an agreed way of translating a three-dimensional world into marks on a surface."},
+  {q:"What is the writer's attitude to different ways of building space? 作者对不同的空间建构方式持什么态度？",
+   opts:["One way is clearly better 某一种明显更好（作者明确反对）","Only one-point perspective is valid 只有单点透视有效（与文意相反）","The question cannot be discussed 这个问题不能讨论（恰好相反）","Neither approach is a mistake; each reflects a purpose 两种都不算错，各自反映一种目的"],
+   ans:3,
+   fb:"正确！第 4 段：Neither approach is a mistake; each reflects what a painting is being asked to do. 作者把透视理解为服务目的的约定，而非唯一真相。"}
+];
+const qb=document.getElementById('quizBox');
+quizData.forEach((item,i)=>{
+  const d=document.createElement('div');d.className='q';
+  let optsHtml=item.opts.map((o,j)=>`<label data-j="${j}"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('');
+  d.innerHTML=`<div class="qt">${i+1}. ${item.q}</div><div class="opts">${optsHtml}</div><div class="feedback"></div><button class="check">检查答案 Check</button>`;
+  qb.appendChild(d);
+  const fb=d.querySelector('.feedback');
+  const check=d.querySelector('.check');
+  check.addEventListener('click',()=>{
+    const sel=d.querySelector('input[name="q'+i+'"]:checked');
+    if(!sel){fb.textContent='请先选择一个答案。';fb.style.color='#b91c1c';return;}
+    const j=+sel.value;
+    d.querySelectorAll('label').forEach(l=>l.classList.remove('correct','wrong'));
+    if(j===item.ans){
+      d.querySelector('label[data-j="'+j+'"]').classList.add('correct');
+      fb.innerHTML='✅ '+item.fb;fb.style.color='#166534';
+    }else{
+      d.querySelector('label[data-j="'+j+'"]').classList.add('wrong');
+      d.querySelector('label[data-j="'+item.ans+'"]').classList.add('correct');
+      fb.innerHTML='❌ 正确答案已标绿。'+item.fb;fb.style.color='#991b1b';
+    }
+  });
+});
+</script>
+<!-- 预生成音频播放层 -->
+<script>
+(function(){
+  var origSpeak=null,origCancel=null;
+  try{origSpeak=window.speechSynthesis.speak.bind(window.speechSynthesis);origCancel=window.speechSynthesis.cancel.bind(window.speechSynthesis);}catch(e){}
+  var currentAudio=null;
+  function stopAll(){if(currentAudio){try{currentAudio.pause();}catch(e){}currentAudio=null;}}
+  function resetBtnSafe(){if(typeof resetBtn==='function'){try{resetBtn();}catch(e){}}}
+
+  /* 动态计算音频路径前缀 */
+  var pageName=(window.location.pathname.split('/').pop()||'').toLowerCase();
+  var audioPrefix='';
+  if(pageName && pageName!=='interactive_lesson.html' && pageName!=='index.html'){
+    audioPrefix=pageName.replace('.html','')+'/';
+  }
+
+  function findAudioFile(text){
+    if(typeof segmentTexts!=='undefined'&&segmentTexts){
+      for(var i=0;i<segmentTexts.length;i++){
+        if(segmentTexts[i]===text)return audioPrefix+'seg'+i+'.mp3';
+      }
+    }
+    var wordEls=document.querySelectorAll('[data-word]');
+    for(var j=0;j<wordEls.length;j++){
+      if(wordEls[j].getAttribute('data-word')===text){
+        var safe=text.replace(/[^a-zA-Z0-9]/g,'_');
+        return audioPrefix+'word_'+safe+'.mp3';
+      }
+    }
+    return null;
+  }
+
+  window.speechSynthesis.speak=function(utterance){
+    stopAll();
+    var text=utterance.text||'';
+    var file=findAudioFile(text);
+    if(file){
+      var audio=new Audio(file);
+      audio.onended=function(){
+        currentAudio=null;
+        if(typeof utterance.onend==='function')utterance.onend();
+        resetBtnSafe();
+      };
+      audio.onerror=function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      };
+      currentAudio=audio;
+      audio.play().then(function(){}).catch(function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      });
+    }else{
+      if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+    }
+  };
+  window.speechSynthesis.cancel=function(){
+    stopAll();
+    if(origCancel){origCancel();}
+    resetBtnSafe();
+  };
+})();
+</script>
+
+</body>
+</html>

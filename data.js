@@ -8765,6 +8765,140 @@ const EPISODES = [
   },
   {
     "level": "B2",
+    "date": "2026-12-04",
+    "title": "The Rules That Taught the Eye to See",
+    "category": "general",
+    "emoji": "🎓",
+    "desc": "B2 高中大学英语",
+    "slug": "2026-12-04-the-rules-that-taught-the-eye-to-see",
+    "url": "lessons/b2/2026-12-04-the-rules-that-taught-the-eye-to-see.html",
+    "vocab": [
+      {
+        "word": "perspective",
+        "zh": "透视法；视角。<b>linear perspective</b> 线性透视。in perspective 透视地／正确地看待。形容词 perspectival",
+        "ex": "\"It is tempting to call perspective the discovery of a truth\""
+      },
+      {
+        "word": "rediscover",
+        "zh": "重新发现（re- 再 + discover）。<b>had to be rediscovered</b> 不得不被重新发现。本课强调「失传后找回」，不是 invent 凭空发明",
+        "ex": "\"no records survived the Middle Ages, so they had to be rediscovered.\""
+      },
+      {
+        "word": "orthogonal",
+        "zh": "正交的；正交线（ortho- 正／直 + angle 角）。<b>every orthogonal</b> 每一条向深处延伸的平行线。对比 horizontal 水平的、vertical 垂直的",
+        "ex": "\"every orthogonal — a line running straight away from the viewer — converges at one vanishing point\""
+      },
+      {
+        "word": "converge",
+        "zh": "汇聚；集中于一点（名词 convergence）。<b>converge at one point</b> 汇聚于一点。反义词 diverge 分开、发散",
+        "ex": "\"converges at one vanishing point on the horizon line\""
+      },
+      {
+        "word": "vanishing point",
+        "zh": "消失点。vanish 消失 + point 点。平行线在视觉上汇合的那一点，位于地平线上",
+        "ex": "\"converges at one vanishing point on the horizon line\""
+      },
+      {
+        "word": "horizon",
+        "zh": "地平线（horizontal 水平的同源）。<b>horizon line</b> 视平线。引申义「眼界」：broaden one's horizons 开阔眼界",
+        "ex": "\"on the horizon line, and objects shrink as they recede.\""
+      },
+      {
+        "word": "recede",
+        "zh": "后退；变远（re- 向后 + cede 走，如 precede 先行）。<b>recede into the distance</b> 退入远处。近义词 retreat 撤退",
+        "ex": "\"objects shrink as they recede.\""
+      },
+      {
+        "word": "treatise",
+        "zh": "论著；专题论文（比 essay 系统、比 paper 正式）。<b>a treatise on painting</b> 论绘画的专著。同源 treat 论述／对待",
+        "ex": "\"set the rules down in a treatise called On Painting.\""
+      },
+      {
+        "word": "dedicate",
+        "zh": "题献；献（名词 dedication 献词；形容词 dedicated 专注的）。<b>dedicate a book to someone</b> 把书题献给某人。本课指公开承认思想来源",
+        "ex": "\"He dedicated the book warmly to Brunelleschi, an open acknowledgment of where the ideas came from.\""
+      },
+      {
+        "word": "convention",
+        "zh": "约定；惯例（con- 共同 + ven 来，如 convene 集合）。<b>a shared convention</b> 一套共同约定。也指「习俗」social conventions",
+        "ex": "\"a system of perspective is a convention, an agreed way of translating a three-dimensional world into marks on a surface.\""
+      },
+      {
+        "word": "illusion",
+        "zh": "幻觉；错觉（il- 不 + lude 玩弄，如 elude 躲避）。<b>an illusion of depth</b> 深度幻觉。区别于 delusion 妄想：illusion 看得见却不是真的",
+        "ex": "\"It produces a convincing illusion of depth, and it does so by following rules that a viewer has learned to read.\""
+      }
+    ]
+  },
+  {
+    "level": "B2",
+    "date": "2026-12-05",
+    "title": "The Book That Pretended to Be Old",
+    "category": "general",
+    "emoji": "🎓",
+    "desc": "B2 高中大学英语",
+    "slug": "2026-12-05-the-book-that-pretended-to-be-old",
+    "url": "lessons/b2/2026-12-05-the-book-that-pretended-to-be-old.html",
+    "vocab": [
+      {
+        "word": "manuscript",
+        "zh": "手稿；手抄本。manu-（手）+ script（写）。<b>look like a manuscript</b> 看起来像手抄本。同族：scribe 抄写员、transcribe 抄写",
+        "ex": "\"a book was finished that looked exactly like a manuscript.\""
+      },
+      {
+        "word": "novelty",
+        "zh": "新奇；新奇之物（novel 新的 + -ty）。<b>the novelty of the machine</b> 机器的新奇之处。novel 作名词是「小说」",
+        "ex": "\"Its maker, Johannes Gutenberg, had every reason to hide his novelty.\""
+      },
+      {
+        "word": "credible",
+        "zh": "可信的；说得通的（名词 credibility 可信度）。<b>The credible account is subtler.</b> 可信的说法更微妙。credit A with B 把 B 归功于 A",
+        "ex": "\"The credible account is subtler.\""
+      },
+      {
+        "word": "press",
+        "zh": "压榨机；印刷机；按压。<b>wine presses</b> 葡萄酒压榨机。印刷机由压榨机改造而来——挪作新用，不是从零发明",
+        "ex": "\"wine, oil and cheese presses stood in every workshop.\""
+      },
+      {
+        "word": "combine",
+        "zh": "组合；结合（名词 combination）。<b>combine A with B</b> 把 A 与 B 结合。本课核心动词：把已有部件组合成可用系统",
+        "ex": "\"What Gutenberg did was to combine these available parts into one working system.\""
+      },
+      {
+        "word": "achievement",
+        "zh": "成就；完成（动词 achieve）。<b>The achievement lay in...</b> 成就在于……。lie in 后接名词或动名词，学术写作高频",
+        "ex": "\"The achievement lay in making them work together, repeatedly, at speed.\""
+      },
+      {
+        "word": "foreclose",
+        "zh": "取消抵押品赎回权；没收。<b>foreclose on the loans</b> 因贷款违约收回抵押。Fust 据此拿走印刷所，交给女婿",
+        "ex": "\"Fust foreclosed on the loans, took the workshop and handed it to his son-in-law.\""
+      },
+      {
+        "word": "adopt",
+        "zh": "采用；采纳（名词 adoption）。<b>was adopted</b> 被采用。注意 adopt（采纳）与 adapt（改造）拼写相近、意思不同",
+        "ex": "\"The technique was adopted wherever a press and a trained craftsman could be found.\""
+      },
+      {
+        "word": "reproducible",
+        "zh": "可复制的（re- 再 + produce 生产 + -ible 可……的）。<b>a reproducible process</b> 可复制的流程。同族：reproduce、reproduction",
+        "ex": "\"a way of making books became reproducible.\""
+      },
+      {
+        "word": "craftsman",
+        "zh": "工匠；手艺人（craft 手艺 + -man，复数 craftsmen）。<b>trained craftsmen</b> 受过训练的工匠。近义词 artisan 更强调艺术性",
+        "ex": "\"the press could be moved to another city with its craftsmen.\""
+      },
+      {
+        "word": "commodity",
+        "zh": "商品；日用品（commodify 使商品化）。<b>a commodity that could be made faster and cheaper</b> 能做得更快更便宜的商品。经济学里也指大宗商品",
+        "ex": "\"a commodity that could be made faster and cheaper, and therefore read by far more people.\""
+      }
+    ]
+  },
+  {
+    "level": "B2",
     "date": "2026-12-06",
     "title": "The World Nobody Would Choose",
     "category": "general",

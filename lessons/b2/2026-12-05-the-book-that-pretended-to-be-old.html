@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLA NEWS · B2 English — The Book That Pretended to Be Old</title>
+<style>
+:root{
+  --accent:#a16207;
+  --accent2:#0f766e;
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --text:#1f2430;
+  --muted:#67707e;
+  --highlight:#fef3c7;
+  --border:#e2e7ee;
+  --soft:#f2f5f9;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;}
+#progress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:1000;transition:width .15s ease;}
+header.topbar{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:14px 22px;display:flex;align-items:center;gap:14px;}
+.brand{font-weight:800;font-size:20px;color:var(--accent);letter-spacing:.3px;}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px;}
+.level-badge{margin-left:auto;background:var(--accent);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;letter-spacing:1px;}
+.menu-btn{display:none;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-size:18px;cursor:pointer;}
+.wrap{display:flex;min-height:calc(100vh - 60px);}
+nav.sidebar{width:240px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;}
+nav.sidebar a{display:flex;align-items:center;gap:10px;padding:11px 14px;margin:4px 0;border-radius:12px;color:var(--text);text-decoration:none;font-weight:600;font-size:14.5px;transition:.2s;}
+nav.sidebar a .ic{font-size:18px;width:24px;text-align:center;}
+nav.sidebar a:hover{background:var(--soft);}
+nav.sidebar a.active{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(91,33,182,.3);}
+main{flex:1;padding:26px clamp(16px,4vw,48px);max-width:980px;margin:0 auto;}
+section{display:none;animation:fade .35s ease;}
+section.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+h1.title{font-size:30px;margin:0 0 4px;color:var(--accent);}
+.subtitle{color:var(--muted);margin-bottom:18px;font-size:15px;}
+h2.sec{font-size:24px;margin:0 0 16px;color:var(--text);border-left:5px solid var(--accent);padding-left:12px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 4px 18px rgba(31,36,48,.05);}
+.seg{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--soft);margin-bottom:14px;border:1px solid var(--border);flex-wrap:wrap;}
+.seg .num{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;}
+.seg .body{flex:1;min-width:240px;}
+.seg .role{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.seg p{margin:0;}
+.play-btn{background:var(--accent);color:#fff;border:none;border-radius:50%;width:42px;height:42px;font-size:17px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(91,33,182,.35);}
+.play-btn.playing{animation:pulse 1s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,33,182,.5);}70%{box-shadow:0 0 0 12px rgba(91,33,182,0);}100%{box-shadow:0 0 0 0 rgba(91,33,182,0);}}
+.kw{background:var(--highlight);padding:1px 5px;border-radius:6px;cursor:pointer;font-weight:600;border-bottom:2px solid var(--accent2);transition:.15s;}
+.kw:hover{background:#d8cff5;}
+#tip{position:fixed;z-index:1200;background:#111827;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;line-height:1.5;}
+#tip b{color:#fbbf24;}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.vocab{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;position:relative;transition:.2s;}
+.vocab:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,36,48,.1);}
+.vocab .word{font-weight:800;font-size:18px;color:var(--accent);}
+.vocab .pos{font-size:12px;color:var(--muted);font-weight:700;margin-left:6px;}
+.vocab .zh{color:#374151;font-size:14px;margin:6px 0;}
+.vocab .ex{font-size:13.5px;color:#4b5563;font-style:italic;border-left:3px solid var(--accent2);padding-left:8px;}
+.speak-btn{position:absolute;top:14px;right:14px;background:var(--accent2);color:#fff;border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px;}
+.speak-btn.playing{animation:pulse 1s infinite;}
+.item{margin-bottom:16px;padding-bottom:16px;border-bottom:1px dashed var(--border);}
+.item:last-child{border-bottom:none;}
+.item h3{margin:0 0 6px;color:var(--accent);font-size:17px;}
+.item .zh{color:var(--muted);font-size:14px;margin-bottom:8px;}
+.item .eg{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px;}
+.practice{margin-top:8px;font-size:14px;color:#374151;}
+.practice input{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-top:5px;font-family:inherit;}
+.q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
+.q .qt{font-weight:700;margin-bottom:10px;}
+.q .opts{display:flex;flex-direction:column;gap:8px;}
+.q label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:.15s;font-size:14.5px;}
+.q label:hover{background:var(--soft);}
+.q label.correct{background:#dcfce7;border-color:#22c55e;color:#166534;font-weight:600;}
+.q label.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b;}
+.q .feedback{margin-top:10px;font-size:14px;font-weight:600;min-height:20px;}
+.q .check{margin-top:10px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:600;}
+.ext p{margin:10px 0;font-size:15px;}
+.ext h3{color:var(--accent);font-size:18px;margin-top:18px;}
+.ext ul{padding-left:22px;}
+.ext li{margin:6px 0;}
+.ext blockquote{margin:10px 0;padding:10px 14px;background:var(--soft);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-style:italic;color:#374151;}
+.ext blockquote em{font-style:normal;color:var(--muted);font-size:13.5px;display:block;margin-top:6px;}
+.ext .source{font-size:13px;color:var(--muted);}
+table.facts{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;}
+table.facts th,table.facts td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top;}
+table.facts th{background:var(--soft);color:var(--accent);font-weight:700;white-space:nowrap;}
+.goal{display:flex;gap:10px;align-items:flex-start;margin:8px 0;}
+.goal .ic{font-size:20px;}
+.print-btn{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(91,33,182,.3);}
+.print-btn:hover{filter:brightness(1.05);}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;}
+@media(max-width:780px){
+  .menu-btn{display:block;}
+  nav.sidebar{position:fixed;left:0;top:60px;height:calc(100vh - 60px);transform:translateX(-100%);transition:.25s;z-index:800;box-shadow:6px 0 24px rgba(0,0,0,.12);}
+  nav.sidebar.open{transform:none;}
+  .seg{flex-wrap:wrap;}
+}
+@media print{
+  header.topbar,.menu-btn,nav.sidebar,#progress,.play-btn,.speak-btn,.print-btn,.check{display:none!important;}
+  body{background:#fff;}
+  main{max-width:100%;padding:0;}
+  section{display:block!important;page-break-inside:avoid;}
+  .card,.vocab,.q{border:1px solid #ccc;box-shadow:none;}
+  .kw{background:#ede9fe;color:#000;}
+  .level-badge{display:none!important;}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="menu">☰</button>
+  <div class="brand">POLA NEWS<small>B2 English Learning · History 历史事件</small></div>
+  <div class="level-badge">B2 · 中高级</div>
+</header>
+
+<div class="wrap">
+  <nav class="sidebar" id="sidebar">
+    <a href="#reading" class="active" data-sec="reading"><span class="ic">📖</span> 全文阅读</a>
+    <a href="#vocab" data-sec="vocab"><span class="ic">🔤</span> 词汇表</a>
+    <a href="#patterns" data-sec="patterns"><span class="ic">💡</span> 句型练习</a>
+    <a href="#grammar" data-sec="grammar"><span class="ic">📐</span> 语法点</a>
+    <a href="#quiz" data-sec="quiz"><span class="ic">✅</span> 练习测验</a>
+    <a href="#ext" data-sec="ext"><span class="ic">🌏</span> 中文知识扩展</a>
+    <a href="#about" data-sec="about"><span class="ic">⭐</span> 关于本课</a>
+  </nav>
+
+  <main>
+    <section id="reading" class="active">
+      <h1 class="title">The Book That Pretended to Be Old</h1>
+      <p class="subtitle">1455 年，一本看起来和手抄本一模一样的《四十二行圣经》在美因茨印成。它其实是机器造的——但它的制造者刻意让它像旧的｜点高亮词看释义，点 ▶ 听朗读</p>
+
+      <div class="card">
+        <div class="seg">
+          <div class="num">1</div>
+          <div class="body">
+            <div class="role">Paragraph 1 · A Familiar-Looking Book 一本看着眼熟的书</div>
+            <p>In 1455, in the German city of Mainz, a book was finished that looked exactly like a <span class="kw" data-def="manuscript 手稿；手抄本（manu- 手 + script 写）。a manuscript 一本手写书。动词 transcribe 抄写、名词 scribe 抄写员同源">manuscript</span>. It had no title page, no page numbers, and nothing to announce that anything was new. A buyer could easily have taken it for the work of a copyist. Yet every letter had been pressed onto paper by a machine. The book was the Forty-two-Line Bible, and the strange thing is not that it was printed but that it was made to look unprinted. Its maker, Johannes Gutenberg, had every reason to hide his <span class="kw" data-def="novelty 新奇；新颖之物（novel 新的 + -ty 名词后缀）。the novelty of the machine 这台机器的新奇之处。注意 novel 也可作名词「小说」">novelty</span>. Readers of the day trusted the hand-copied page; a book that imitated one asked fewer questions.</p>
+          </div>
+          <button class="play-btn" data-seg="0" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">2</div>
+          <div class="body">
+            <div class="role">Paragraph 2 · A System, Not an Invention 是系统，不是发明</div>
+            <p>The usual story credits Gutenberg with inventing printing. The <span class="kw" data-def="credible 可信的；说得通的（名词 credibility 可信度）。The usual story credits... 常规说法把功绩归于……。credit A with B 把 B 归功于 A">credible</span> account is subtler. Movable type and paper had existed in Asia for centuries; in Europe, woodblock printing and metalwork were already familiar, and wine, oil and cheese <span class="kw" data-def="press 压榨机；印刷机（动词 press 按压）。wine press 葡萄酒压榨机。印刷机press 由压榨机改造而来——不是从零发明，而是把现成机器挪作新用">presses</span> stood in every workshop. What Gutenberg did was to <span class="kw" data-def="combine 组合；结合（名词 combination 组合）。combine A with B 把 A 与 B 结合。本课核心动词：他的贡献是把已有的东西组合成一个可用系统">combine</span> these available parts into one working system: a lead-tin-antimony alloy that melted quickly, an oil-based ink that stuck to metal, and a screw press that applied even pressure. None of the parts was wholly new. The <span class="kw" data-def="achievement 成就；完成（动词 achieve 实现）。The achievement lay in... 成就在于……。lie in 在于，后接名词或动名词，学术写作高频搭配">achievement</span> lay in making them work together, repeatedly, at speed.</p>
+          </div>
+          <button class="play-btn" data-seg="1" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">3</div>
+          <div class="body">
+            <div class="role">Paragraph 3 · Money, Law and a Lawsuit 金钱、法律与一场官司</div>
+            <p>Gutenberg began experimenting around 1440 and had a working method by 1450. To pay for it he borrowed from a wealthy merchant, Johann Fust, who later became his partner. Around 1452 they produced the Bible; about 1455 Fust <span class="kw" data-def="foreclose 取消抵押品赎回权；没收（抵押物）。foreclose on a loan 因违约收回抵押。Fust 通过诉讼没收了印刷所，把它交给自己的女婿——Gutenberg 失去了自己建的生意">foreclosed</span> on the loans, took the workshop and handed it to his son-in-law, Peter Schöffer. The inventor lost the business that carried his name. Yet the system could not be kept inside one shop. Within fifteen years of the Bible, printing had reached almost every part of western Europe except Scandinavia, with presses established first in Italy. The technique was <span class="kw" data-def="adopt 采用；采纳（名词 adoption 采用）。was adopted 被采用。注意 adopt（采纳）与 adapt（改造）拼写相近但意思不同">adopted</span> wherever a press and a trained craftsman could be found.</p>
+          </div>
+          <button class="play-btn" data-seg="2" aria-label="play">▶</button>
+        </div>
+
+        <div class="seg">
+          <div class="num">4</div>
+          <div class="body">
+            <div class="role">Paragraph 4 · What Actually Changed 真正改变的是什么</div>
+            <p>Why does this story matter? Not because one person had a brilliant idea, but because a way of making books became <span class="kw" data-def="reproducible 可复制的（re- 再 + produce 生产 + -ible 可……的）。a reproducible process 可复制的流程。同族：reproduce 复制、reproduction 复制品">reproducible</span>. Before the press, a copyist finished one book at a time; afterwards, the same page could be printed hundreds of times, and the press could be moved to another city with its <span class="kw" data-def="craftsman 工匠；手艺人（craft 手艺 + -man）。a trained craftsman 受过训练的工匠。复数 craftsmen。近义词 artisan 工匠，更强调艺术性">craftsmen</span>. Experts judge that the technical quality of that first Bible was not substantially bettered until the nineteenth century, which says more about how well the system was designed than about any single part. The deeper change was in what a book could be: a <span class="kw" data-def="commodity 商品；日用品（commodify 使商品化）。a commodity that could be made faster and cheaper 一种能做得更快更便宜的商品。经济学里 commodity 也指大宗商品">commodity</span> that could be made faster and cheaper, and therefore read by far more people. The machine succeeded precisely because it first pretended to be old.</p>
+          </div>
+          <button class="play-btn" data-seg="3" aria-label="play">▶</button>
+        </div>
+      </div>
+    </section>
+    <section id="vocab">
+      <h2 class="sec">🔤 词汇表 Core Vocabulary</h2>
+      <p class="subtitle">11 个 B2 核心词，全部出自正文｜点 🔊 听发音，例句均取自课文原句</p>
+      <div class="card vocab-grid">
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="manuscript">🔊</button><div class="word">manuscript<span class="pos">n.</span></div><div class="zh">手稿；手抄本。manu-（手）+ script（写）。<b>look like a manuscript</b> 看起来像手抄本。同族：scribe 抄写员、transcribe 抄写</div><div class="ex">"a book was finished that looked exactly like a manuscript."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="novelty">🔊</button><div class="word">novelty<span class="pos">n.</span></div><div class="zh">新奇；新奇之物（novel 新的 + -ty）。<b>the novelty of the machine</b> 机器的新奇之处。novel 作名词是「小说」</div><div class="ex">"Its maker, Johannes Gutenberg, had every reason to hide his novelty."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="credible">🔊</button><div class="word">credible<span class="pos">adj.</span></div><div class="zh">可信的；说得通的（名词 credibility 可信度）。<b>The credible account is subtler.</b> 可信的说法更微妙。credit A with B 把 B 归功于 A</div><div class="ex">"The credible account is subtler."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="press">🔊</button><div class="word">press<span class="pos">n./v.</span></div><div class="zh">压榨机；印刷机；按压。<b>wine presses</b> 葡萄酒压榨机。印刷机由压榨机改造而来——挪作新用，不是从零发明</div><div class="ex">"wine, oil and cheese presses stood in every workshop."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="combine">🔊</button><div class="word">combine<span class="pos">v.</span></div><div class="zh">组合；结合（名词 combination）。<b>combine A with B</b> 把 A 与 B 结合。本课核心动词：把已有部件组合成可用系统</div><div class="ex">"What Gutenberg did was to combine these available parts into one working system."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="achievement">🔊</button><div class="word">achievement<span class="pos">n.</span></div><div class="zh">成就；完成（动词 achieve）。<b>The achievement lay in...</b> 成就在于……。lie in 后接名词或动名词，学术写作高频</div><div class="ex">"The achievement lay in making them work together, repeatedly, at speed."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="foreclose">🔊</button><div class="word">foreclose<span class="pos">v.</span></div><div class="zh">取消抵押品赎回权；没收。<b>foreclose on the loans</b> 因贷款违约收回抵押。Fust 据此拿走印刷所，交给女婿</div><div class="ex">"Fust foreclosed on the loans, took the workshop and handed it to his son-in-law."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="adopt">🔊</button><div class="word">adopt<span class="pos">v.</span></div><div class="zh">采用；采纳（名词 adoption）。<b>was adopted</b> 被采用。注意 adopt（采纳）与 adapt（改造）拼写相近、意思不同</div><div class="ex">"The technique was adopted wherever a press and a trained craftsman could be found."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="reproducible">🔊</button><div class="word">reproducible<span class="pos">adj.</span></div><div class="zh">可复制的（re- 再 + produce 生产 + -ible 可……的）。<b>a reproducible process</b> 可复制的流程。同族：reproduce、reproduction</div><div class="ex">"a way of making books became reproducible."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="craftsman">🔊</button><div class="word">craftsman<span class="pos">n.</span></div><div class="zh">工匠；手艺人（craft 手艺 + -man，复数 craftsmen）。<b>trained craftsmen</b> 受过训练的工匠。近义词 artisan 更强调艺术性</div><div class="ex">"the press could be moved to another city with its craftsmen."</div></div>
+        <div class="vocab"><button class="speak-btn" data-icon="🔊" data-word="commodity">🔊</button><div class="word">commodity<span class="pos">n.</span></div><div class="zh">商品；日用品（commodify 使商品化）。<b>a commodity that could be made faster and cheaper</b> 能做得更快更便宜的商品。经济学里也指大宗商品</div><div class="ex">"a commodity that could be made faster and cheaper, and therefore read by far more people."</div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--accent);">词族速记 Word Webs</h3>
+        <p class="ext"><b>① 「写」的词族：</b><b>manuscript</b>（manu- 手 + script 写）→ scribe 抄写员 → <b>transcribe</b> 抄写 → scripture 经文。manu- 还出现在 manual（手工的）、manufacture（制造）。<br>
+        <b>② 「可信」家族：</b><b>credible</b> 可信的 → incredible 难以置信的 → <b>credibility</b> 可信度 → credit 信任／学分／赊账。 credit A with B＝把 B 归功于 A。<br>
+        <b>③ 「采用 vs 改造」：</b><b>adopt</b>（采纳，拿过来用）／<b>adapt</b>（改造，改了再用）／<b>adore</b>（喜爱）。三词词形相近，考试常放在一起辨析：adopt a method 采用方法；adapt a machine 改造机器。<br>
+        <b>④ 「新」的表达：</b><b>novelty</b> 新奇（名词）→ novel 新颖的／小说 → innovate 创新 → <b>innovation</b> 创新。本课说 Gutenberg had reason to hide his novelty——新东西需要被包装成旧的。<br>
+        <b>⑤ 「再生产」前缀：</b>re-（再）＋ produce → <b>reproduce</b>／<b>reproducible</b>。同族：rebuild 重建、recall 回忆、reverse 颠倒。<br>
+        <b>⑥ 「做出来」名词化：</b>achieve → <b>achievement</b>；combine → combination；adopt → adoption；craft → <b>craftsman</b>。学术写作偏爱用名词化结构（The achievement lay in...）让语气更客观。</p>
+      </div>
+    </section>
+    <section id="patterns">
+      <h2 class="sec">💡 句型练习 Key Sentence Patterns</h2>
+      <p class="subtitle">5 个高级句型，全部取自正文原句，语法板块逐一拆解</p>
+      <div class="card">
+        <div class="item">
+          <h3>1. What 主语从句 + 不定式表语 · What Gutenberg did was to combine these available parts into one working system.</h3>
+          <div class="zh">结构：<b>What + 主语 + did + was + to do</b>。what 从句整体作主语＝the thing that，谓语用单数 was；表语用不定式 to combine 说明「他做的事是什么」。这种「what 从句 + be + to do」是英语里强调「某人所做的事」的固定写法。<b>写作提示</b>：想突出贡献本身而非人时，把人名放进从句，把动作放到表语，比 Gutenberg combined parts 更有分量。</div>
+          <div class="eg">What Gutenberg did was to combine these available parts into one working system.</div>
+          <div class="practice">仿写：她做的是把这些零散的想法整理成一套方案。
+            <input type="text" placeholder="What she did was to ..." data-ans="What she did was to organise these scattered ideas into one workable plan.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>2. 分隔式定语从句 + 被动语态 · a book was finished that looked exactly like a manuscript.</h3>
+          <div class="zh">结构：<b>先行词 + 谓语（被动）+ that 定语从句</b>。正常语序是 a book that looked exactly like a manuscript was finished；这里把短的谓语 was finished 提前，让长长的 that 从句落到句末，避免「头重脚轻」，叫<b>分隔式定语从句</b>。<b>判别</b>：关系词 that 修饰的仍是 a book，只是被谓语隔开了。全句又是被动语态（was finished），因为书是被完成的，动作执行者不重要。</div>
+          <div class="eg">In 1455, in the German city of Mainz, a book was finished that looked exactly like a manuscript.</div>
+          <div class="practice">仿写：一份看起来很新的报告昨天被递交上来了。
+            <input type="text" placeholder="A report was submitted that ..." data-ans="A report was submitted yesterday that looked completely new.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>3. which 非限定从句 + more…than 比较 · …which says more about how well the system was designed than about any single part.</h3>
+          <div class="zh">结构：<b>主句, which + 谓语 + more about A than about B</b>。逗号后的 which 指整个前面那句事实（质量直到 19 世纪才被超越），不能用 that。how well the system was designed 是名词性从句作 about 的宾语；more about A than about B 把「系统设计的优劣」与「某个零件」并置比较。<b>写作提示</b>：which says more about X than Y 是评论句式的利器，意思是「这件事更能说明 X，而非 Y」。</div>
+          <div class="eg">Experts judge that the technical quality of that first Bible was not substantially bettered until the nineteenth century, which says more about how well the system was designed than about any single part.</div>
+          <div class="practice">仿写：这次成功更能说明团队配合，而不是某一个人的天赋。
+            <input type="text" placeholder="..., which says more about ... than about ..." data-ans="The success says more about teamwork than about any one person's talent.">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>4. 情态动词被动 + 并列省略 · a commodity that could be made faster and cheaper, and therefore read by far more people.</h3>
+          <div class="zh">结构：<b>that could be made A and B, and therefore (be) read by C</b>。could be made 是情态动词的被动语态；后面 and therefore read 省略了重复的 be，完整形式是 and could therefore be read。<b>要点</b>：并列结构里相同的助动词／系动词常省略，读的时候要把 be 补回来。faster and cheaper 是两个比较级并列作补语，by far 修饰比较级，表示「远远更……」。</div>
+          <div class="eg">The deeper change was in what a book could be: a commodity that could be made faster and cheaper, and therefore read by far more people.</div>
+          <div class="practice">仿写：这种药物能更便宜地生产，因而被更多病人用上。
+            <input type="text" placeholder="a drug that could be produced ... and therefore ..." data-ans="a drug that could be produced more cheaply, and therefore used by far more patients">
+          </div>
+        </div>
+
+        <div class="item">
+          <h3>5. Not because… but because… 对比强调 · Not because one person had a brilliant idea, but because a way of making books became reproducible.</h3>
+          <div class="zh">结构：<b>Not because A, but because B</b>（前面常承上文的问句）。两个 because 从句并列，否定前者、肯定后者，用来纠正读者最容易有的误解。这里回答的是 Why does this story matter?，先用 Not because 排除「天才灵光一现」的通俗解释，再用 but because 给出真正原因。<b>写作提示</b>：这类「先破后立」的句式，比单说 The reason is B 更有辩论感。</div>
+          <div class="eg">Why does this story matter? Not because one person had a brilliant idea, but because a way of making books became reproducible.</div>
+          <div class="practice">仿写：不是因为运气，而是因为多年的准备。
+            <input type="text" placeholder="Not because ..., but because ..." data-ans="Not because of luck, but because of years of preparation.">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="grammar">
+      <h2 class="sec">📐 语法点 Grammar Focus</h2>
+      <p class="subtitle">5 个语法点，例句均取自正文</p>
+      <div class="card">
+        <div class="item">
+          <h3>① what 引导的名词性从句：本身内含关系词，前面不再加名词</h3>
+          <div class="zh">what 从句＝the thing that，从句内部缺宾语（did 什么 / be 什么）。判别口诀：<b>前面没有先行词、从句缺主或宾，就用 what</b>；前面有名词就用 that / which。本课两处：<b>What Gutenberg did</b> was to combine…（作主语，谓语单数 was）、The deeper change was in <b>what a book could be</b>（作介词 in 的宾语）。注意 what 从句作主语，谓语一般用单数。</div>
+          <div class="eg">What Gutenberg did was to combine these available parts into one working system.</div>
+          <div class="eg" style="margin-top:8px;">The deeper change was in what a book could be: a commodity that could be made faster and cheaper, and therefore read by far more people.</div>
+        </div>
+
+        <div class="item">
+          <h3>② 被动语态：一般过去时、情态动词与过去完成时</h3>
+          <div class="zh">被动语态基本式 <b>be + 过去分词</b>，各时态只换 be：一般过去 <b>was/were done</b>（a book was finished）；情态动词 <b>could be done</b>（could be made faster）；过去完成 <b>had been done</b>（had been reached — 本课意思是「到……时已传遍」，用 had reached 作主动）。使用被动的场合：<b>动作执行者不重要或未知</b>——书的完成者、被采用的过程，都不必点名，重点在事物本身。</div>
+          <div class="eg">In 1455, in the German city of Mainz, a book was finished that looked exactly like a manuscript.</div>
+          <div class="eg" style="margin-top:8px;">a commodity that could be made faster and cheaper, and therefore read by far more people.</div>
+        </div>
+
+        <div class="item">
+          <h3>③ which 引导的非限定性定语从句：指整句、用逗号、不能用 that</h3>
+          <div class="zh">非限定性从句对前面的<b>整件事</b>补充说明，必须用逗号隔开，关系词只能用 which / who / where，<b>不能用 that</b>。<b>which says more about…</b> 里的 which 指「质量直到 19 世纪才被超越」这整句事实。判别口诀：删掉从句主句仍完整、且从句评论的是整句而非某个名词，就用 , which…。这类从句是学术写作里「顺势评论一句」的常用手段。</div>
+          <div class="eg">Experts judge that the technical quality of that first Bible was not substantially bettered until the nineteenth century, which says more about how well the system was designed than about any single part.</div>
+        </div>
+
+        <div class="item">
+          <h3>④ 动名词作介词宾语：lay in doing 与 make sb do</h3>
+          <div class="zh">介词后接动词要用动名词：<b>lay in making them work together</b>，in 是介词，后用 making；不能用 lay in make。<b>how well the system was designed</b> 是名词性从句作 about 的宾语。另有 <b>make + 宾语 + 动词原形</b>（make them work），make 后的宾补用不带 to 的不定式，与 force them to work 的 to do 形成对照。这三处放在一起，正好练「动词后面到底跟什么形式」。</div>
+          <div class="eg">The achievement lay in making them work together, repeatedly, at speed.</div>
+          <div class="eg" style="margin-top:8px;">which says more about how well the system was designed than about any single part.</div>
+        </div>
+
+        <div class="item">
+          <h3>⑤ 全部否定与部分否定：none / not…wholly</h3>
+          <div class="zh"><b>None of the parts was wholly new</b> 是完全否定：none of + 复数名词，谓语单复数皆可（正式用单数 was）。注意 <b>not…wholly</b> 是<b>部分否定</b>——「并非全都新」，不是「全都不新」；同理 not all / not always / not both 都是部分否定。这个区分很关键：<b>None was new</b>（没有一个新）与 <b>None was wholly new</b>（没有一个是全新的）意思不同，本课刻意用后者，为「组合创新」的论点留余地。</div>
+          <div class="eg">None of the parts was wholly new.</div>
+          <div class="eg" style="margin-top:8px;">Its maker, Johannes Gutenberg, had every reason to hide his novelty.</div>
+        </div>
+      </div>
+    </section>
+    <!-- 5. QUIZ -->
+    <section id="quiz">
+      <h2 class="sec">✅ 练习测验 Comprehension Quiz</h2>
+      <div id="quizBox"></div>
+    </section>
+    <section id="ext">
+      <h2 class="sec">🌏 中文知识扩展 Extension</h2>
+      <div class="card ext">
+
+        <h3>一、把故事讲窄：他「发明」了什么，没有发明什么</h3>
+        <p>课本里常说「古登堡发明了印刷术」。这句话流传很广，但并不准确。更准确的说法是：他在 15 世纪中叶的欧洲，<b>把若干已有的技术组合成一套能稳定运转、可批量复制的系统</b>。活字与纸张早已在亚洲出现；欧洲本地也有雕版印刷、金属加工，以及到处都有的葡萄酒、油、奶酪压榨机。他的贡献不在某个零件，而在把它们调校到能一起工作。</p>
+        <blockquote>What Gutenberg did was to combine these available parts into one working system.
+          <em>古登堡所做的，是把这些现成的部件组合成一套能运转的系统。——本课第 2 段</em>
+        </blockquote>
+        <p>本课刻意保留了一个反直觉的细节：那本《四十二行圣经》<b>看起来像手抄本</b>——没有扉页、没有页码，用哥特体排得密密麻麻。这不是因为它做不出新样子，而是因为当时的读者信任手抄书的样子。新机器穿上了旧衣服，才更容易被接受。这是理解全课的一把钥匙：<b>技术能不能推广，往往取决于它看起来是否让人放心</b>。</p>
+
+        <h3>二、三个零件，一个新系统</h3>
+        <p>把「印刷机」拆开看，是三样东西的重新组合。下表是正文第 2 段的内容：</p>
+        <table class="facts">
+          <tr><th>部件</th><th>古登堡的做法</th><th>它解决什么问题</th></tr>
+          <tr><td><b>活字合金</b></td><td>铅、锡、锑熔成合金</td><td>熔化快、冷却快、耐用，可反复浇铸出成千上万个一样的字</td></tr>
+          <tr><td><b>油性墨水</b></td><td>用油基而非水基</td><td>能牢牢附着在金属字上，再清晰转印到纸或羊皮纸</td></tr>
+          <tr><td><b>螺旋压榨机</b></td><td>由压榨机改造</td><td>把「压」这个动作变成均匀、可控、省力的机械动作</td></tr>
+        </table>
+        <p>任何一样单独拿出来都不算石破天惊；真正难的是让它们在同一个流程里稳定配合。<b>这正是「组合式创新」与「单点发明」的区别</b>——前者常被低估，因为它没有一个可以指着说「就是这个」的时刻。</p>
+
+        <h3>三、钱与法律：发明家失去了自己的印刷所</h3>
+        <p>正文第 3 段有一条容易被忽略的线索：古登堡为了筹钱向富商约翰·富斯特（Johann Fust）借款，富斯特后来成了合伙人；约 1455 年，富斯特就贷款<b>提起违约诉讼、没收了印刷所</b>，并把它交给自己的女婿彼得·舍费尔（Peter Schöffer）。印刷《圣经》的人，最终失去了以自己名字命名的生意。</p>
+        <p>但技术没有被锁进一间作坊。在那本《圣经》问世后的十五年里，印刷术传遍了除斯堪的纳维亚之外的几乎整个西欧，最先在意大利落脚。原因很简单：<b>系统可以被搬走</b>——只要有压榨机、有受过训练的工匠，它就能在另一座城市重新运转。这正是正文结尾所说的 reproducible（可复制）：改变世界的不是一个念头，而是一套能搬走、能复制、能教给别人的流程。</p>
+
+        <h3>四、中外对照：两种印刷，两个问题</h3>
+        <p>把古登堡放进世界印刷史，最常用的中国对照是<b>雕版印刷与活字印刷</b>。宋代沈括《梦溪笔谈》记载了庆历年间毕昇发明胶泥活字；朝鲜在 14 世纪已用金属活字印书，现存最早的金属活字印本之一是 1377 年的《直指心体要节》（Jikji）。这些史实比古登堡早得多。</p>
+        <p>读这组对照，要守住三点辨析：</p>
+        <ul>
+          <li><b>① 不比「谁更早」，比「各自解决什么问题」。</b>本课的落点从来不是「谁发明了印刷」，而是「一套系统如何变得可复制、能扩散」。亚洲的活字与纸、欧洲的金属合金与螺旋压榨机，面对的是不同文字体系与不同材料条件，各自发展出不同的解法。</li>
+          <li><b>② 条件不同，路径就不同。</b>汉字数量庞大，整套活字的制作与检索成本和拼音文字很不一样；欧洲的压榨机传统、金属工艺与纸张供应，又构成了另一组条件。技术形态的差异，更多来自这些具体条件，而不是某种抽象的「高下」。</li>
+          <li><b>③ 不把技术史写成文明优劣榜。</b>本课只讨论「系统如何扩散」这一共同问题，不对任何国家、民族或文明作优劣评价，也不作跨国排名。</li>
+        </ul>
+
+        <h3>五、把话说窄：本课明确不做的几件事</h3>
+        <ul>
+          <li><b>不把「影响大」等同于「最早」。</b>古登堡的历史地位在于系统在欧洲的扩散与后续影响，不在于「世界第一」——这一点正文与扩展都刻意避开。</li>
+          <li><b>不把组合创新说成「抄来的」。</b>说各部件早已存在，是为了说明创新的形态，不是贬低古登堡的整合工作；正文用 achievement、combine 等词肯定这一点。</li>
+          <li><b>「看起来像手抄本」不是贬义。</b>本课说它 pretended to be old，是描述一种让新技术被接受的策略，不是说它作弊或落后。</li>
+          <li><b>不渲染宗教冲突。</b>《圣经》在这里只是一个印刷对象，课文不涉及任何宗教教义评价或历史宗教争议。</li>
+          <li><b>数字按主流记载写。</b>1440 开始实验、1450 有可用方法、约 1455 印成《圣经》、十五年内传遍西欧、质量直到 19 世纪才被明显超越——这些都取通行记载；具体年份在不同资料里略有出入，正文用 around / about 留余地。</li>
+        </ul>
+
+        <h3>六、参考来源</h3>
+        <p class="source">Encyclopaedia Britannica, "Johannes Gutenberg", "Gutenberg Bible", "History of typography — Gutenberg and printing in Germany", "printing press", "How the Printing Press Revolutionized Literacy" · 沈括《梦溪笔谈》卷十八关于毕昇胶泥活字的记载 · 朝鲜《直指心体要节》（Jikji, 1377）相关馆藏与文献记载。译文与措辞为提高可读性作了简化，年份按主流记载并保留 around / about 的余地。</p>
+
+      </div>
+    </section>
+    <section id="about">
+      <h2 class="sec">⭐ 关于本课 About This Lesson</h2>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--accent);">本课内容</h3>
+        <p style="margin-top:0;"><b>类别：</b>📜 历史事件 History　|　<b>级别：</b>B2 中高级　|　<b>主题：</b>古登堡印刷术——1455 年那本「假装成手抄本」的《四十二行圣经》，以及一个被误读的「发明」故事：真正改变世界的不是某个新零件，而是一套可复制、能搬走的系统。</p>
+        <p>我们习惯说古登堡「发明了印刷术」，但更准确的说法是：他把已有的活字、纸张、金属工艺、油性墨水和压榨机组合成一套稳定运转的系统。那本《圣经》没有扉页和页码，刻意做得像手抄本，因为当时的读者信任手抄书的样子。他后来因贷款违约失去印刷所，可系统一旦成型就锁不住——十五年内传遍西欧。本课借这段历史练一个可迁移的判断：重大变化常常来自组合与扩散，而不是某个孤立的灵光一现。</p>
+
+        <h3 style="color:var(--accent);">学习目标 Learning Goals</h3>
+        <div class="goal"><span class="ic">🎯</span><div><b>词汇：</b>掌握 11 个 B2 级词汇（manuscript · novelty · credible · press · combine · achievement · foreclose · adopt · reproducible · craftsman · commodity），并分清 adopt / adapt、全部否定与部分否定。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>阅读：</b>读懂约 500 词的历史评论文，能追踪「伪装成旧书 → 系统而非发明 → 金钱与官司 → 可复制性」这条论证链，并把「影响大」与「最早」区分开。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>语法：</b>掌握五种结构——what 主语从句 + 不定式表语、分隔式定语从句 + 被动语态、which 非限定从句 + more…than 比较、情态动词被动 + 并列省略、全部否定与部分否定。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>思维：</b>练习一个可迁移的提问：<b>这项变化到底来自一个新零件，还是来自几个旧零件的重新组合与扩散？</b>用来看技术、制度与日常创新，答案往往不同。</div></div>
+        <div class="goal"><span class="ic">🎯</span><div><b>对照：</b>通过中国雕版／活字印刷与朝鲜金属活字的对照，理解不同文字与材料条件下技术形态的差异；守住不比「谁更早」、不写文明优劣榜、不作跨国排名。</div></div>
+
+        <h3 style="color:var(--accent);">核心句背下来 Core Sentences</h3>
+        <div class="item" style="border-bottom:none;">
+          <div class="eg">1. What Gutenberg did was to combine these available parts into one working system.</div>
+          <div class="eg" style="margin-top:8px;">2. In 1455, in the German city of Mainz, a book was finished that looked exactly like a manuscript.</div>
+          <div class="eg" style="margin-top:8px;">3. The achievement lay in making them work together, repeatedly, at speed.</div>
+          <div class="eg" style="margin-top:8px;">4. None of the parts was wholly new.</div>
+          <div class="eg" style="margin-top:8px;">5. Not because one person had a brilliant idea, but because a way of making books became reproducible.</div>
+        </div>
+
+        <button class="print-btn" onclick="window.print()">🖨️ 打印本页 Print</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>POLA NEWS · B2 English Learning · 2026-12-05 · 历史事件 History｜假装成手抄本的书：古登堡真正「发明」的是什么？</footer>
+
+<div id="tip"></div>
+<script>
+/* ---------- Sidebar ---------- */
+const sidebar=document.getElementById('sidebar');
+const menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.querySelectorAll('nav.sidebar a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const sec=a.dataset.sec;
+    document.querySelectorAll('nav.sidebar a').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(sec).classList.add('active');
+    sidebar.classList.remove('open');
+    stopSpeech();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---------- Progress bar ---------- */
+const prog=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const sc=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  prog.style.width=(sc*100)+'%';
+});
+
+/* ---------- Tooltip ---------- */
+const tip=document.getElementById('tip');
+document.querySelectorAll('.kw').forEach(w=>{
+  w.addEventListener('click',e=>{
+    e.stopPropagation();
+    tip.innerHTML='<b>'+(w.textContent)+'</b><br>'+(w.dataset.def||'');
+    tip.style.display='block';
+    const r=w.getBoundingClientRect();
+    let top=r.bottom+8, left=r.left;
+    if(left+280>window.innerWidth)left=window.innerWidth-290;
+    tip.style.top=top+'px';tip.style.left=left+'px';
+  });
+});
+document.addEventListener('click',()=>{tip.style.display='none';});
+
+/* ---------- Pattern practice check ---------- */
+document.querySelectorAll('.practice input').forEach(inp=>{
+  inp.addEventListener('blur',()=>{
+    const v=(inp.value||'').trim();
+    const key=(inp.dataset.ans||'').trim();
+    if(!v){inp.style.borderColor='';return;}
+    const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+    inp.style.borderColor=(norm(v)===norm(key))?'#22c55e':'#ef4444';
+  });
+});
+
+/* ---------- Web Speech API ---------- */
+let voices=[];
+function loadVoices(){voices=window.speechSynthesis.getVoices()||[];}
+if('speechSynthesis' in window){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged=loadVoices;
+}
+function pickVoice(){
+  const en=(voices||[]).filter(v=>(v.lang||'').toLowerCase().startsWith('en'));
+  if(!en.length)return null;
+  const match=p=>en.find(p);
+  let v=match(v=>/enhanced/i.test(v.name)&&/(female|woman)/i.test(v.name)); if(v)return v;
+  v=match(v=>/samantha/i.test(v.name)); if(v)return v;
+  v=match(v=>/zira/i.test(v.name)); if(v)return v;
+  v=match(v=>/karen/i.test(v.name)); if(v)return v;
+  v=match(v=>/(female|woman)/i.test(v.name)); if(v)return v;
+  return en[0];
+}
+let activeBtn=null;
+function resetBtn(){
+  if(activeBtn){activeBtn.textContent=activeBtn.dataset.icon||'▶';activeBtn.classList.remove('playing');activeBtn=null;}
+}
+function stopSpeech(){
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  resetBtn();
+}
+function speak(text,btn){
+  if(!('speechSynthesis' in window)){alert('您的浏览器不支持语音朗读，请使用 Chrome / Edge / Safari。');return;}
+  window.speechSynthesis.cancel();
+  resetBtn();
+  const u=new SpeechSynthesisUtterance(text);
+  const v=pickVoice(); if(v)u.voice=v;
+  u.lang='en-US';
+  u.rate=0.92; u.pitch=1.0;
+  u.onend=resetBtn;
+  u.onerror=resetBtn;
+  if(btn){btn.textContent='⏸';btn.classList.add('playing');activeBtn=btn;}
+  window.speechSynthesis.speak(u);
+}
+const segmentTexts=["In 1455, in the German city of Mainz, a book was finished that looked exactly like a manuscript. It had no title page, no page numbers, and nothing to announce that anything was new. A buyer could easily have taken it for the work of a copyist. Yet every letter had been pressed onto paper by a machine. The book was the Forty-two-Line Bible, and the strange thing is not that it was printed but that it was made to look unprinted. Its maker, Johannes Gutenberg, had every reason to hide his novelty. Readers of the day trusted the hand-copied page; a book that imitated one asked fewer questions.", "The usual story credits Gutenberg with inventing printing. The credible account is subtler. Movable type and paper had existed in Asia for centuries; in Europe, woodblock printing and metalwork were already familiar, and wine, oil and cheese presses stood in every workshop. What Gutenberg did was to combine these available parts into one working system: a lead-tin-antimony alloy that melted quickly, an oil-based ink that stuck to metal, and a screw press that applied even pressure. None of the parts was wholly new. The achievement lay in making them work together, repeatedly, at speed.", "Gutenberg began experimenting around 1440 and had a working method by 1450. To pay for it he borrowed from a wealthy merchant, Johann Fust, who later became his partner. Around 1452 they produced the Bible; about 1455 Fust foreclosed on the loans, took the workshop and handed it to his son-in-law, Peter Schöffer. The inventor lost the business that carried his name. Yet the system could not be kept inside one shop. Within fifteen years of the Bible, printing had reached almost every part of western Europe except Scandinavia, with presses established first in Italy. The technique was adopted wherever a press and a trained craftsman could be found.", "Why does this story matter? Not because one person had a brilliant idea, but because a way of making books became reproducible. Before the press, a copyist finished one book at a time; afterwards, the same page could be printed hundreds of times, and the press could be moved to another city with its craftsmen. Experts judge that the technical quality of that first Bible was not substantially bettered until the nineteenth century, which says more about how well the system was designed than about any single part. The deeper change was in what a book could be: a commodity that could be made faster and cheaper, and therefore read by far more people. The machine succeeded precisely because it first pretended to be old."];
+document.querySelectorAll('.play-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(segmentTexts[+b.dataset.seg],b);
+  });
+});
+document.querySelectorAll('.speak-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    if(b.classList.contains('playing')){stopSpeech();return;}
+    speak(b.dataset.word,b);
+  });
+});
+
+/* ---------- Quiz ---------- */
+const quizData=[
+  {q:"Why did the 1455 Bible look like a manuscript? 为什么 1455 年的《圣经》看起来像手抄本？",
+   opts:["Because the press could not print fine type 因为印刷机印不出精细的字（正文未说）","Because readers of the day trusted the hand-copied page 因为当时的读者信任手抄书","Because Gutenberg had no ink 因为没有墨水（与文意无关）","Because it was actually copied by hand 因为它其实是手抄的（恰好相反）"],
+   ans:1,
+   fb:"正确！第 1 段：Readers of the day trusted the hand-copied page; a book that imitated one asked fewer questions. 新机器穿上旧衣服，才更容易被接受。"},
+  {q:"What was Gutenberg's real achievement, according to paragraph 2? 按第 2 段，古登堡真正的成就是什么？",
+   opts:["He invented movable type from nothing 他从零发明了活字（活字早已在亚洲出现）","He wrote the Forty-two-Line Bible 他写了《四十二行圣经》（是印刷，不是写作）","He combined available parts into one working system 他把现成部件组合成一套能运转的系统","He discovered paper 他发现了纸（纸早已存在）"],
+   ans:2,
+   fb:"正确！第 2 段：What Gutenberg did was to combine these available parts into one working system. 组合式创新正是本课核心。"},
+  {q:"What happened to Gutenberg's workshop around 1455? 约 1455 年古登堡的印刷所怎么了？",
+   opts:["It was sold to a merchant in Italy 它被卖给了意大利商人（未说）","Fust foreclosed on the loans and gave it to his son-in-law 富斯特因贷款违约没收了它，交给女婿","It was destroyed by fire 它被大火烧毁（未说）","Gutenberg moved it to Scandinavia 他把它搬到了斯堪的纳维亚（恰好相反）"],
+   ans:1,
+   fb:"正确！第 3 段：Fust foreclosed on the loans, took the workshop and handed it to his son-in-law, Peter Schöffer. 发明家失去了自己的生意。"},
+  {q:"How quickly did printing spread after the Bible? 《圣经》之后印刷术传播得多快？",
+   opts:["Within fifteen years, almost all of western Europe except Scandinavia 十五年内，除斯堪的纳维亚外几乎整个西欧","Within two years, the whole world 两年内传遍全世界（夸大）","It stayed in one German city for a century 在一个德国城市停滞一世纪（恰好相反）","It never left Italy 它从未离开意大利（恰好相反）"],
+   ans:0,
+   fb:"正确！第 3 段：Within fifteen years of the Bible, printing had reached almost every part of western Europe except Scandinavia."},
+  {q:"What does 'None of the parts was wholly new' mean? 「没有一个部件是全新的」是什么意思？",
+   opts:["Every part was completely new 每个部件都是全新的（意思相反）","No part was useful 没有部件有用（未说）","The parts already existed, but none was entirely new 部件早已存在，但没有一个是完全创新的","Only one part was new 只有一个部件是新的（不是这个意思）"],
+   ans:2,
+   fb:"正确！第 2、4 段：部件都已存在，成就在于组合。注意 wholly 构成部分否定——不是「全都不新」，而是「没有一个是全新的」。"},
+  {q:"Which statement best captures the writer's main point? 哪一句最准确地概括了作者的主旨？",
+   opts:["Gutenberg was the first person ever to print a book 古登堡是史上第一个印书的人（作者刻意避开「最早」）","Printing changed the world because one person had a brilliant idea 印刷术改变世界因为某人灵光一现（作者明确反对）","A reproducible system mattered more than any single invention 一套可复制的系统比任何单项发明更重要","Books should always look like manuscripts 书应该永远像手抄本（不是主张）"],
+   ans:2,
+   fb:"正确！第 4 段：Not because one person had a brilliant idea, but because a way of making books became reproducible. 这是全文落点。"}
+];
+const qb=document.getElementById('quizBox');
+quizData.forEach((item,i)=>{
+  const d=document.createElement('div');d.className='q';
+  let optsHtml=item.opts.map((o,j)=>`<label data-j="${j}"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('');
+  d.innerHTML=`<div class="qt">${i+1}. ${item.q}</div><div class="opts">${optsHtml}</div><div class="feedback"></div><button class="check">检查答案 Check</button>`;
+  qb.appendChild(d);
+  const fb=d.querySelector('.feedback');
+  const check=d.querySelector('.check');
+  check.addEventListener('click',()=>{
+    const sel=d.querySelector('input[name="q'+i+'"]:checked');
+    if(!sel){fb.textContent='请先选择一个答案。';fb.style.color='#b91c1c';return;}
+    const j=+sel.value;
+    d.querySelectorAll('label').forEach(l=>l.classList.remove('correct','wrong'));
+    if(j===item.ans){
+      d.querySelector('label[data-j="'+j+'"]').classList.add('correct');
+      fb.innerHTML='✅ '+item.fb;fb.style.color='#166534';
+    }else{
+      d.querySelector('label[data-j="'+j+'"]').classList.add('wrong');
+      d.querySelector('label[data-j="'+item.ans+'"]').classList.add('correct');
+      fb.innerHTML='❌ 正确答案已标绿。'+item.fb;fb.style.color='#991b1b';
+    }
+  });
+});
+</script>
+<!-- 预生成音频播放层 -->
+<script>
+(function(){
+  var origSpeak=null,origCancel=null;
+  try{origSpeak=window.speechSynthesis.speak.bind(window.speechSynthesis);origCancel=window.speechSynthesis.cancel.bind(window.speechSynthesis);}catch(e){}
+  var currentAudio=null;
+  function stopAll(){if(currentAudio){try{currentAudio.pause();}catch(e){}currentAudio=null;}}
+  function resetBtnSafe(){if(typeof resetBtn==='function'){try{resetBtn();}catch(e){}}}
+
+  /* 动态计算音频路径前缀 */
+  var pageName=(window.location.pathname.split('/').pop()||'').toLowerCase();
+  var audioPrefix='';
+  if(pageName && pageName!=='interactive_lesson.html' && pageName!=='index.html'){
+    audioPrefix=pageName.replace('.html','')+'/';
+  }
+
+  function findAudioFile(text){
+    if(typeof segmentTexts!=='undefined'&&segmentTexts){
+      for(var i=0;i<segmentTexts.length;i++){
+        if(segmentTexts[i]===text)return audioPrefix+'seg'+i+'.mp3';
+      }
+    }
+    var wordEls=document.querySelectorAll('[data-word]');
+    for(var j=0;j<wordEls.length;j++){
+      if(wordEls[j].getAttribute('data-word')===text){
+        var safe=text.replace(/[^a-zA-Z0-9]/g,'_');
+        return audioPrefix+'word_'+safe+'.mp3';
+      }
+    }
+    return null;
+  }
+
+  window.speechSynthesis.speak=function(utterance){
+    stopAll();
+    var text=utterance.text||'';
+    var file=findAudioFile(text);
+    if(file){
+      var audio=new Audio(file);
+      audio.onended=function(){
+        currentAudio=null;
+        if(typeof utterance.onend==='function')utterance.onend();
+        resetBtnSafe();
+      };
+      audio.onerror=function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      };
+      currentAudio=audio;
+      audio.play().then(function(){}).catch(function(){
+        currentAudio=null;
+        if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+      });
+    }else{
+      if(origSpeak){origSpeak(utterance);}else{resetBtnSafe();}
+    }
+  };
+  window.speechSynthesis.cancel=function(){
+    stopAll();
+    if(origCancel){origCancel();}
+    resetBtnSafe();
+  };
+})();
+</script>
+
+</body>
+</html>
