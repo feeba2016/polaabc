@@ -8965,6 +8965,73 @@ const EPISODES = [
     ]
   },
   {
+    "level": "B2",
+    "date": "2026-12-07",
+    "title": "The Bell That Hid Three Sisters",
+    "category": "general",
+    "emoji": "🎓",
+    "desc": "B2 高中大学英语",
+    "slug": "2026-12-07-the-bell-that-hid-three-sisters",
+    "url": "lessons/b2/2026-12-07-the-bell-that-hid-three-sisters.html",
+    "vocab": [
+      {
+        "word": "volume",
+        "zh": "一册；一本（书）。volume 也指体积与音量，出版语境里指书籍的一册。<b>a thin volume of verse</b> 一本薄薄的诗集",
+        "ex": "\"In May 1846 a thin volume of verse went on sale under three names no reader knew: Poems by Currer, Ellis, and Acton Bell.\""
+      },
+      {
+        "word": "parsonage",
+        "zh": "牧师住宅（教区牧师的居所）。parson 牧师 + -age 场所。勃朗特三姐妹生长在约克郡霍沃思的牧师住宅，父亲是当地教区牧师",
+        "ex": "\"They were in fact three sisters from a Yorkshire parsonage — Charlotte, Emily, and Anne Brontë.\""
+      },
+      {
+        "word": "pseudonym",
+        "zh": "笔名；假名（形容词 pseudonymous）。pseudo- 假 + -onym 名。<b>sign under a pseudonym</b> 用笔名署名——标题里的 Bell 就是三姐妹共用的假姓",
+        "ex": "\"The pseudonyms were a shield.\""
+      },
+      {
+        "word": "prejudice",
+        "zh": "偏见；成见（pre- 预先 + judge 判断 → 预先下判断）。<b>be looked on with prejudice</b> 被带着偏见看待。prejudice 也可作动词",
+        "ex": "\"the sisters suspected, as Charlotte wrote a few years later, that authoresses were liable to be looked on with prejudice.\""
+      },
+      {
+        "word": "conceal",
+        "zh": "隐藏；掩盖（名词 concealment）。conceal 比 hide 更书面。<b>Concealing their names</b> 隐藏她们的名字——此处动名词短语作主语",
+        "ex": "\"Concealing their names, they believed, would let the words be weighed instead of the writers.\""
+      },
+      {
+        "word": "sensation",
+        "zh": "轰动；引起轰动的人或事物（形容词 sensational 耸动的）。<b>an instant sensation</b> 一夜轰动。出版语境里多指轰动，别只记感觉义",
+        "ex": "\"Jane Eyre, submitted by “Currer Bell”, was accepted by the London publisher Smith, Elder & Co and became an instant sensation...\""
+      },
+      {
+        "word": "speculation",
+        "zh": "猜测；推测（动词 speculate）。<b>press speculation</b> 媒体猜测。speculate about 对……猜测。与 rumor 谣言不同：speculation 是基于线索的推断",
+        "ex": "\"The press began its speculation.\""
+      },
+      {
+        "word": "verdict",
+        "zh": "判定；结论（法律用语：陪审团裁决，引申为评论界或公众的判断）。<b>Whatever the verdict</b> 不管判定如何。reach a verdict 得出结论",
+        "ex": "\"Whatever the verdict, it landed on the book, not the person — which is exactly what the pseudonym was built to arrange.\""
+      },
+      {
+        "word": "correspondence",
+        "zh": "通信；信件往来（动词 correspond 通信、相符）。<b>produce his own correspondence</b> 拿出他本人写的信。也指与……相符",
+        "ex": "\"who, in the story told afterwards, doubted that the quiet visitor was the author until she produced his own correspondence.\""
+      },
+      {
+        "word": "expectation",
+        "zh": "期待；预期（动词 expect）。<b>the expectation wrapped around them</b> 包裹在文字外面的预期。reader expectations 读者预期，出版研究关键词",
+        "ex": "\"Nothing in the sentences had changed — only the expectation wrapped around them.\""
+      },
+      {
+        "word": "revelation",
+        "zh": "揭露；被揭露的事实（动词 reveal）。<b>once the revelation came</b> 一旦真相揭晓。也可指令人惊讶的新发现",
+        "ex": "\"And once the revelation came, the books stood on their own — the best evidence that the shield had been built around a truth strong enough to survive being uncovered.\""
+      }
+    ]
+  },
+  {
     "level": "C1",
     "date": "2026-08-12",
     "title": "When Algorithms Author Life",
